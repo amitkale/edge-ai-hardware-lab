@@ -1,0 +1,751 @@
+{
+  "started_utc": "2026-11-25T09:50:58.910929+00:00",
+  "protocol": {
+    "models": [
+      "0.5b"
+    ],
+    "devices": [
+      "CPU",
+      "GPU",
+      "NPU"
+    ],
+    "prompt": 32,
+    "generate": 8,
+    "repetitions": 1,
+    "timeout": 600,
+    "output": "$PRIVATE_PROJECT/experiments/openvino/results/qwen-smoke-flash"
+  },
+  "source_commit": "52f6e0247a5a7b0aecaa8e70ac128f6942899c4c",
+  "context_patch": "--- a/tools/llama-bench/llama-bench.cpp\n+++ b/tools/llama-bench/llama-bench.cpp\n@@ -1308,7 +1308,7 @@\n     llama_context_params to_llama_cparams() const {\n         llama_context_params cparams = llama_context_default_params();\n \n-        cparams.n_ctx           = n_prompt + n_gen + n_depth;\n+        cparams.n_ctx           = std::max(n_prompt + n_gen + n_depth, 1024); // ai-harness: matched context capacity\n         cparams.n_batch         = n_batch;\n         cparams.n_ubatch        = n_ubatch;\n         cparams.type_k          = type_k;\n",
+  "cases": [
+    {
+      "command": [
+        "$PRIVATE_PROJECT/experiments/openvino/vendor/llama.cpp/build-openvino/bin/llama-bench",
+        "-m",
+        "/usr/share/ollama/.ollama/models/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+        "-p",
+        "32",
+        "-n",
+        "8",
+        "-r",
+        "1",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "14",
+        "-ngl",
+        "99",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "json",
+        "--offline",
+        "-v"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 5.209029252000164,
+      "sampled_peak_rss_kib": 1429512,
+      "before": {
+        "/proc/meminfo": "MemTotal:       31529912 kB\nMemFree:        18345428 kB\nMemAvailable:   24611752 kB\nBuffers:          249780 kB\nCached:          7641632 kB\nSwapCached:            0 kB\nActive:          6049380 kB\nInactive:        4089832 kB\nActive(anon):    3867180 kB\nInactive(anon):        0 kB\nActive(file):    2182200 kB\nInactive(file):  4089832 kB\nUnevictable:     1914692 kB\nMlocked:              32 kB\nSwapTotal:       4194300 kB\nSwapFree:        4194300 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              1740 kB\nWriteback:             0 kB\nAnonPages:       4163072 kB\nMapped:          1209940 kB\nShmem:           2146252 kB\nKReclaimable:     458928 kB\nSlab:             747560 kB\nSReclaimable:     458928 kB\nSUnreclaim:       288632 kB\nKernelStack:       24576 kB\nPageTables:        64160 kB\nSecPageTables:      7664 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    19959256 kB\nCommitted_AS:   18794536 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       74676 kB\nVmallocChunk:          0 kB\nPercpu:            20608 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:  1787904 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    567296 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      836392 kB\nDirectMap2M:    13295616 kB\nDirectMap1G:    18874368 kB",
+        "/proc/loadavg": "1.52 1.83 1.22 4/1523 19330",
+        "/sys/class/thermal/thermal_zone2/temp": "20000",
+        "/sys/class/thermal/thermal_zone0/temp": "16800",
+        "/sys/class/thermal/thermal_zone5/temp": "31000",
+        "/sys/class/thermal/thermal_zone3/temp": "43050",
+        "/sys/class/thermal/thermal_zone1/temp": "27800",
+        "/sys/class/thermal/thermal_zone6/temp": "43000",
+        "/sys/class/thermal/thermal_zone4/temp": "43000"
+      },
+      "after": {
+        "/proc/meminfo": "MemTotal:       31529912 kB\nMemFree:        18119080 kB\nMemAvailable:   24386344 kB\nBuffers:          249852 kB\nCached:          7580036 kB\nSwapCached:            0 kB\nActive:          6055504 kB\nInactive:        4090756 kB\nActive(anon):    3873304 kB\nInactive(anon):        0 kB\nActive(file):    2182200 kB\nInactive(file):  4090756 kB\nUnevictable:     1852260 kB\nMlocked:              32 kB\nSwapTotal:       4194300 kB\nSwapFree:        4194300 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              1864 kB\nWriteback:             0 kB\nAnonPages:       4168892 kB\nMapped:          1210044 kB\nShmem:           2083812 kB\nKReclaimable:     458944 kB\nSlab:             747528 kB\nSReclaimable:     458944 kB\nSUnreclaim:       288584 kB\nKernelStack:       24608 kB\nPageTables:        64160 kB\nSecPageTables:      7656 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    19959256 kB\nCommitted_AS:   18770020 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       74740 kB\nVmallocChunk:          0 kB\nPercpu:            20608 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:  1730560 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    567296 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      836392 kB\nDirectMap2M:    13295616 kB\nDirectMap1G:    18874368 kB",
+        "/proc/loadavg": "1.48 1.82 1.22 2/1524 19356",
+        "/sys/class/thermal/thermal_zone2/temp": "20000",
+        "/sys/class/thermal/thermal_zone0/temp": "16800",
+        "/sys/class/thermal/thermal_zone5/temp": "31000",
+        "/sys/class/thermal/thermal_zone3/temp": "42050",
+        "/sys/class/thermal/thermal_zone1/temp": "27800",
+        "/sys/class/thermal/thermal_zone6/temp": "44000",
+        "/sys/class/thermal/thermal_zone4/temp": "44000"
+      },
+      "stdout": "$PRIVATE_PROJECT/experiments/openvino/results/qwen-smoke-flash/0.5b-CPU/stdout.txt",
+      "stderr": "$PRIVATE_PROJECT/experiments/openvino/results/qwen-smoke-flash/0.5b-CPU/stderr.txt",
+      "model": "qwen2.5:0.5b",
+      "device": "CPU",
+      "artifact": {
+        "model": "qwen2.5:0.5b",
+        "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+        "manifest": "/usr/share/ollama/.ollama/models/manifests/registry.ollama.ai/library/qwen2.5/0.5b",
+        "manifest_digest": "sha256:c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+        "size_bytes": 397807936,
+        "gguf_version": 3,
+        "tensor_count": 290,
+        "metadata": {
+          "general.architecture": "qwen2",
+          "general.type": "model",
+          "general.name": "Qwen2.5 0.5B Instruct",
+          "general.finetune": "Instruct",
+          "general.basename": "Qwen2.5",
+          "general.size_label": "0.5B",
+          "general.license": "apache-2.0",
+          "general.license.link": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/main/LICENSE",
+          "general.base_model.count": 1,
+          "general.base_model.0.name": "Qwen2.5 0.5B",
+          "general.base_model.0.organization": "Qwen",
+          "general.base_model.0.repo_url": "https://huggingface.co/Qwen/Qwen2.5-0.5B",
+          "general.tags": {
+            "element_type": 8,
+            "count": 2
+          },
+          "general.languages": {
+            "element_type": 8,
+            "count": 1
+          },
+          "qwen2.context_length": 32768,
+          "general.file_type": 15,
+          "general.quantization_version": 2
+        },
+        "tensor_types": {
+          "Q8_0": 13,
+          "F32": 121,
+          "Q6_K": 12,
+          "Q5_0": 132,
+          "Q4_K": 12
+        },
+        "elements_by_type": {
+          "Q8_0": 137510912,
+          "F32": 71552,
+          "Q6_K": 52297728,
+          "Q5_0": 251854848,
+          "Q4_K": 52297728
+        },
+        "header_end_offset": 5948196,
+        "tensor_data_read": false,
+        "blob_digest_recomputed": false
+      },
+      "environment_overrides": {
+        "GGML_OPENVINO_DEVICE": "CPU",
+        "GGML_OPENVINO_STATEFUL_EXECUTION": "0",
+        "GGML_OPENVINO_ENABLE_FALLBACK": "0",
+        "GGML_OPENVINO_LOG_UNSUPPORTED_OPS": "1",
+        "GGML_OPENVINO_LOG_SUPPORTS_OP": "1",
+        "GGML_OPENVINO_COMPILATION_NUM_THREADS": "4"
+      },
+      "benchmarks": [
+        {
+          "build_commit": "52f6e02",
+          "build_number": 1,
+          "cpu_info": "Intel(R) Core(TM) Ultra 5 245K",
+          "gpu_info": "GGML_OPENVINO_DEVICE=CPU (selected) - Intel(R) Core(TM) Ultra 5 245K, GGML_OPENVINO_DEVICE=GPU - Intel(R) Graphics (iGPU), GGML_OPENVINO_DEVICE=NPU - Intel(R) AI Boost (NPU 3720)",
+          "backends": "OPENVINO",
+          "model_filename": "/usr/share/ollama/.ollama/models/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+          "model_type": "qwen2 1B Q4_K - Medium",
+          "model_size": 391859712,
+          "model_n_params": 494032768,
+          "n_batch": 256,
+          "n_ubatch": 256,
+          "n_threads": 14,
+          "cpu_mask": "0x0",
+          "cpu_strict": false,
+          "poll": 50,
+          "type_k": "f16",
+          "type_v": "f16",
+          "n_gpu_layers": 99,
+          "n_cpu_moe": 0,
+          "split_mode": "layer",
+          "main_gpu": 0,
+          "no_kv_offload": false,
+          "flash_attn": 1,
+          "devices": "auto",
+          "tensor_split": "0.00",
+          "tensor_buft_overrides": "none",
+          "load_mode": "auto",
+          "lazy_mode": "auto",
+          "embeddings": false,
+          "no_op_offload": 0,
+          "no_host": false,
+          "repack": true,
+          "fit_target": 0,
+          "fit_min_ctx": 0,
+          "n_prompt": 32,
+          "n_gen": 0,
+          "n_depth": 0,
+          "test_time": "2026-11-25T09:51:01Z",
+          "avg_ns": 25885558,
+          "stddev_ns": 0,
+          "avg_ts": 1236.210554,
+          "stddev_ts": 0.0,
+          "samples_ns": [
+            25885558
+          ],
+          "samples_ts": [
+            1236.21
+          ]
+        },
+        {
+          "build_commit": "52f6e02",
+          "build_number": 1,
+          "cpu_info": "Intel(R) Core(TM) Ultra 5 245K",
+          "gpu_info": "GGML_OPENVINO_DEVICE=CPU (selected) - Intel(R) Core(TM) Ultra 5 245K, GGML_OPENVINO_DEVICE=GPU - Intel(R) Graphics (iGPU), GGML_OPENVINO_DEVICE=NPU - Intel(R) AI Boost (NPU 3720)",
+          "backends": "OPENVINO",
+          "model_filename": "/usr/share/ollama/.ollama/models/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+          "model_type": "qwen2 1B Q4_K - Medium",
+          "model_size": 391859712,
+          "model_n_params": 494032768,
+          "n_batch": 256,
+          "n_ubatch": 256,
+          "n_threads": 14,
+          "cpu_mask": "0x0",
+          "cpu_strict": false,
+          "poll": 50,
+          "type_k": "f16",
+          "type_v": "f16",
+          "n_gpu_layers": 99,
+          "n_cpu_moe": 0,
+          "split_mode": "layer",
+          "main_gpu": 0,
+          "no_kv_offload": false,
+          "flash_attn": 1,
+          "devices": "auto",
+          "tensor_split": "0.00",
+          "tensor_buft_overrides": "none",
+          "load_mode": "auto",
+          "lazy_mode": "auto",
+          "embeddings": false,
+          "no_op_offload": 0,
+          "no_host": false,
+          "repack": true,
+          "fit_target": 0,
+          "fit_min_ctx": 0,
+          "n_prompt": 0,
+          "n_gen": 8,
+          "n_depth": 0,
+          "test_time": "2026-11-25T09:51:02Z",
+          "avg_ns": 109122803,
+          "stddev_ns": 0,
+          "avg_ts": 73.3119,
+          "stddev_ts": 0.0,
+          "samples_ns": [
+            109122803
+          ],
+          "samples_ts": [
+            73.3119
+          ]
+        }
+      ],
+      "placement_evidence": {
+        "selected_device_verified": true,
+        "graph_splits": [
+          "1",
+          "1"
+        ],
+        "support_summary": [
+          "ov-supports-op: 13 op kind(s) accepted, 0 rejected -- every op was supported, so no split originated here"
+        ],
+        "offloaded_layers": [
+          [
+            "25",
+            "25"
+          ]
+        ],
+        "context_capacities": [
+          "1024",
+          "1024"
+        ]
+      },
+      "status": "ok"
+    },
+    {
+      "command": [
+        "$PRIVATE_PROJECT/experiments/openvino/vendor/llama.cpp/build-openvino/bin/llama-bench",
+        "-m",
+        "/usr/share/ollama/.ollama/models/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+        "-p",
+        "32",
+        "-n",
+        "8",
+        "-r",
+        "1",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "14",
+        "-ngl",
+        "99",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "json",
+        "--offline",
+        "-v"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 7.814617956999882,
+      "sampled_peak_rss_kib": 1835132,
+      "before": {
+        "/proc/meminfo": "MemTotal:       31529912 kB\nMemFree:        18118204 kB\nMemAvailable:   24385468 kB\nBuffers:          249856 kB\nCached:          7580032 kB\nSwapCached:            0 kB\nActive:          6056088 kB\nInactive:        4090756 kB\nActive(anon):    3873888 kB\nInactive(anon):        0 kB\nActive(file):    2182200 kB\nInactive(file):  4090756 kB\nUnevictable:     1852260 kB\nMlocked:              32 kB\nSwapTotal:       4194300 kB\nSwapFree:        4194300 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              1864 kB\nWriteback:             0 kB\nAnonPages:       4169768 kB\nMapped:          1210044 kB\nShmem:           2083812 kB\nKReclaimable:     458944 kB\nSlab:             747528 kB\nSReclaimable:     458944 kB\nSUnreclaim:       288584 kB\nKernelStack:       24608 kB\nPageTables:        64160 kB\nSecPageTables:      7656 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    19959256 kB\nCommitted_AS:   18770480 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       74740 kB\nVmallocChunk:          0 kB\nPercpu:            20608 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:  1730560 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    567296 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      836392 kB\nDirectMap2M:    13295616 kB\nDirectMap1G:    18874368 kB",
+        "/proc/loadavg": "1.48 1.82 1.22 2/1524 19356",
+        "/sys/class/thermal/thermal_zone2/temp": "20000",
+        "/sys/class/thermal/thermal_zone0/temp": "16800",
+        "/sys/class/thermal/thermal_zone5/temp": "31000",
+        "/sys/class/thermal/thermal_zone3/temp": "42050",
+        "/sys/class/thermal/thermal_zone1/temp": "27800",
+        "/sys/class/thermal/thermal_zone6/temp": "42000",
+        "/sys/class/thermal/thermal_zone4/temp": "42000"
+      },
+      "after": {
+        "/proc/meminfo": "MemTotal:       31529912 kB\nMemFree:        18123576 kB\nMemAvailable:   24396584 kB\nBuffers:          249936 kB\nCached:          7524296 kB\nSwapCached:            0 kB\nActive:          6040052 kB\nInactive:        4096000 kB\nActive(anon):    3857852 kB\nInactive(anon):        0 kB\nActive(file):    2182200 kB\nInactive(file):  4096000 kB\nUnevictable:     1793844 kB\nMlocked:              32 kB\nSwapTotal:       4194300 kB\nSwapFree:        4194300 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              6928 kB\nWriteback:             0 kB\nAnonPages:       4155952 kB\nMapped:          1207548 kB\nShmem:           2022892 kB\nKReclaimable:     459444 kB\nSlab:             749004 kB\nSReclaimable:     459444 kB\nSUnreclaim:       289560 kB\nKernelStack:       24480 kB\nPageTables:        64140 kB\nSecPageTables:      7832 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    19959256 kB\nCommitted_AS:   18642016 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       74708 kB\nVmallocChunk:          0 kB\nPercpu:            20608 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:  1671168 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    567296 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      836392 kB\nDirectMap2M:    13295616 kB\nDirectMap1G:    18874368 kB",
+        "/proc/loadavg": "1.41 1.79 1.22 2/1517 19411",
+        "/sys/class/thermal/thermal_zone2/temp": "20000",
+        "/sys/class/thermal/thermal_zone0/temp": "16800",
+        "/sys/class/thermal/thermal_zone5/temp": "30000",
+        "/sys/class/thermal/thermal_zone3/temp": "42050",
+        "/sys/class/thermal/thermal_zone1/temp": "27800",
+        "/sys/class/thermal/thermal_zone6/temp": "41000",
+        "/sys/class/thermal/thermal_zone4/temp": "41000"
+      },
+      "stdout": "$PRIVATE_PROJECT/experiments/openvino/results/qwen-smoke-flash/0.5b-GPU/stdout.txt",
+      "stderr": "$PRIVATE_PROJECT/experiments/openvino/results/qwen-smoke-flash/0.5b-GPU/stderr.txt",
+      "model": "qwen2.5:0.5b",
+      "device": "GPU",
+      "artifact": {
+        "model": "qwen2.5:0.5b",
+        "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+        "manifest": "/usr/share/ollama/.ollama/models/manifests/registry.ollama.ai/library/qwen2.5/0.5b",
+        "manifest_digest": "sha256:c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+        "size_bytes": 397807936,
+        "gguf_version": 3,
+        "tensor_count": 290,
+        "metadata": {
+          "general.architecture": "qwen2",
+          "general.type": "model",
+          "general.name": "Qwen2.5 0.5B Instruct",
+          "general.finetune": "Instruct",
+          "general.basename": "Qwen2.5",
+          "general.size_label": "0.5B",
+          "general.license": "apache-2.0",
+          "general.license.link": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/main/LICENSE",
+          "general.base_model.count": 1,
+          "general.base_model.0.name": "Qwen2.5 0.5B",
+          "general.base_model.0.organization": "Qwen",
+          "general.base_model.0.repo_url": "https://huggingface.co/Qwen/Qwen2.5-0.5B",
+          "general.tags": {
+            "element_type": 8,
+            "count": 2
+          },
+          "general.languages": {
+            "element_type": 8,
+            "count": 1
+          },
+          "qwen2.context_length": 32768,
+          "general.file_type": 15,
+          "general.quantization_version": 2
+        },
+        "tensor_types": {
+          "Q8_0": 13,
+          "F32": 121,
+          "Q6_K": 12,
+          "Q5_0": 132,
+          "Q4_K": 12
+        },
+        "elements_by_type": {
+          "Q8_0": 137510912,
+          "F32": 71552,
+          "Q6_K": 52297728,
+          "Q5_0": 251854848,
+          "Q4_K": 52297728
+        },
+        "header_end_offset": 5948196,
+        "tensor_data_read": false,
+        "blob_digest_recomputed": false
+      },
+      "environment_overrides": {
+        "GGML_OPENVINO_DEVICE": "GPU",
+        "GGML_OPENVINO_STATEFUL_EXECUTION": "0",
+        "GGML_OPENVINO_ENABLE_FALLBACK": "0",
+        "GGML_OPENVINO_LOG_UNSUPPORTED_OPS": "1",
+        "GGML_OPENVINO_LOG_SUPPORTS_OP": "1",
+        "GGML_OPENVINO_COMPILATION_NUM_THREADS": "4"
+      },
+      "benchmarks": [
+        {
+          "build_commit": "52f6e02",
+          "build_number": 1,
+          "cpu_info": "Intel(R) Core(TM) Ultra 5 245K",
+          "gpu_info": "GGML_OPENVINO_DEVICE=CPU - Intel(R) Core(TM) Ultra 5 245K, GGML_OPENVINO_DEVICE=GPU (selected) - Intel(R) Graphics (iGPU), GGML_OPENVINO_DEVICE=NPU - Intel(R) AI Boost (NPU 3720)",
+          "backends": "OPENVINO",
+          "model_filename": "/usr/share/ollama/.ollama/models/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+          "model_type": "qwen2 1B Q4_K - Medium",
+          "model_size": 391859712,
+          "model_n_params": 494032768,
+          "n_batch": 256,
+          "n_ubatch": 256,
+          "n_threads": 14,
+          "cpu_mask": "0x0",
+          "cpu_strict": false,
+          "poll": 50,
+          "type_k": "f16",
+          "type_v": "f16",
+          "n_gpu_layers": 99,
+          "n_cpu_moe": 0,
+          "split_mode": "layer",
+          "main_gpu": 0,
+          "no_kv_offload": false,
+          "flash_attn": 1,
+          "devices": "auto",
+          "tensor_split": "0.00",
+          "tensor_buft_overrides": "none",
+          "load_mode": "auto",
+          "lazy_mode": "auto",
+          "embeddings": false,
+          "no_op_offload": 0,
+          "no_host": false,
+          "repack": true,
+          "fit_target": 0,
+          "fit_min_ctx": 0,
+          "n_prompt": 32,
+          "n_gen": 0,
+          "n_depth": 0,
+          "test_time": "2026-11-25T09:51:06Z",
+          "avg_ns": 47001614,
+          "stddev_ns": 0,
+          "avg_ts": 680.827684,
+          "stddev_ts": 0.0,
+          "samples_ns": [
+            47001614
+          ],
+          "samples_ts": [
+            680.828
+          ]
+        },
+        {
+          "build_commit": "52f6e02",
+          "build_number": 1,
+          "cpu_info": "Intel(R) Core(TM) Ultra 5 245K",
+          "gpu_info": "GGML_OPENVINO_DEVICE=CPU - Intel(R) Core(TM) Ultra 5 245K, GGML_OPENVINO_DEVICE=GPU (selected) - Intel(R) Graphics (iGPU), GGML_OPENVINO_DEVICE=NPU - Intel(R) AI Boost (NPU 3720)",
+          "backends": "OPENVINO",
+          "model_filename": "/usr/share/ollama/.ollama/models/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+          "model_type": "qwen2 1B Q4_K - Medium",
+          "model_size": 391859712,
+          "model_n_params": 494032768,
+          "n_batch": 256,
+          "n_ubatch": 256,
+          "n_threads": 14,
+          "cpu_mask": "0x0",
+          "cpu_strict": false,
+          "poll": 50,
+          "type_k": "f16",
+          "type_v": "f16",
+          "n_gpu_layers": 99,
+          "n_cpu_moe": 0,
+          "split_mode": "layer",
+          "main_gpu": 0,
+          "no_kv_offload": false,
+          "flash_attn": 1,
+          "devices": "auto",
+          "tensor_split": "0.00",
+          "tensor_buft_overrides": "none",
+          "load_mode": "auto",
+          "lazy_mode": "auto",
+          "embeddings": false,
+          "no_op_offload": 0,
+          "no_host": false,
+          "repack": true,
+          "fit_target": 0,
+          "fit_min_ctx": 0,
+          "n_prompt": 0,
+          "n_gen": 8,
+          "n_depth": 0,
+          "test_time": "2026-11-25T09:51:09Z",
+          "avg_ns": 233051881,
+          "stddev_ns": 0,
+          "avg_ts": 34.32712,
+          "stddev_ts": 0.0,
+          "samples_ns": [
+            233051881
+          ],
+          "samples_ts": [
+            34.3271
+          ]
+        }
+      ],
+      "placement_evidence": {
+        "selected_device_verified": true,
+        "graph_splits": [
+          "1",
+          "1"
+        ],
+        "support_summary": [
+          "ov-supports-op: 13 op kind(s) accepted, 0 rejected -- every op was supported, so no split originated here"
+        ],
+        "offloaded_layers": [
+          [
+            "25",
+            "25"
+          ]
+        ],
+        "context_capacities": [
+          "1024",
+          "1024"
+        ]
+      },
+      "status": "ok"
+    },
+    {
+      "command": [
+        "$PRIVATE_PROJECT/experiments/openvino/vendor/llama.cpp/build-openvino/bin/llama-bench",
+        "-m",
+        "/usr/share/ollama/.ollama/models/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+        "-p",
+        "32",
+        "-n",
+        "8",
+        "-r",
+        "1",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "14",
+        "-ngl",
+        "99",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "json",
+        "--offline",
+        "-v"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 10.622390945999996,
+      "sampled_peak_rss_kib": 893680,
+      "before": {
+        "/proc/meminfo": "MemTotal:       31529912 kB\nMemFree:        18122692 kB\nMemAvailable:   24395700 kB\nBuffers:          249936 kB\nCached:          7524296 kB\nSwapCached:            0 kB\nActive:          6040260 kB\nInactive:        4096000 kB\nActive(anon):    3858060 kB\nInactive(anon):        0 kB\nActive(file):    2182200 kB\nInactive(file):  4096000 kB\nUnevictable:     1793844 kB\nMlocked:              32 kB\nSwapTotal:       4194300 kB\nSwapFree:        4194300 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              6928 kB\nWriteback:             0 kB\nAnonPages:       4156244 kB\nMapped:          1207548 kB\nShmem:           2022892 kB\nKReclaimable:     459444 kB\nSlab:             749004 kB\nSReclaimable:     459444 kB\nSUnreclaim:       289560 kB\nKernelStack:       24480 kB\nPageTables:        64140 kB\nSecPageTables:      7832 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    19959256 kB\nCommitted_AS:   18641760 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       74708 kB\nVmallocChunk:          0 kB\nPercpu:            20608 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:  1671168 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    567296 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      836392 kB\nDirectMap2M:    13295616 kB\nDirectMap1G:    18874368 kB",
+        "/proc/loadavg": "1.41 1.79 1.22 2/1517 19411",
+        "/sys/class/thermal/thermal_zone2/temp": "20000",
+        "/sys/class/thermal/thermal_zone0/temp": "16800",
+        "/sys/class/thermal/thermal_zone5/temp": "30000",
+        "/sys/class/thermal/thermal_zone3/temp": "41050",
+        "/sys/class/thermal/thermal_zone1/temp": "27800",
+        "/sys/class/thermal/thermal_zone6/temp": "41000",
+        "/sys/class/thermal/thermal_zone4/temp": "41000"
+      },
+      "after": {
+        "/proc/meminfo": "MemTotal:       31529912 kB\nMemFree:        17744148 kB\nMemAvailable:   24035304 kB\nBuffers:          250004 kB\nCached:          7561700 kB\nSwapCached:            0 kB\nActive:          6038752 kB\nInactive:        4109680 kB\nActive(anon):    3852988 kB\nInactive(anon):        0 kB\nActive(file):    2185764 kB\nInactive(file):  4109680 kB\nUnevictable:     1814104 kB\nMlocked:              32 kB\nSwapTotal:       4194300 kB\nSwapFree:        4194300 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:             20336 kB\nWriteback:             0 kB\nAnonPages:       4151336 kB\nMapped:          1202108 kB\nShmem:           2043140 kB\nKReclaimable:     460348 kB\nSlab:             751036 kB\nSReclaimable:     460348 kB\nSUnreclaim:       290688 kB\nKernelStack:       24672 kB\nPageTables:        66924 kB\nSecPageTables:      8348 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    19959256 kB\nCommitted_AS:   18674084 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       74652 kB\nVmallocChunk:          0 kB\nPercpu:            20608 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:  1689600 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    573440 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:     1588008 kB\nDirectMap2M:    17786880 kB\nDirectMap1G:    13631488 kB",
+        "/proc/loadavg": "1.57 1.82 1.23 1/1513 19516",
+        "/sys/class/thermal/thermal_zone2/temp": "20000",
+        "/sys/class/thermal/thermal_zone0/temp": "16800",
+        "/sys/class/thermal/thermal_zone5/temp": "32000",
+        "/sys/class/thermal/thermal_zone3/temp": "42050",
+        "/sys/class/thermal/thermal_zone1/temp": "27800",
+        "/sys/class/thermal/thermal_zone6/temp": "42000",
+        "/sys/class/thermal/thermal_zone4/temp": "42000"
+      },
+      "stdout": "$PRIVATE_PROJECT/experiments/openvino/results/qwen-smoke-flash/0.5b-NPU/stdout.txt",
+      "stderr": "$PRIVATE_PROJECT/experiments/openvino/results/qwen-smoke-flash/0.5b-NPU/stderr.txt",
+      "model": "qwen2.5:0.5b",
+      "device": "NPU",
+      "artifact": {
+        "model": "qwen2.5:0.5b",
+        "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+        "manifest": "/usr/share/ollama/.ollama/models/manifests/registry.ollama.ai/library/qwen2.5/0.5b",
+        "manifest_digest": "sha256:c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+        "size_bytes": 397807936,
+        "gguf_version": 3,
+        "tensor_count": 290,
+        "metadata": {
+          "general.architecture": "qwen2",
+          "general.type": "model",
+          "general.name": "Qwen2.5 0.5B Instruct",
+          "general.finetune": "Instruct",
+          "general.basename": "Qwen2.5",
+          "general.size_label": "0.5B",
+          "general.license": "apache-2.0",
+          "general.license.link": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/main/LICENSE",
+          "general.base_model.count": 1,
+          "general.base_model.0.name": "Qwen2.5 0.5B",
+          "general.base_model.0.organization": "Qwen",
+          "general.base_model.0.repo_url": "https://huggingface.co/Qwen/Qwen2.5-0.5B",
+          "general.tags": {
+            "element_type": 8,
+            "count": 2
+          },
+          "general.languages": {
+            "element_type": 8,
+            "count": 1
+          },
+          "qwen2.context_length": 32768,
+          "general.file_type": 15,
+          "general.quantization_version": 2
+        },
+        "tensor_types": {
+          "Q8_0": 13,
+          "F32": 121,
+          "Q6_K": 12,
+          "Q5_0": 132,
+          "Q4_K": 12
+        },
+        "elements_by_type": {
+          "Q8_0": 137510912,
+          "F32": 71552,
+          "Q6_K": 52297728,
+          "Q5_0": 251854848,
+          "Q4_K": 52297728
+        },
+        "header_end_offset": 5948196,
+        "tensor_data_read": false,
+        "blob_digest_recomputed": false
+      },
+      "environment_overrides": {
+        "GGML_OPENVINO_DEVICE": "NPU",
+        "GGML_OPENVINO_STATEFUL_EXECUTION": "0",
+        "GGML_OPENVINO_ENABLE_FALLBACK": "0",
+        "GGML_OPENVINO_LOG_UNSUPPORTED_OPS": "1",
+        "GGML_OPENVINO_LOG_SUPPORTS_OP": "1",
+        "GGML_OPENVINO_COMPILATION_NUM_THREADS": "4"
+      },
+      "benchmarks": [
+        {
+          "build_commit": "52f6e02",
+          "build_number": 1,
+          "cpu_info": "Intel(R) Core(TM) Ultra 5 245K",
+          "gpu_info": "GGML_OPENVINO_DEVICE=CPU - Intel(R) Core(TM) Ultra 5 245K, GGML_OPENVINO_DEVICE=GPU - Intel(R) Graphics (iGPU), GGML_OPENVINO_DEVICE=NPU (selected) - Intel(R) AI Boost (NPU 3720)",
+          "backends": "OPENVINO",
+          "model_filename": "/usr/share/ollama/.ollama/models/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+          "model_type": "qwen2 1B Q4_K - Medium",
+          "model_size": 391859712,
+          "model_n_params": 494032768,
+          "n_batch": 256,
+          "n_ubatch": 256,
+          "n_threads": 14,
+          "cpu_mask": "0x0",
+          "cpu_strict": false,
+          "poll": 50,
+          "type_k": "f16",
+          "type_v": "f16",
+          "n_gpu_layers": 99,
+          "n_cpu_moe": 0,
+          "split_mode": "layer",
+          "main_gpu": 0,
+          "no_kv_offload": false,
+          "flash_attn": 1,
+          "devices": "auto",
+          "tensor_split": "0.00",
+          "tensor_buft_overrides": "none",
+          "load_mode": "auto",
+          "lazy_mode": "auto",
+          "embeddings": false,
+          "no_op_offload": 0,
+          "no_host": false,
+          "repack": true,
+          "fit_target": 0,
+          "fit_min_ctx": 0,
+          "n_prompt": 32,
+          "n_gen": 0,
+          "n_depth": 0,
+          "test_time": "2026-11-25T09:51:14Z",
+          "avg_ns": 193490782,
+          "stddev_ns": 0,
+          "avg_ts": 165.382556,
+          "stddev_ts": 0.0,
+          "samples_ns": [
+            193490782
+          ],
+          "samples_ts": [
+            165.383
+          ]
+        },
+        {
+          "build_commit": "52f6e02",
+          "build_number": 1,
+          "cpu_info": "Intel(R) Core(TM) Ultra 5 245K",
+          "gpu_info": "GGML_OPENVINO_DEVICE=CPU - Intel(R) Core(TM) Ultra 5 245K, GGML_OPENVINO_DEVICE=GPU - Intel(R) Graphics (iGPU), GGML_OPENVINO_DEVICE=NPU (selected) - Intel(R) AI Boost (NPU 3720)",
+          "backends": "OPENVINO",
+          "model_filename": "/usr/share/ollama/.ollama/models/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+          "model_type": "qwen2 1B Q4_K - Medium",
+          "model_size": 391859712,
+          "model_n_params": 494032768,
+          "n_batch": 256,
+          "n_ubatch": 256,
+          "n_threads": 14,
+          "cpu_mask": "0x0",
+          "cpu_strict": false,
+          "poll": 50,
+          "type_k": "f16",
+          "type_v": "f16",
+          "n_gpu_layers": 99,
+          "n_cpu_moe": 0,
+          "split_mode": "layer",
+          "main_gpu": 0,
+          "no_kv_offload": false,
+          "flash_attn": 1,
+          "devices": "auto",
+          "tensor_split": "0.00",
+          "tensor_buft_overrides": "none",
+          "load_mode": "auto",
+          "lazy_mode": "auto",
+          "embeddings": false,
+          "no_op_offload": 0,
+          "no_host": false,
+          "repack": true,
+          "fit_target": 0,
+          "fit_min_ctx": 0,
+          "n_prompt": 0,
+          "n_gen": 8,
+          "n_depth": 0,
+          "test_time": "2026-11-25T09:51:19Z",
+          "avg_ns": 299639207,
+          "stddev_ns": 0,
+          "avg_ts": 26.698776,
+          "stddev_ts": 0.0,
+          "samples_ns": [
+            299639207
+          ],
+          "samples_ts": [
+            26.6988
+          ]
+        }
+      ],
+      "placement_evidence": {
+        "selected_device_verified": true,
+        "graph_splits": [
+          "1",
+          "1"
+        ],
+        "support_summary": [
+          "ov-supports-op: 13 op kind(s) accepted, 0 rejected -- every op was supported, so no split originated here"
+        ],
+        "offloaded_layers": [
+          [
+            "25",
+            "25"
+          ]
+        ],
+        "context_capacities": [
+          "1024",
+          "1024"
+        ]
+      },
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+device,size,batch,format,precision_hint,status,compile_ms,first_ms,median_ms,p95_ms,effective_gops,total_relative_l2,execution_relative_l2,error

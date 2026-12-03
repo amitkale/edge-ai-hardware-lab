@@ -1,0 +1,3 @@
+# Historical capacity-comparison runtime, repeated in December 2026.
+openvino==2026.4.1
+numpy==2.5.5

@@ -1,0 +1,749 @@
+{
+  "started_utc": "2026-12-03T05:34:46.350980+00:00",
+  "source_commit": "52f6e0247a5a7b0aecaa8e70ac128f6942899c4c",
+  "runner_sha256": "0cb85746b5e9fc368cf8280ea44e3f3a6e2ee1883913ed035fc2f706d45aa07d",
+  "patch": "--- a/tools/llama-bench/llama-bench.cpp\n+++ b/tools/llama-bench/llama-bench.cpp\n@@ -1308,7 +1308,14 @@\n     llama_context_params to_llama_cparams() const {\n         llama_context_params cparams = llama_context_default_params();\n \n-        cparams.n_ctx           = std::max(n_prompt + n_gen + n_depth, 1024); // ai-harness: matched context capacity\n+        // ai-harness: vary capacity without invoking automatic model fitting.\n+        // The default preserves the original four-model benchmark semantics.\n+        const char * capacity_env = std::getenv(\"AI_HARNESS_CONTEXT_CAPACITY\");\n+        const int requested_capacity = capacity_env ? std::stoi(capacity_env) : 1024;\n+        if (requested_capacity < n_prompt + n_gen + n_depth || requested_capacity <= 0) {\n+            throw std::invalid_argument(\"Context capacity cannot hold the benchmark workload\");\n+        }\n+        cparams.n_ctx           = requested_capacity; // ai-harness: matched context capacity\n         cparams.n_batch         = n_batch;\n         cparams.n_ubatch        = n_ubatch;\n         cparams.type_k          = type_k;\n",
+  "binary_sha256": "1fb739118be38e134ec7fa2220437453f69aae4c5a6af33dd70106a85971bcc4",
+  "implementation_sha256": "674235190c61713ec8e292a4e8eed09e388ed221ebaa89508f435d779d2206bd",
+  "host_environment": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "executable": "$REPO/.venv/bin/python",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "packages": {
+      "openvino": "2026.4.1",
+      "numpy": "2.5.5",
+      "nncf": null,
+      "psutil": null,
+      "matplotlib": null
+    },
+    "commands": {
+      "uname -a": {
+        "returncode": 0,
+        "stdout": "Linux REDACTED-HOST 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64 GNU/Linux\n",
+        "stderr": ""
+      },
+      "lscpu": {
+        "returncode": 0,
+        "stdout": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  14\nOn-line CPU(s) list:                     0-13\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) Ultra 5 245K\nCPU family:                              6\nModel:                                   198\nThread(s) per core:                      1\nCore(s) per socket:                      14\nSocket(s):                               1\nStepping:                                2\nCPU(s) scaling MHz:                      73%\nCPU max MHz:                             5200.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                8371.20\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdt_a rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk avx_vnni lam wbnoinvd dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq rdpid bus_lock_detect movdiri movdir64b fsrm md_clear serialize arch_lbr ibt flush_l1d arch_capabilities\nVirtualization:                          VT-x\nL1d cache:                               416 KiB (10 instances)\nL1i cache:                               640 KiB (10 instances)\nL2 cache:                                26 MiB (8 instances)\nL3 cache:                                24 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-13\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS Not affected; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+        "stderr": ""
+      },
+      "ollama --version": {
+        "returncode": 0,
+        "stdout": "ollama version is 0.40.18\n",
+        "stderr": ""
+      },
+      "dpkg-query -W *npu* *level-zero* *openvino*": {
+        "returncode": 1,
+        "stdout": "inputattach\t1:1.8.1-2build2\nintel-driver-compiler-npu\t1.38.0.20260910-34487311128~ubuntu26.04\nintel-fw-npu\t1.38.0.20260910-34487311128~ubuntu26.04\nintel-level-zero-npu\t1.38.0.20260910-34487311128~ubuntu26.04\nlibinput-bin\t1.31.1-1ubuntu1.2\nlibinput10:amd64\t1.31.1-1ubuntu1.2\n",
+        "stderr": "dpkg-query: no packages found matching *openvino*\n"
+      }
+    },
+    "snapshot": {
+      "process_status": "Name:\tpython\nUmask:\t0002\nState:\tR (running)\nTgid:\t20109\nNgid:\t0\nPid:\t20109\nPPid:\t19189\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 46 100 111 114 973 990 1000 \nNStgid:\t20109\nNSpid:\t20109\nNSpgid:\t19189\nNSsid:\t19189\nKthread:\t0\nVmPeak:\t   39172 kB\nVmSize:\t   39172 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   25416 kB\nVmRSS:\t   25416 kB\nRssAnon:\t   12900 kB\nRssFile:\t   12516 kB\nRssShmem:\t       0 kB\nVmData:\t   14656 kB\nVmStk:\t     136 kB\nVmExe:\t    3608 kB\nVmLib:\t    7568 kB\nVmPTE:\t     108 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/122983\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000000000002\nCapInh:\t0000000800000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\t3fff\nCpus_allowed_list:\t0-13\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t91\nnonvoluntary_ctxt_switches:\t30\nx86_Thread_features:\t\nx86_Thread_features_locked:",
+      "system_memory": "MemTotal:       31529900 kB\nMemFree:        18665096 kB\nMemAvailable:   24889188 kB\nBuffers:           56636 kB\nCached:          8099880 kB\nSwapCached:        42820 kB\nActive:          3342404 kB\nInactive:        8175380 kB\nActive(anon):     433276 kB\nInactive(anon):  4580660 kB\nActive(file):    2909128 kB\nInactive(file):  3594720 kB\nUnevictable:      296980 kB\nMlocked:              32 kB\nSwapTotal:       4194300 kB\nSwapFree:        4021380 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              4180 kB\nWriteback:             0 kB\nAnonPages:       3652108 kB\nMapped:          1019136 kB\nShmem:           1725252 kB\nKReclaimable:     359812 kB\nSlab:             657768 kB\nSReclaimable:     359812 kB\nSUnreclaim:       297956 kB\nKernelStack:       27708 kB\nPageTables:        61088 kB\nSecPageTables:     16096 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    19959248 kB\nCommitted_AS:   20880112 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       79400 kB\nVmallocChunk:          0 kB\nPercpu:            20288 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:  1425408 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      373536 kB\nDirectMap2M:     6418432 kB\nDirectMap1G:    26214400 kB",
+      "load": [
+        1.0107421875,
+        2.560546875,
+        2.3525390625
+      ],
+      "cpu_stat": "cpu  354931 190 34061 2300054 16598 0 509 0 0 0\ncpu0 47572 3 2303 142650 117 0 174 0 0 0\ncpu1 49952 13 3032 138418 2363 0 66 0 0 0\ncpu2 49125 116 3124 139246 1882 0 37 0 0 0\ncpu3 47903 3 2734 140805 2026 0 67 0 0 0\ncpu4 47138 1 2765 141573 2035 0 17 0 0 0\ncpu5 43595 1 2467 146205 78 0 37 0 0 0\ncpu6 11101 6 2659 176610 2778 0 8 0 0 0\ncpu7 10335 13 2468 178188 2204 0 9 0 0 0\ncpu8 9126 1 2207 179252 2536 0 41 0 0 0\ncpu9 7393 3 1953 183844 88 0 32 0 0 0\ncpu10 8922 9 2232 182142 114 0 4 0 0 0\ncpu11 8536 7 2296 182432 149 0 2 0 0 0\ncpu12 7427 2 2019 183867 128 0 3 0 0 0\ncpu13 6799 4 1797 184817 94 0 6 0 0 0\nintr 13851680 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 19272 0 0 0 0 0 0 0 0 62 33811 23883 27829 10946 15463 14789 16118 20834 13207 10564 12811 23621 30627 10638 22 194 22942 1543 2002 1422 1267 1098 926 1104 2088 3763 6204 1147 781 1245 1742 2 0 969568 5553 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nctxt 17712861\nbtime 1796274143\nprocesses 20133\nprocs_running 4\nprocs_blocked 0\nsoftirq 7471801 13003 798113 416 54351 9088 0 11693 2352064 66 4233007",
+      "temperatures": {
+        "/sys/class/thermal/thermal_zone2/temp": "20000",
+        "/sys/class/thermal/thermal_zone0/temp": "16800",
+        "/sys/class/thermal/thermal_zone5/temp": "43000",
+        "/sys/class/thermal/thermal_zone3/temp": "32000",
+        "/sys/class/thermal/thermal_zone1/temp": "27800",
+        "/sys/class/thermal/thermal_zone6/temp": "42000",
+        "/sys/class/thermal/thermal_zone4/temp": "42050"
+      },
+      "frequencies": {
+        "/sys/devices/system/cpu/cpu11/cpufreq/scaling_cur_freq": "4622191",
+        "/sys/devices/system/cpu/cpu9/cpufreq/scaling_cur_freq": "4589351",
+        "/sys/devices/system/cpu/cpu7/cpufreq/scaling_cur_freq": "4601579",
+        "/sys/devices/system/cpu/cpu5/cpufreq/scaling_cur_freq": "4309853",
+        "/sys/devices/system/cpu/cpu3/cpufreq/scaling_cur_freq": "800000",
+        "/sys/devices/system/cpu/cpu1/cpufreq/scaling_cur_freq": "2325891",
+        "/sys/devices/system/cpu/cpu12/cpufreq/scaling_cur_freq": "4603279",
+        "/sys/devices/system/cpu/cpu10/cpufreq/scaling_cur_freq": "4600465",
+        "/sys/devices/system/cpu/cpu8/cpufreq/scaling_cur_freq": "4597841",
+        "/sys/devices/system/cpu/cpu6/cpufreq/scaling_cur_freq": "4600765",
+        "/sys/devices/system/cpu/cpu4/cpufreq/scaling_cur_freq": "864380",
+        "/sys/devices/system/cpu/cpu2/cpufreq/scaling_cur_freq": "4596609",
+        "/sys/devices/system/cpu/cpu13/cpufreq/scaling_cur_freq": "4603792",
+        "/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq": "5000000"
+      },
+      "accelerator_memory": null,
+      "accelerator_memory_note": "Unavailable: integrated shared memory has no portable per-process OpenVINO counter."
+    },
+    "device_nodes": {
+      "/dev/dri": true,
+      "/dev/accel": true
+    }
+  },
+  "model": {
+    "model": "qwen2.5:7b",
+    "blob": "$REPO/artifacts/qwen2.5-7b-instruct-q4_k_m.gguf",
+    "manifest": "/usr/share/ollama/.ollama/models/manifests/registry.ollama.ai/library/qwen2.5/7b",
+    "manifest_digest": "sha256:2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+    "size_bytes": 4683073952,
+    "gguf_version": 3,
+    "tensor_count": 339,
+    "metadata": {
+      "general.architecture": "qwen2",
+      "general.type": "model",
+      "general.name": "Qwen2.5 7B Instruct",
+      "general.finetune": "Instruct",
+      "general.basename": "Qwen2.5",
+      "general.size_label": "7B",
+      "general.license": "apache-2.0",
+      "general.license.link": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/LICENSE",
+      "general.base_model.count": 1,
+      "general.base_model.0.name": "Qwen2.5 7B",
+      "general.base_model.0.organization": "Qwen",
+      "general.base_model.0.repo_url": "https://huggingface.co/Qwen/Qwen2.5-7B",
+      "general.tags": {
+        "element_type": 8,
+        "count": 2
+      },
+      "general.languages": {
+        "element_type": 8,
+        "count": 1
+      },
+      "qwen2.context_length": 32768,
+      "general.file_type": 15,
+      "general.quantization_version": 2
+    },
+    "tensor_types": {
+      "Q4_K": 169,
+      "F32": 141,
+      "Q6_K": 29
+    },
+    "elements_by_type": {
+      "Q4_K": 6094061568,
+      "F32": 333312,
+      "Q6_K": 1521221632
+    },
+    "header_end_offset": 5953935,
+    "tensor_data_read": false,
+    "blob_digest_recomputed": false,
+    "sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730"
+  },
+  "arguments": {
+    "device": "NPU",
+    "capacities": [
+      256,
+      512,
+      768,
+      1024
+    ],
+    "repetitions": 5,
+    "generate": 128,
+    "output": "$RAW_RESULTS/NPU"
+  },
+  "cases": [
+    {
+      "command": [
+        "$REPO/platforms/intel/core-ultra-5-245k/openvino/vendor/llama.cpp/build-openvino/bin/llama-bench",
+        "-m",
+        "$REPO/artifacts/qwen2.5-7b-instruct-q4_k_m.gguf",
+        "-p",
+        "0",
+        "-n",
+        "128",
+        "-r",
+        "5",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "14",
+        "-ngl",
+        "99",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "json",
+        "--offline",
+        "-v"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 144.86253958300017,
+      "sampled_peak_rss_kib": 4831512,
+      "before": {
+        "/proc/meminfo": "MemTotal:       31529900 kB\nMemFree:        18664220 kB\nMemAvailable:   24888312 kB\nBuffers:           56640 kB\nCached:          8099876 kB\nSwapCached:        42820 kB\nActive:          3342404 kB\nInactive:        8175348 kB\nActive(anon):     433276 kB\nInactive(anon):  4580628 kB\nActive(file):    2909128 kB\nInactive(file):  3594720 kB\nUnevictable:      296980 kB\nMlocked:              32 kB\nSwapTotal:       4194300 kB\nSwapFree:        4021380 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              4180 kB\nWriteback:             0 kB\nAnonPages:       3652368 kB\nMapped:          1019136 kB\nShmem:           1725252 kB\nKReclaimable:     359812 kB\nSlab:             657768 kB\nSReclaimable:     359812 kB\nSUnreclaim:       297956 kB\nKernelStack:       27708 kB\nPageTables:        61088 kB\nSecPageTables:     16096 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    19959248 kB\nCommitted_AS:   20880112 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       79400 kB\nVmallocChunk:          0 kB\nPercpu:            20288 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:  1425408 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      373536 kB\nDirectMap2M:     6418432 kB\nDirectMap1G:    26214400 kB",
+        "/proc/loadavg": "1.01 2.56 2.35 5/1717 20120",
+        "/sys/class/thermal/thermal_zone2/temp": "20000",
+        "/sys/class/thermal/thermal_zone0/temp": "16800",
+        "/sys/class/thermal/thermal_zone5/temp": "42000",
+        "/sys/class/thermal/thermal_zone3/temp": "32000",
+        "/sys/class/thermal/thermal_zone1/temp": "27800",
+        "/sys/class/thermal/thermal_zone6/temp": "42000",
+        "/sys/class/thermal/thermal_zone4/temp": "42050"
+      },
+      "after": {
+        "/proc/meminfo": "MemTotal:       31529900 kB\nMemFree:        18759240 kB\nMemAvailable:   25021576 kB\nBuffers:           57540 kB\nCached:          8013732 kB\nSwapCached:        43048 kB\nActive:          3379120 kB\nInactive:        8104920 kB\nActive(anon):     436204 kB\nInactive(anon):  4506040 kB\nActive(file):    2942916 kB\nInactive(file):  3598880 kB\nUnevictable:      240716 kB\nMlocked:              32 kB\nSwapTotal:       4194300 kB\nSwapFree:        4021532 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              1616 kB\nWriteback:             0 kB\nAnonPages:       3647588 kB\nMapped:          1019120 kB\nShmem:           1603328 kB\nKReclaimable:     360404 kB\nSlab:             657268 kB\nSReclaimable:     360404 kB\nSUnreclaim:       296864 kB\nKernelStack:       27696 kB\nPageTables:        65916 kB\nSecPageTables:     17536 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    19959248 kB\nCommitted_AS:   20745744 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       79304 kB\nVmallocChunk:          0 kB\nPercpu:            20288 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:  1310720 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:     2808608 kB\nDirectMap2M:    27052032 kB\nDirectMap1G:     3145728 kB",
+        "/proc/loadavg": "0.39 1.77 2.09 1/1711 20213",
+        "/sys/class/thermal/thermal_zone2/temp": "20000",
+        "/sys/class/thermal/thermal_zone0/temp": "16800",
+        "/sys/class/thermal/thermal_zone5/temp": "40000",
+        "/sys/class/thermal/thermal_zone3/temp": "31000",
+        "/sys/class/thermal/thermal_zone1/temp": "27800",
+        "/sys/class/thermal/thermal_zone6/temp": "41000",
+        "/sys/class/thermal/thermal_zone4/temp": "41050"
+      },
+      "stdout": "$RAW_RESULTS/NPU/capacity-256/stdout.txt",
+      "stderr": "$RAW_RESULTS/NPU/capacity-256/stderr.txt",
+      "device": "NPU",
+      "requested_capacity": 256,
+      "status": "ok",
+      "environment_overrides": {
+        "AI_HARNESS_CONTEXT_CAPACITY": "256",
+        "GGML_OPENVINO_DEVICE": "NPU",
+        "GGML_OPENVINO_STATEFUL_EXECUTION": "0",
+        "GGML_OPENVINO_ENABLE_FALLBACK": "0",
+        "GGML_OPENVINO_LOG_UNSUPPORTED_OPS": "1",
+        "GGML_OPENVINO_LOG_SUPPORTS_OP": "1",
+        "GGML_OPENVINO_COMPILATION_NUM_THREADS": "4"
+      },
+      "benchmarks": [
+        {
+          "build_commit": "52f6e02",
+          "build_number": 1,
+          "cpu_info": "Intel(R) Core(TM) Ultra 5 245K",
+          "gpu_info": "GGML_OPENVINO_DEVICE=CPU - Intel(R) Core(TM) Ultra 5 245K, GGML_OPENVINO_DEVICE=GPU - Intel(R) Graphics (iGPU), GGML_OPENVINO_DEVICE=NPU (selected) - Intel(R) AI Boost (NPU 3720)",
+          "backends": "OPENVINO",
+          "model_filename": "$REPO/artifacts/qwen2.5-7b-instruct-q4_k_m.gguf",
+          "model_type": "qwen2 7B Q4_K - Medium",
+          "model_size": 4677120000,
+          "model_n_params": 7615616512,
+          "n_batch": 256,
+          "n_ubatch": 256,
+          "n_threads": 14,
+          "cpu_mask": "0x0",
+          "cpu_strict": false,
+          "poll": 50,
+          "type_k": "f16",
+          "type_v": "f16",
+          "n_gpu_layers": 99,
+          "n_cpu_moe": 0,
+          "split_mode": "layer",
+          "main_gpu": 0,
+          "no_kv_offload": false,
+          "flash_attn": 1,
+          "devices": "auto",
+          "tensor_split": "0.00",
+          "tensor_buft_overrides": "none",
+          "load_mode": "auto",
+          "lazy_mode": "auto",
+          "embeddings": false,
+          "no_op_offload": 0,
+          "no_host": false,
+          "repack": true,
+          "fit_target": 0,
+          "fit_min_ctx": 0,
+          "n_prompt": 0,
+          "n_gen": 128,
+          "n_depth": 0,
+          "test_time": "2026-12-03T05:35:24Z",
+          "avg_ns": 20161604965,
+          "stddev_ns": 121608409,
+          "avg_ts": 6.348885,
+          "stddev_ts": 0.038187,
+          "samples_ns": [
+            20015626793,
+            20141837579,
+            20349260794,
+            20119032551,
+            20182267108
+          ],
+          "samples_ts": [
+            6.395,
+            6.35493,
+            6.29015,
+            6.36213,
+            6.3422
+          ]
+        }
+      ],
+      "effective_capacity": 256,
+      "placement": {
+        "selected": true,
+        "partitions": [
+          "1"
+        ],
+        "offloaded_layers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "support": [
+          "ov-supports-op: 13 op kind(s) accepted, 0 rejected -- every op was supported, so no split originated here"
+        ]
+      },
+      "mean_tokens_s": 6.348885182076442,
+      "median_tokens_s": 6.354931594397006,
+      "stdev_tokens_s": 0.038186823705166906,
+      "mean_ms_per_token": 157.5125387890625
+    },
+    {
+      "command": [
+        "$REPO/platforms/intel/core-ultra-5-245k/openvino/vendor/llama.cpp/build-openvino/bin/llama-bench",
+        "-m",
+        "$REPO/artifacts/qwen2.5-7b-instruct-q4_k_m.gguf",
+        "-p",
+        "0",
+        "-n",
+        "128",
+        "-r",
+        "5",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "14",
+        "-ngl",
+        "99",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "json",
+        "--offline",
+        "-v"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 152.09719917300026,
+      "sampled_peak_rss_kib": 4831644,
+      "before": {
+        "/proc/meminfo": "MemTotal:       31529900 kB\nMemFree:        18758692 kB\nMemAvailable:   25021028 kB\nBuffers:           57544 kB\nCached:          8013728 kB\nSwapCached:        43048 kB\nActive:          3379536 kB\nInactive:        8104920 kB\nActive(anon):     436620 kB\nInactive(anon):  4506040 kB\nActive(file):    2942916 kB\nInactive(file):  3598880 kB\nUnevictable:      240716 kB\nMlocked:              32 kB\nSwapTotal:       4194300 kB\nSwapFree:        4021532 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              1616 kB\nWriteback:             0 kB\nAnonPages:       3647968 kB\nMapped:          1019120 kB\nShmem:           1603328 kB\nKReclaimable:     360404 kB\nSlab:             657268 kB\nSReclaimable:     360404 kB\nSUnreclaim:       296864 kB\nKernelStack:       27696 kB\nPageTables:        65912 kB\nSecPageTables:     17536 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    19959248 kB\nCommitted_AS:   20746404 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       79304 kB\nVmallocChunk:          0 kB\nPercpu:            20288 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:  1310720 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:     2808608 kB\nDirectMap2M:    27052032 kB\nDirectMap1G:     3145728 kB",
+        "/proc/loadavg": "0.39 1.77 2.09 3/1711 20213",
+        "/sys/class/thermal/thermal_zone2/temp": "20000",
+        "/sys/class/thermal/thermal_zone0/temp": "16800",
+        "/sys/class/thermal/thermal_zone5/temp": "42000",
+        "/sys/class/thermal/thermal_zone3/temp": "31000",
+        "/sys/class/thermal/thermal_zone1/temp": "27800",
+        "/sys/class/thermal/thermal_zone6/temp": "41000",
+        "/sys/class/thermal/thermal_zone4/temp": "41050"
+      },
+      "after": {
+        "/proc/meminfo": "MemTotal:       31529900 kB\nMemFree:        18730988 kB\nMemAvailable:   25028024 kB\nBuffers:           58084 kB\nCached:          8043028 kB\nSwapCached:        43076 kB\nActive:          3405956 kB\nInactive:        8103108 kB\nActive(anon):     430840 kB\nInactive(anon):  4501988 kB\nActive(file):    2975116 kB\nInactive(file):  3601120 kB\nUnevictable:      243064 kB\nMlocked:              32 kB\nSwapTotal:       4194300 kB\nSwapFree:        4021828 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              1620 kB\nWriteback:             0 kB\nAnonPages:       3645176 kB\nMapped:           995836 kB\nShmem:           1599524 kB\nKReclaimable:     360924 kB\nSlab:             657348 kB\nSReclaimable:     360924 kB\nSUnreclaim:       296424 kB\nKernelStack:       27680 kB\nPageTables:        68984 kB\nSecPageTables:     19068 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    19959248 kB\nCommitted_AS:   20721768 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       79168 kB\nVmallocChunk:          0 kB\nPercpu:            20288 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:  1310720 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:     4434720 kB\nDirectMap2M:    27523072 kB\nDirectMap1G:     1048576 kB",
+        "/proc/loadavg": "0.85 1.43 1.91 1/1708 20306",
+        "/sys/class/thermal/thermal_zone2/temp": "20000",
+        "/sys/class/thermal/thermal_zone0/temp": "16800",
+        "/sys/class/thermal/thermal_zone5/temp": "40000",
+        "/sys/class/thermal/thermal_zone3/temp": "31000",
+        "/sys/class/thermal/thermal_zone1/temp": "27800",
+        "/sys/class/thermal/thermal_zone6/temp": "40000",
+        "/sys/class/thermal/thermal_zone4/temp": "41050"
+      },
+      "stdout": "$RAW_RESULTS/NPU/capacity-512/stdout.txt",
+      "stderr": "$RAW_RESULTS/NPU/capacity-512/stderr.txt",
+      "device": "NPU",
+      "requested_capacity": 512,
+      "status": "ok",
+      "environment_overrides": {
+        "AI_HARNESS_CONTEXT_CAPACITY": "512",
+        "GGML_OPENVINO_DEVICE": "NPU",
+        "GGML_OPENVINO_STATEFUL_EXECUTION": "0",
+        "GGML_OPENVINO_ENABLE_FALLBACK": "0",
+        "GGML_OPENVINO_LOG_UNSUPPORTED_OPS": "1",
+        "GGML_OPENVINO_LOG_SUPPORTS_OP": "1",
+        "GGML_OPENVINO_COMPILATION_NUM_THREADS": "4"
+      },
+      "benchmarks": [
+        {
+          "build_commit": "52f6e02",
+          "build_number": 1,
+          "cpu_info": "Intel(R) Core(TM) Ultra 5 245K",
+          "gpu_info": "GGML_OPENVINO_DEVICE=CPU - Intel(R) Core(TM) Ultra 5 245K, GGML_OPENVINO_DEVICE=GPU - Intel(R) Graphics (iGPU), GGML_OPENVINO_DEVICE=NPU (selected) - Intel(R) AI Boost (NPU 3720)",
+          "backends": "OPENVINO",
+          "model_filename": "$REPO/artifacts/qwen2.5-7b-instruct-q4_k_m.gguf",
+          "model_type": "qwen2 7B Q4_K - Medium",
+          "model_size": 4677120000,
+          "model_n_params": 7615616512,
+          "n_batch": 256,
+          "n_ubatch": 256,
+          "n_threads": 14,
+          "cpu_mask": "0x0",
+          "cpu_strict": false,
+          "poll": 50,
+          "type_k": "f16",
+          "type_v": "f16",
+          "n_gpu_layers": 99,
+          "n_cpu_moe": 0,
+          "split_mode": "layer",
+          "main_gpu": 0,
+          "no_kv_offload": false,
+          "flash_attn": 1,
+          "devices": "auto",
+          "tensor_split": "0.00",
+          "tensor_buft_overrides": "none",
+          "load_mode": "auto",
+          "lazy_mode": "auto",
+          "embeddings": false,
+          "no_op_offload": 0,
+          "no_host": false,
+          "repack": true,
+          "fit_target": 0,
+          "fit_min_ctx": 0,
+          "n_prompt": 0,
+          "n_gen": 128,
+          "n_depth": 0,
+          "test_time": "2026-12-03T05:37:49Z",
+          "avg_ns": 21617090579,
+          "stddev_ns": 144720998,
+          "avg_ts": 5.921452,
+          "stddev_ts": 0.039447,
+          "samples_ns": [
+            21600487038,
+            21853207132,
+            21606530463,
+            21458726316,
+            21566501946
+          ],
+          "samples_ts": [
+            5.92579,
+            5.85726,
+            5.92413,
+            5.96494,
+            5.93513
+          ]
+        }
+      ],
+      "effective_capacity": 512,
+      "placement": {
+        "selected": true,
+        "partitions": [
+          "1"
+        ],
+        "offloaded_layers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "support": [
+          "ov-supports-op: 13 op kind(s) accepted, 0 rejected -- every op was supported, so no split originated here"
+        ]
+      },
+      "mean_tokens_s": 5.921452128316178,
+      "median_tokens_s": 5.925792310831691,
+      "stdev_tokens_s": 0.03944742665429679,
+      "mean_ms_per_token": 168.8835201484375
+    },
+    {
+      "command": [
+        "$REPO/platforms/intel/core-ultra-5-245k/openvino/vendor/llama.cpp/build-openvino/bin/llama-bench",
+        "-m",
+        "$REPO/artifacts/qwen2.5-7b-instruct-q4_k_m.gguf",
+        "-p",
+        "0",
+        "-n",
+        "128",
+        "-r",
+        "5",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "14",
+        "-ngl",
+        "99",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "json",
+        "--offline",
+        "-v"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 162.14420253199978,
+      "sampled_peak_rss_kib": 4831640,
+      "before": {
+        "/proc/meminfo": "MemTotal:       31529900 kB\nMemFree:        18730672 kB\nMemAvailable:   25027708 kB\nBuffers:           58088 kB\nCached:          8043024 kB\nSwapCached:        43076 kB\nActive:          3406248 kB\nInactive:        8103108 kB\nActive(anon):     431132 kB\nInactive(anon):  4501988 kB\nActive(file):    2975116 kB\nInactive(file):  3601120 kB\nUnevictable:      243064 kB\nMlocked:              32 kB\nSwapTotal:       4194300 kB\nSwapFree:        4021828 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              1620 kB\nWriteback:             0 kB\nAnonPages:       3645468 kB\nMapped:           995836 kB\nShmem:           1599524 kB\nKReclaimable:     360924 kB\nSlab:             657348 kB\nSReclaimable:     360924 kB\nSUnreclaim:       296424 kB\nKernelStack:       27680 kB\nPageTables:        68984 kB\nSecPageTables:     19068 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    19959248 kB\nCommitted_AS:   20722160 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       79168 kB\nVmallocChunk:          0 kB\nPercpu:            20288 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:  1310720 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:     4434720 kB\nDirectMap2M:    27523072 kB\nDirectMap1G:     1048576 kB",
+        "/proc/loadavg": "0.85 1.43 1.91 3/1708 20306",
+        "/sys/class/thermal/thermal_zone2/temp": "20000",
+        "/sys/class/thermal/thermal_zone0/temp": "16800",
+        "/sys/class/thermal/thermal_zone5/temp": "41000",
+        "/sys/class/thermal/thermal_zone3/temp": "31000",
+        "/sys/class/thermal/thermal_zone1/temp": "27800",
+        "/sys/class/thermal/thermal_zone6/temp": "40000",
+        "/sys/class/thermal/thermal_zone4/temp": "40050"
+      },
+      "after": {
+        "/proc/meminfo": "MemTotal:       31529900 kB\nMemFree:        18692152 kB\nMemAvailable:   25023084 kB\nBuffers:           58640 kB\nCached:          8077068 kB\nSwapCached:        43160 kB\nActive:          3448888 kB\nInactive:        8104436 kB\nActive(anon):     442724 kB\nInactive(anon):  4500596 kB\nActive(file):    3006164 kB\nInactive(file):  3603840 kB\nUnevictable:      244908 kB\nMlocked:              32 kB\nSwapTotal:       4194300 kB\nSwapFree:        4021828 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              1292 kB\nWriteback:             0 kB\nAnonPages:       3656532 kB\nMapped:           995620 kB\nShmem:           1601360 kB\nKReclaimable:     361180 kB\nSlab:             657664 kB\nSReclaimable:     361180 kB\nSUnreclaim:       296484 kB\nKernelStack:       27536 kB\nPageTables:        70088 kB\nSecPageTables:     18856 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    19959248 kB\nCommitted_AS:   20794564 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       79120 kB\nVmallocChunk:          0 kB\nPercpu:            20288 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:  1312768 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:     5051168 kB\nDirectMap2M:    26906624 kB\nDirectMap1G:     1048576 kB",
+        "/proc/loadavg": "0.50 1.16 1.74 1/1708 20400",
+        "/sys/class/thermal/thermal_zone2/temp": "20000",
+        "/sys/class/thermal/thermal_zone0/temp": "16800",
+        "/sys/class/thermal/thermal_zone5/temp": "41000",
+        "/sys/class/thermal/thermal_zone3/temp": "30000",
+        "/sys/class/thermal/thermal_zone1/temp": "27800",
+        "/sys/class/thermal/thermal_zone6/temp": "41000",
+        "/sys/class/thermal/thermal_zone4/temp": "41050"
+      },
+      "stdout": "$RAW_RESULTS/NPU/capacity-768/stdout.txt",
+      "stderr": "$RAW_RESULTS/NPU/capacity-768/stderr.txt",
+      "device": "NPU",
+      "requested_capacity": 768,
+      "status": "ok",
+      "environment_overrides": {
+        "AI_HARNESS_CONTEXT_CAPACITY": "768",
+        "GGML_OPENVINO_DEVICE": "NPU",
+        "GGML_OPENVINO_STATEFUL_EXECUTION": "0",
+        "GGML_OPENVINO_ENABLE_FALLBACK": "0",
+        "GGML_OPENVINO_LOG_UNSUPPORTED_OPS": "1",
+        "GGML_OPENVINO_LOG_SUPPORTS_OP": "1",
+        "GGML_OPENVINO_COMPILATION_NUM_THREADS": "4"
+      },
+      "benchmarks": [
+        {
+          "build_commit": "52f6e02",
+          "build_number": 1,
+          "cpu_info": "Intel(R) Core(TM) Ultra 5 245K",
+          "gpu_info": "GGML_OPENVINO_DEVICE=CPU - Intel(R) Core(TM) Ultra 5 245K, GGML_OPENVINO_DEVICE=GPU - Intel(R) Graphics (iGPU), GGML_OPENVINO_DEVICE=NPU (selected) - Intel(R) AI Boost (NPU 3720)",
+          "backends": "OPENVINO",
+          "model_filename": "$REPO/artifacts/qwen2.5-7b-instruct-q4_k_m.gguf",
+          "model_type": "qwen2 7B Q4_K - Medium",
+          "model_size": 4677120000,
+          "model_n_params": 7615616512,
+          "n_batch": 256,
+          "n_ubatch": 256,
+          "n_threads": 14,
+          "cpu_mask": "0x0",
+          "cpu_strict": false,
+          "poll": 50,
+          "type_k": "f16",
+          "type_v": "f16",
+          "n_gpu_layers": 99,
+          "n_cpu_moe": 0,
+          "split_mode": "layer",
+          "main_gpu": 0,
+          "no_kv_offload": false,
+          "flash_attn": 1,
+          "devices": "auto",
+          "tensor_split": "0.00",
+          "tensor_buft_overrides": "none",
+          "load_mode": "auto",
+          "lazy_mode": "auto",
+          "embeddings": false,
+          "no_op_offload": 0,
+          "no_host": false,
+          "repack": true,
+          "fit_target": 0,
+          "fit_min_ctx": 0,
+          "n_prompt": 0,
+          "n_gen": 128,
+          "n_depth": 0,
+          "test_time": "2026-12-03T05:40:21Z",
+          "avg_ns": 23622271653,
+          "stddev_ns": 226299616,
+          "avg_ts": 5.419015,
+          "stddev_ts": 0.052142,
+          "samples_ns": [
+            23841255773,
+            23696344799,
+            23789479307,
+            23485746881,
+            23298531507
+          ],
+          "samples_ts": [
+            5.36884,
+            5.40168,
+            5.38053,
+            5.45011,
+            5.49391
+          ]
+        }
+      ],
+      "effective_capacity": 768,
+      "placement": {
+        "selected": true,
+        "partitions": [
+          "1"
+        ],
+        "offloaded_layers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "support": [
+          "ov-supports-op: 13 op kind(s) accepted, 0 rejected -- every op was supported, so no split originated here"
+        ]
+      },
+      "mean_tokens_s": 5.41901479274363,
+      "median_tokens_s": 5.40167697109985,
+      "stdev_tokens_s": 0.0521415647608992,
+      "mean_ms_per_token": 184.54899729218752
+    },
+    {
+      "command": [
+        "$REPO/platforms/intel/core-ultra-5-245k/openvino/vendor/llama.cpp/build-openvino/bin/llama-bench",
+        "-m",
+        "$REPO/artifacts/qwen2.5-7b-instruct-q4_k_m.gguf",
+        "-p",
+        "0",
+        "-n",
+        "128",
+        "-r",
+        "5",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "14",
+        "-ngl",
+        "99",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "json",
+        "--offline",
+        "-v"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 279.5926300629999,
+      "sampled_peak_rss_kib": 4831568,
+      "before": {
+        "/proc/meminfo": "MemTotal:       31529900 kB\nMemFree:        18692152 kB\nMemAvailable:   25023084 kB\nBuffers:           58644 kB\nCached:          8077064 kB\nSwapCached:        43160 kB\nActive:          3448888 kB\nInactive:        8104436 kB\nActive(anon):     442724 kB\nInactive(anon):  4500596 kB\nActive(file):    3006164 kB\nInactive(file):  3603840 kB\nUnevictable:      244908 kB\nMlocked:              32 kB\nSwapTotal:       4194300 kB\nSwapFree:        4021828 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              1292 kB\nWriteback:             0 kB\nAnonPages:       3656532 kB\nMapped:           995620 kB\nShmem:           1601360 kB\nKReclaimable:     361180 kB\nSlab:             657664 kB\nSReclaimable:     361180 kB\nSUnreclaim:       296484 kB\nKernelStack:       27536 kB\nPageTables:        70088 kB\nSecPageTables:     18856 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    19959248 kB\nCommitted_AS:   20794564 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       79120 kB\nVmallocChunk:          0 kB\nPercpu:            20288 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:  1312768 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:     5051168 kB\nDirectMap2M:    26906624 kB\nDirectMap1G:     1048576 kB",
+        "/proc/loadavg": "0.50 1.16 1.74 1/1708 20400",
+        "/sys/class/thermal/thermal_zone2/temp": "20000",
+        "/sys/class/thermal/thermal_zone0/temp": "16800",
+        "/sys/class/thermal/thermal_zone5/temp": "41000",
+        "/sys/class/thermal/thermal_zone3/temp": "30000",
+        "/sys/class/thermal/thermal_zone1/temp": "27800",
+        "/sys/class/thermal/thermal_zone6/temp": "41000",
+        "/sys/class/thermal/thermal_zone4/temp": "41050"
+      },
+      "after": {
+        "/proc/meminfo": "MemTotal:       31529900 kB\nMemFree:        19101576 kB\nMemAvailable:   25534608 kB\nBuffers:           64032 kB\nCached:          8150972 kB\nSwapCached:        42952 kB\nActive:          3626044 kB\nInactive:        7518372 kB\nActive(anon):     584680 kB\nInactive(anon):  3848288 kB\nActive(file):    3041364 kB\nInactive(file):  3670084 kB\nUnevictable:      244588 kB\nMlocked:              32 kB\nSwapTotal:       4194300 kB\nSwapFree:        4022364 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              1892 kB\nWriteback:             0 kB\nAnonPages:       3168068 kB\nMapped:           999796 kB\nShmem:           1600848 kB\nKReclaimable:     362496 kB\nSlab:             658800 kB\nSReclaimable:     362496 kB\nSUnreclaim:       296304 kB\nKernelStack:       27568 kB\nPageTables:        71604 kB\nSecPageTables:     19408 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    19959248 kB\nCommitted_AS:   20335012 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       79168 kB\nVmallocChunk:          0 kB\nPercpu:            20288 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:  1312768 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:               0 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:     5835552 kB\nDirectMap2M:    26122240 kB\nDirectMap1G:     1048576 kB",
+        "/proc/loadavg": "0.33 0.85 1.46 2/1708 20576",
+        "/sys/class/thermal/thermal_zone2/temp": "20000",
+        "/sys/class/thermal/thermal_zone0/temp": "16800",
+        "/sys/class/thermal/thermal_zone5/temp": "41000",
+        "/sys/class/thermal/thermal_zone3/temp": "29000",
+        "/sys/class/thermal/thermal_zone1/temp": "27800",
+        "/sys/class/thermal/thermal_zone6/temp": "40000",
+        "/sys/class/thermal/thermal_zone4/temp": "40050"
+      },
+      "stdout": "$RAW_RESULTS/NPU/capacity-1024/stdout.txt",
+      "stderr": "$RAW_RESULTS/NPU/capacity-1024/stderr.txt",
+      "device": "NPU",
+      "requested_capacity": 1024,
+      "status": "ok",
+      "environment_overrides": {
+        "AI_HARNESS_CONTEXT_CAPACITY": "1024",
+        "GGML_OPENVINO_DEVICE": "NPU",
+        "GGML_OPENVINO_STATEFUL_EXECUTION": "0",
+        "GGML_OPENVINO_ENABLE_FALLBACK": "0",
+        "GGML_OPENVINO_LOG_UNSUPPORTED_OPS": "1",
+        "GGML_OPENVINO_LOG_SUPPORTS_OP": "1",
+        "GGML_OPENVINO_COMPILATION_NUM_THREADS": "4"
+      },
+      "benchmarks": [
+        {
+          "build_commit": "52f6e02",
+          "build_number": 1,
+          "cpu_info": "Intel(R) Core(TM) Ultra 5 245K",
+          "gpu_info": "GGML_OPENVINO_DEVICE=CPU - Intel(R) Core(TM) Ultra 5 245K, GGML_OPENVINO_DEVICE=GPU - Intel(R) Graphics (iGPU), GGML_OPENVINO_DEVICE=NPU (selected) - Intel(R) AI Boost (NPU 3720)",
+          "backends": "OPENVINO",
+          "model_filename": "$REPO/artifacts/qwen2.5-7b-instruct-q4_k_m.gguf",
+          "model_type": "qwen2 7B Q4_K - Medium",
+          "model_size": 4677120000,
+          "model_n_params": 7615616512,
+          "n_batch": 256,
+          "n_ubatch": 256,
+          "n_threads": 14,
+          "cpu_mask": "0x0",
+          "cpu_strict": false,
+          "poll": 50,
+          "type_k": "f16",
+          "type_v": "f16",
+          "n_gpu_layers": 99,
+          "n_cpu_moe": 0,
+          "split_mode": "layer",
+          "main_gpu": 0,
+          "no_kv_offload": false,
+          "flash_attn": 1,
+          "devices": "auto",
+          "tensor_split": "0.00",
+          "tensor_buft_overrides": "none",
+          "load_mode": "auto",
+          "lazy_mode": "auto",
+          "embeddings": false,
+          "no_op_offload": 0,
+          "no_host": false,
+          "repack": true,
+          "fit_target": 0,
+          "fit_min_ctx": 0,
+          "n_prompt": 0,
+          "n_gen": 128,
+          "n_depth": 0,
+          "test_time": "2026-12-03T05:43:02Z",
+          "avg_ns": 47159407990,
+          "stddev_ns": 173946927,
+          "avg_ts": 2.714228,
+          "stddev_ts": 0.010051,
+          "samples_ns": [
+            47184970443,
+            46861010954,
+            47312554952,
+            47200291705,
+            47238211900
+          ],
+          "samples_ts": [
+            2.71273,
+            2.73148,
+            2.70541,
+            2.71185,
+            2.70967
+          ]
+        }
+      ],
+      "effective_capacity": 1024,
+      "placement": {
+        "selected": true,
+        "partitions": [
+          "1"
+        ],
+        "offloaded_layers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "support": [
+          "ov-supports-op: 13 op kind(s) accepted, 0 rejected -- every op was supported, so no split originated here"
+        ]
+      },
+      "mean_tokens_s": 2.714228276141303,
+      "median_tokens_s": 2.7118476470441126,
+      "stdev_tokens_s": 0.010050915067157941,
+      "mean_ms_per_token": 368.43287492812505
+    }
+  ]
+}

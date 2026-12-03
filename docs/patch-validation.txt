@@ -1,0 +1,1 @@
+PASS: context then capacity patches applied to exact HEAD source; output identical to modified working file. No additional tracked source changes.

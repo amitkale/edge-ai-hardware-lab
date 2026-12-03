@@ -1,0 +1,125 @@
+{
+  "total_regular_file_bytes": 57431107034,
+  "groups": [
+    {
+      "path": "exp4_generative_rag.py",
+      "files": 1,
+      "bytes": 2440
+    },
+    {
+      "path": "executorch_qwen.py",
+      "files": 1,
+      "bytes": 3402
+    },
+    {
+      "path": "executorch_test.py",
+      "files": 1,
+      "bytes": 1114
+    },
+    {
+      "path": "Exp2b-Nifty-Text2sql.py",
+      "files": 1,
+      "bytes": 1819
+    },
+    {
+      "path": "exp1_embedding.py",
+      "files": 1,
+      "bytes": 3530
+    },
+    {
+      "path": "test_pipeline.py",
+      "files": 1,
+      "bytes": 2546
+    },
+    {
+      "path": "Exp6-Generic-Tool-Rag.py",
+      "files": 1,
+      "bytes": 6684
+    },
+    {
+      "path": "Model Training notes.docx",
+      "files": 1,
+      "bytes": 8440
+    },
+    {
+      "path": "exp5_nifty50_bhavcopy.py",
+      "files": 1,
+      "bytes": 5332
+    },
+    {
+      "path": "executorch_smoke.pte",
+      "files": 1,
+      "bytes": 3728
+    },
+    {
+      "path": "Exp2a-Atomic-Rag.py",
+      "files": 1,
+      "bytes": 2356
+    },
+    {
+      "path": "MW-NIFTY-50-13-Nov-2026.csv",
+      "files": 1,
+      "bytes": 7416
+    },
+    {
+      "path": "exp3_discriminative_nli.py",
+      "files": 1,
+      "bytes": 3494
+    },
+    {
+      "path": "models",
+      "files": 4,
+      "bytes": 2532461765
+    },
+    {
+      "path": ".venv-lora",
+      "files": 22289,
+      "bytes": 6433021573
+    },
+    {
+      "path": "shared_assets",
+      "files": 2,
+      "bytes": 825
+    },
+    {
+      "path": "customized_system_prompt",
+      "files": 3,
+      "bytes": 4645
+    },
+    {
+      "path": ".venv",
+      "files": 34298,
+      "bytes": 6046353260
+    },
+    {
+      "path": ".venv-qwen",
+      "files": 29708,
+      "bytes": 5780795350
+    },
+    {
+      "path": "experiments/summarize_embedding_rag.py",
+      "files": 1,
+      "bytes": 3027
+    },
+    {
+      "path": "experiments/repeat_embedding_rag.py",
+      "files": 1,
+      "bytes": 5770
+    },
+    {
+      "path": "experiments/openvino",
+      "files": 6270,
+      "bytes": 394301790
+    },
+    {
+      "path": "experiments/results",
+      "files": 2,
+      "bytes": 97224
+    },
+    {
+      "path": "experiments/lora-single-query",
+      "files": 341,
+      "bytes": 36244009504
+    }
+  ]
+}

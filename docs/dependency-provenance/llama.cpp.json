@@ -1,0 +1,6 @@
+{
+  "upstream": "https://github.com/ggml-org/llama.cpp.git",
+  "commit": "52f6e0247a5a7b0aecaa8e70ac128f6942899c4c",
+  "status": " M tools/llama-bench/llama-bench.cpp\n?? baseline-bin-1024/\n",
+  "worktree": "worktree $COPY/experiments/openvino/vendor/llama.cpp\nHEAD 52f6e0247a5a7b0aecaa8e70ac128f6942899c4c\nbranch refs/heads/master\n\n"
+}

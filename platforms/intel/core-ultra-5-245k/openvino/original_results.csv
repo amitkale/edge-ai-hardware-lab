@@ -1,0 +1,10 @@
+size,batch,cpu_gflops,gpu_gflops,npu_gflops,provenance
+512,1,19.71,8.37,1.22,user_supplied_prior_run
+512,32,192.99,94.17,75.55,user_supplied_prior_run
+512,128,139.38,428.28,151.37,user_supplied_prior_run
+1024,1,28.56,20.85,7.85,user_supplied_prior_run
+1024,32,153.80,432.19,133.95,user_supplied_prior_run
+1024,128,650.94,1008.23,475.79,user_supplied_prior_run
+2048,1,24.35,46.57,20.59,user_supplied_prior_run
+2048,32,585.34,449.82,386.12,user_supplied_prior_run
+2048,128,701.04,1241.73,1160.70,user_supplied_prior_run

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "intel": "platforms/intel/core-ultra-5-245k/openvino/results/qwen-context-comparison/results.json",
+    "qualcomm": null
+  },
+  "comparability_flags": [
+    "Qualcomm measurements unavailable; no cross-platform performance claim"
+  ],
+  "rows": [
+    {
+      "context_capacity": 256,
+      "intel_CPU_mean": 8.018992195393176,
+      "intel_CPU_sd": 0.011456867031706489,
+      "qualcomm_CPU_mean": null,
+      "qualcomm_CPU_sd": null,
+      "intel_GPU_mean": 9.939765214512095,
+      "intel_GPU_sd": 0.03627845190002435,
+      "qualcomm_GPU_mean": null,
+      "qualcomm_GPU_sd": null,
+      "intel_NPU_mean": 6.431904936771854,
+      "intel_NPU_sd": 0.020933293663974128,
+      "qualcomm_NPU_mean": null,
+      "qualcomm_NPU_sd": null
+    },
+    {
+      "context_capacity": 512,
+      "intel_CPU_mean": 8.008784000138675,
+      "intel_CPU_sd": 0.016421713192115963,
+      "qualcomm_CPU_mean": null,
+      "qualcomm_CPU_sd": null,
+      "intel_GPU_mean": 10.143350133474147,
+      "intel_GPU_sd": 0.029076523670449207,
+      "qualcomm_GPU_mean": null,
+      "qualcomm_GPU_sd": null,
+      "intel_NPU_mean": 6.0155698077995625,
+      "intel_NPU_sd": 0.021692246200986007,
+      "qualcomm_NPU_mean": null,
+      "qualcomm_NPU_sd": null
+    },
+    {
+      "context_capacity": 768,
+      "intel_CPU_mean": 8.03345684877162,
+      "intel_CPU_sd": 0.01663660847088044,
+      "qualcomm_CPU_mean": null,
+      "qualcomm_CPU_sd": null,
+      "intel_GPU_mean": 10.006480113263725,
+      "intel_GPU_sd": 0.07596476896401212,
+      "qualcomm_GPU_mean": null,
+      "qualcomm_GPU_sd": null,
+      "intel_NPU_mean": 5.509962539014613,
+      "intel_NPU_sd": 0.018105591577091892,
+      "qualcomm_NPU_mean": null,
+      "qualcomm_NPU_sd": null
+    },
+    {
+      "context_capacity": 1024,
+      "intel_CPU_mean": 8.010513828636626,
+      "intel_CPU_sd": 0.018230642925883986,
+      "qualcomm_CPU_mean": null,
+      "qualcomm_CPU_sd": null,
+      "intel_GPU_mean": 10.174852823655836,
+      "intel_GPU_sd": 0.047805869645871066,
+      "qualcomm_GPU_mean": null,
+      "qualcomm_GPU_sd": null,
+      "intel_NPU_mean": 2.818323598395907,
+      "intel_NPU_sd": 0.0037485758350315596,
+      "qualcomm_NPU_mean": null,
+      "qualcomm_NPU_sd": null
+    }
+  ]
+}

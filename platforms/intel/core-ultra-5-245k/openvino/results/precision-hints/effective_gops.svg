@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000"><rect width="100%" height="100%" fill="white"/>
+<text x="10" y="25" font-family="sans-serif">Effective throughput (Gop/s); bars scaled 0 to 1.5e+03</text>
+<text x="10" y="55" font-size="12">CPU fp32 hint=f32 N=512 B=1</text><rect x="440" y="43" width="9.53" height="15" fill="#2563eb"/><text x="945" y="55" font-size="11">28.5</text>
+<text x="10" y="77" font-size="12">GPU fp32 hint=f32 N=512 B=1</text><rect x="440" y="65" width="2.47" height="15" fill="#2563eb"/><text x="945" y="77" font-size="11">7.4</text>
+<text x="10" y="99" font-size="12">CPU fp32 hint=f16 N=512 B=1</text><rect x="440" y="87" width="8.79" height="15" fill="#2563eb"/><text x="945" y="99" font-size="11">26.3</text>
+<text x="10" y="121" font-size="12">GPU fp32 hint=f16 N=512 B=1</text><rect x="440" y="109" width="2.15" height="15" fill="#2563eb"/><text x="945" y="121" font-size="11">6.44</text>
+<text x="10" y="143" font-size="12">NPU fp32 hint=f16 N=512 B=1</text><rect x="440" y="131" width="0.30" height="15" fill="#2563eb"/><text x="945" y="143" font-size="11">0.906</text>
+<text x="10" y="165" font-size="12">CPU fp16 hint=f32 N=512 B=1</text><rect x="440" y="153" width="8.74" height="15" fill="#2563eb"/><text x="945" y="165" font-size="11">26.2</text>
+<text x="10" y="187" font-size="12">GPU fp16 hint=f32 N=512 B=1</text><rect x="440" y="175" width="2.54" height="15" fill="#2563eb"/><text x="945" y="187" font-size="11">7.61</text>
+<text x="10" y="209" font-size="12">CPU fp16 hint=f16 N=512 B=1</text><rect x="440" y="197" width="8.92" height="15" fill="#2563eb"/><text x="945" y="209" font-size="11">26.7</text>
+<text x="10" y="231" font-size="12">GPU fp16 hint=f16 N=512 B=1</text><rect x="440" y="219" width="2.96" height="15" fill="#2563eb"/><text x="945" y="231" font-size="11">8.87</text>
+<text x="10" y="253" font-size="12">NPU fp16 hint=f16 N=512 B=1</text><rect x="440" y="241" width="0.27" height="15" fill="#2563eb"/><text x="945" y="253" font-size="11">0.8</text>
+<text x="10" y="275" font-size="12">CPU fp32 hint=f32 N=512 B=128</text><rect x="440" y="263" width="46.28" height="15" fill="#2563eb"/><text x="945" y="275" font-size="11">139</text>
+<text x="10" y="297" font-size="12">GPU fp32 hint=f32 N=512 B=128</text><rect x="440" y="285" width="104.77" height="15" fill="#2563eb"/><text x="945" y="297" font-size="11">314</text>
+<text x="10" y="319" font-size="12">CPU fp32 hint=f16 N=512 B=128</text><rect x="440" y="307" width="74.72" height="15" fill="#2563eb"/><text x="945" y="319" font-size="11">224</text>
+<text x="10" y="341" font-size="12">GPU fp32 hint=f16 N=512 B=128</text><rect x="440" y="329" width="167.78" height="15" fill="#2563eb"/><text x="945" y="341" font-size="11">503</text>
+<text x="10" y="363" font-size="12">NPU fp32 hint=f16 N=512 B=128</text><rect x="440" y="351" width="32.10" height="15" fill="#2563eb"/><text x="945" y="363" font-size="11">96.1</text>
+<text x="10" y="385" font-size="12">CPU fp16 hint=f32 N=512 B=128</text><rect x="440" y="373" width="54.17" height="15" fill="#2563eb"/><text x="945" y="385" font-size="11">162</text>
+<text x="10" y="407" font-size="12">GPU fp16 hint=f32 N=512 B=128</text><rect x="440" y="395" width="107.05" height="15" fill="#2563eb"/><text x="945" y="407" font-size="11">321</text>
+<text x="10" y="429" font-size="12">CPU fp16 hint=f16 N=512 B=128</text><rect x="440" y="417" width="31.96" height="15" fill="#2563eb"/><text x="945" y="429" font-size="11">95.7</text>
+<text x="10" y="451" font-size="12">GPU fp16 hint=f16 N=512 B=128</text><rect x="440" y="439" width="173.95" height="15" fill="#2563eb"/><text x="945" y="451" font-size="11">521</text>
+<text x="10" y="473" font-size="12">NPU fp16 hint=f16 N=512 B=128</text><rect x="440" y="461" width="31.99" height="15" fill="#2563eb"/><text x="945" y="473" font-size="11">95.8</text>
+<text x="10" y="495" font-size="12">CPU fp32 hint=f32 N=2048 B=1</text><rect x="440" y="483" width="12.37" height="15" fill="#2563eb"/><text x="945" y="495" font-size="11">37</text>
+<text x="10" y="517" font-size="12">GPU fp32 hint=f32 N=2048 B=1</text><rect x="440" y="505" width="7.34" height="15" fill="#2563eb"/><text x="945" y="517" font-size="11">22</text>
+<text x="10" y="539" font-size="12">CPU fp32 hint=f16 N=2048 B=1</text><rect x="440" y="527" width="10.89" height="15" fill="#2563eb"/><text x="945" y="539" font-size="11">32.6</text>
+<text x="10" y="561" font-size="12">GPU fp32 hint=f16 N=2048 B=1</text><rect x="440" y="549" width="15.75" height="15" fill="#2563eb"/><text x="945" y="561" font-size="11">47.2</text>
+<text x="10" y="583" font-size="12">NPU fp32 hint=f16 N=2048 B=1</text><rect x="440" y="571" width="3.02" height="15" fill="#2563eb"/><text x="945" y="583" font-size="11">9.05</text>
+<text x="10" y="605" font-size="12">CPU fp16 hint=f32 N=2048 B=1</text><rect x="440" y="593" width="8.68" height="15" fill="#2563eb"/><text x="945" y="605" font-size="11">26</text>
+<text x="10" y="627" font-size="12">GPU fp16 hint=f32 N=2048 B=1</text><rect x="440" y="615" width="7.83" height="15" fill="#2563eb"/><text x="945" y="627" font-size="11">23.4</text>
+<text x="10" y="649" font-size="12">CPU fp16 hint=f16 N=2048 B=1</text><rect x="440" y="637" width="10.82" height="15" fill="#2563eb"/><text x="945" y="649" font-size="11">32.4</text>
+<text x="10" y="671" font-size="12">GPU fp16 hint=f16 N=2048 B=1</text><rect x="440" y="659" width="17.13" height="15" fill="#2563eb"/><text x="945" y="671" font-size="11">51.3</text>
+<text x="10" y="693" font-size="12">NPU fp16 hint=f16 N=2048 B=1</text><rect x="440" y="681" width="4.61" height="15" fill="#2563eb"/><text x="945" y="693" font-size="11">13.8</text>
+<text x="10" y="715" font-size="12">CPU fp32 hint=f32 N=2048 B=128</text><rect x="440" y="703" width="212.85" height="15" fill="#2563eb"/><text x="945" y="715" font-size="11">637</text>
+<text x="10" y="737" font-size="12">GPU fp32 hint=f32 N=2048 B=128</text><rect x="440" y="725" width="237.59" height="15" fill="#2563eb"/><text x="945" y="737" font-size="11">712</text>
+<text x="10" y="759" font-size="12">CPU fp32 hint=f16 N=2048 B=128</text><rect x="440" y="747" width="162.83" height="15" fill="#2563eb"/><text x="945" y="759" font-size="11">488</text>
+<text x="10" y="781" font-size="12">GPU fp32 hint=f16 N=2048 B=128</text><rect x="440" y="769" width="378.59" height="15" fill="#2563eb"/><text x="945" y="781" font-size="11">1.13e+03</text>
+<text x="10" y="803" font-size="12">NPU fp32 hint=f16 N=2048 B=128</text><rect x="440" y="791" width="245.18" height="15" fill="#2563eb"/><text x="945" y="803" font-size="11">734</text>
+<text x="10" y="825" font-size="12">CPU fp16 hint=f32 N=2048 B=128</text><rect x="440" y="813" width="229.37" height="15" fill="#2563eb"/><text x="945" y="825" font-size="11">687</text>
+<text x="10" y="847" font-size="12">GPU fp16 hint=f32 N=2048 B=128</text><rect x="440" y="835" width="240.72" height="15" fill="#2563eb"/><text x="945" y="847" font-size="11">721</text>
+<text x="10" y="869" font-size="12">CPU fp16 hint=f16 N=2048 B=128</text><rect x="440" y="857" width="165.68" height="15" fill="#2563eb"/><text x="945" y="869" font-size="11">496</text>
+<text x="10" y="891" font-size="12">GPU fp16 hint=f16 N=2048 B=128</text><rect x="440" y="879" width="500.00" height="15" fill="#2563eb"/><text x="945" y="891" font-size="11">1.5e+03</text>
+<text x="10" y="913" font-size="12">NPU fp16 hint=f16 N=2048 B=128</text><rect x="440" y="901" width="243.65" height="15" fill="#2563eb"/><text x="945" y="913" font-size="11">730</text>
+</svg>

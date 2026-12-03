@@ -1,0 +1,15 @@
+{
+  "minimum_free_bytes": 3000000000,
+  "minimum_available_memory_bytes": 2000000000,
+  "runtime": {
+    "url": "https://github.com/qualcomm/GenieX/releases/download/v0.12.0/geniex-bench-windows-arm64-v0.12.0.zip",
+    "sha256": "c1326c1d220fa7a04ca95876513146d5bef34477ab04c247dd32ef437dc7ab4c",
+    "path": "artifacts/downloads/geniex-bench-windows-arm64-v0.12.0.zip",
+    "extract_to": "artifacts/geniex"
+  },
+  "model": {
+    "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_0.gguf",
+    "sha256": "7671c0c304e6ce5a7fc577bcb12aba01e2c155cc2efd29b2213c95b18edaf6ed",
+    "path": "artifacts/models/qwen2.5-0.5b-q4_0.gguf"
+  }
+}

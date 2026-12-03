@@ -1,0 +1,10 @@
+{
+  "executorch": {
+    "source": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": null,
+    "size": 2521036672,
+    "sha256": "8dcee8c74b906c9bf923eea92fca7f04cb6100bde9e2a9e5ab5becaea7dc6b1c",
+    "export": "XNNPACK float32, context 256; source revision unrecorded"
+  },
+  "domain_weights": "Removed with private training experiment; not candidates for public reproduction"
+}

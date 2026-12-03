@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="428"><rect width="100%" height="100%" fill="white"/>
+<text x="10" y="25" font-family="sans-serif">Effective throughput (Gop/s); bars scaled 0 to 24.5</text>
+<text x="10" y="55" font-size="12">CPU fp32 hint=default N=512 B=1</text><rect x="440" y="43" width="414.14" height="15" fill="#2563eb"/><text x="945" y="55" font-size="11">20.3</text>
+<text x="10" y="77" font-size="12">GPU fp32 hint=default N=512 B=1</text><rect x="440" y="65" width="106.56" height="15" fill="#2563eb"/><text x="945" y="77" font-size="11">5.23</text>
+<text x="10" y="99" font-size="12">NPU fp32 hint=default N=512 B=1</text><rect x="440" y="87" width="30.42" height="15" fill="#2563eb"/><text x="945" y="99" font-size="11">1.49</text>
+<text x="10" y="121" font-size="12">CPU fp16 hint=default N=512 B=1</text><rect x="440" y="109" width="399.49" height="15" fill="#2563eb"/><text x="945" y="121" font-size="11">19.6</text>
+<text x="10" y="143" font-size="12">GPU fp16 hint=default N=512 B=1</text><rect x="440" y="131" width="140.80" height="15" fill="#2563eb"/><text x="945" y="143" font-size="11">6.91</text>
+<text x="10" y="165" font-size="12">NPU fp16 hint=default N=512 B=1</text><rect x="440" y="153" width="19.15" height="15" fill="#2563eb"/><text x="945" y="165" font-size="11">0.94</text>
+<text x="10" y="187" font-size="12">CPU bf16 hint=default N=512 B=1</text><rect x="440" y="175" width="433.36" height="15" fill="#2563eb"/><text x="945" y="187" font-size="11">21.3</text>
+<text x="10" y="209" font-size="12">GPU bf16 hint=default N=512 B=1</text><rect x="440" y="197" width="125.01" height="15" fill="#2563eb"/><text x="945" y="209" font-size="11">6.14</text>
+<text x="10" y="231" font-size="12">CPU int8 hint=default N=512 B=1</text><rect x="440" y="219" width="335.12" height="15" fill="#2563eb"/><text x="945" y="231" font-size="11">16.4</text>
+<text x="10" y="253" font-size="12">GPU int8 hint=default N=512 B=1</text><rect x="440" y="241" width="145.18" height="15" fill="#2563eb"/><text x="945" y="253" font-size="11">7.13</text>
+<text x="10" y="275" font-size="12">NPU int8 hint=default N=512 B=1</text><rect x="440" y="263" width="18.91" height="15" fill="#2563eb"/><text x="945" y="275" font-size="11">0.928</text>
+<text x="10" y="297" font-size="12">CPU int4 hint=default N=512 B=1</text><rect x="440" y="285" width="500.00" height="15" fill="#2563eb"/><text x="945" y="297" font-size="11">24.5</text>
+<text x="10" y="319" font-size="12">GPU int4 hint=default N=512 B=1</text><rect x="440" y="307" width="170.18" height="15" fill="#2563eb"/><text x="945" y="319" font-size="11">8.35</text>
+<text x="10" y="341" font-size="12">NPU int4 hint=default N=512 B=1</text><rect x="440" y="329" width="17.42" height="15" fill="#2563eb"/><text x="945" y="341" font-size="11">0.855</text>
+</svg>

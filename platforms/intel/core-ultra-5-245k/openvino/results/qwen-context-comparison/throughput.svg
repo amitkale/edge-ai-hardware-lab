@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="540"><rect width="940" height="540" fill="white"/>
+<text x="25" y="30" font-family="sans-serif" font-size="20">7B decode: mean tokens/s</text>
+<text x="25" y="55" font-family="sans-serif" font-size="13">Fixed 128-token synthetic decode; error bars show sample SD (five repetitions)</text>
+<path d="M 100 440.00 H 825" stroke="#e5e7eb"/>
+<text x="30" y="445.00" font-family="sans-serif">0.00</text>
+<path d="M 100 374.00 H 825" stroke="#e5e7eb"/>
+<text x="30" y="379.00" font-family="sans-serif">2.35</text>
+<path d="M 100 308.00 H 825" stroke="#e5e7eb"/>
+<text x="30" y="313.00" font-family="sans-serif">4.70</text>
+<path d="M 100 242.00 H 825" stroke="#e5e7eb"/>
+<text x="30" y="247.00" font-family="sans-serif">7.05</text>
+<path d="M 100 176.00 H 825" stroke="#e5e7eb"/>
+<text x="30" y="181.00" font-family="sans-serif">9.40</text>
+<path d="M 100 110.00 H 825" stroke="#e5e7eb"/>
+<text x="30" y="115.00" font-family="sans-serif">11.76</text>
+<text x="92.00" y="470" font-family="sans-serif">256</text>
+<text x="325.33" y="470" font-family="sans-serif">512</text>
+<text x="558.67" y="470" font-family="sans-serif">768</text>
+<text x="792.00" y="470" font-family="sans-serif">1024</text>
+<text x="310" y="510" font-family="sans-serif">Effective allocated context capacity (tokens)</text>
+<path d="M 110.00 215.22 V 214.58" stroke="#2563eb"/>
+<circle cx="110.00" cy="214.90" r="4" fill="#2563eb"/>
+<path d="M 343.33 215.65 V 214.73" stroke="#2563eb"/>
+<circle cx="343.33" cy="215.19" r="4" fill="#2563eb"/>
+<path d="M 576.67 214.96 V 214.03" stroke="#2563eb"/>
+<circle cx="576.67" cy="214.50" r="4" fill="#2563eb"/>
+<path d="M 810.00 215.65 V 214.63" stroke="#2563eb"/>
+<circle cx="810.00" cy="215.14" r="4" fill="#2563eb"/>
+<polyline points="110.00,214.90 343.33,215.19 576.67,214.50 810.00,215.14" fill="none" stroke="#2563eb" stroke-width="2"/>
+<text x="180" y="85" fill="#2563eb" font-family="sans-serif">CPU</text>
+<path d="M 110.00 162.00 V 159.97" stroke="#059669"/>
+<circle cx="110.00" cy="160.98" r="4" fill="#059669"/>
+<path d="M 343.33 156.09 V 154.45" stroke="#059669"/>
+<circle cx="343.33" cy="155.27" r="4" fill="#059669"/>
+<path d="M 576.67 161.24 V 156.98" stroke="#059669"/>
+<circle cx="576.67" cy="159.11" r="4" fill="#059669"/>
+<path d="M 810.00 155.73 V 153.04" stroke="#059669"/>
+<circle cx="810.00" cy="154.39" r="4" fill="#059669"/>
+<polyline points="110.00,160.98 343.33,155.27 576.67,159.11 810.00,154.39" fill="none" stroke="#059669" stroke-width="2"/>
+<text x="410" y="85" fill="#059669" font-family="sans-serif">iGPU</text>
+<path d="M 110.00 260.04 V 258.86" stroke="#d97706"/>
+<circle cx="110.00" cy="259.45" r="4" fill="#d97706"/>
+<path d="M 343.33 271.75 V 270.53" stroke="#d97706"/>
+<circle cx="343.33" cy="271.14" r="4" fill="#d97706"/>
+<path d="M 576.67 285.84 V 284.82" stroke="#d97706"/>
+<circle cx="576.67" cy="285.33" r="4" fill="#d97706"/>
+<path d="M 810.00 360.99 V 360.78" stroke="#d97706"/>
+<circle cx="810.00" cy="360.89" r="4" fill="#d97706"/>
+<polyline points="110.00,259.45 343.33,271.14 576.67,285.33 810.00,360.89" fill="none" stroke="#d97706" stroke-width="2"/>
+<text x="640" y="85" fill="#d97706" font-family="sans-serif">NPU</text>
+</svg>

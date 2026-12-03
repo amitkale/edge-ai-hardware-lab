@@ -1,0 +1,4 @@
+Available devices:
+  OPENVINO0: GGML_OPENVINO_DEVICE=CPU (selected) - Intel(R) Core(TM) Ultra 5 245K (30790 MiB, 30790 MiB free)
+  OPENVINO1: GGML_OPENVINO_DEVICE=GPU - Intel(R) Graphics (iGPU) (28493 MiB, 22963 MiB free)
+  OPENVINO2: GGML_OPENVINO_DEVICE=NPU - Intel(R) AI Boost (NPU 3720) (30790 MiB, 22963 MiB free)

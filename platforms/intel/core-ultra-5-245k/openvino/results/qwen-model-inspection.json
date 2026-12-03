@@ -1,0 +1,195 @@
+[
+  {
+    "model": "qwen2.5:0.5b",
+    "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+    "manifest": "/usr/share/ollama/.ollama/models/manifests/registry.ollama.ai/library/qwen2.5/0.5b",
+    "manifest_digest": "sha256:c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+    "size_bytes": 397807936,
+    "gguf_version": 3,
+    "tensor_count": 290,
+    "metadata": {
+      "general.architecture": "qwen2",
+      "general.type": "model",
+      "general.name": "Qwen2.5 0.5B Instruct",
+      "general.finetune": "Instruct",
+      "general.basename": "Qwen2.5",
+      "general.size_label": "0.5B",
+      "general.license": "apache-2.0",
+      "general.license.link": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/main/LICENSE",
+      "general.base_model.count": 1,
+      "general.base_model.0.name": "Qwen2.5 0.5B",
+      "general.base_model.0.organization": "Qwen",
+      "general.base_model.0.repo_url": "https://huggingface.co/Qwen/Qwen2.5-0.5B",
+      "general.tags": {
+        "element_type": 8,
+        "count": 2
+      },
+      "general.languages": {
+        "element_type": 8,
+        "count": 1
+      },
+      "qwen2.context_length": 32768,
+      "general.file_type": 15,
+      "general.quantization_version": 2
+    },
+    "tensor_types": {
+      "Q8_0": 13,
+      "F32": 121,
+      "Q6_K": 12,
+      "Q5_0": 132,
+      "Q4_K": 12
+    },
+    "elements_by_type": {
+      "Q8_0": 137510912,
+      "F32": 71552,
+      "Q6_K": 52297728,
+      "Q5_0": 251854848,
+      "Q4_K": 52297728
+    },
+    "header_end_offset": 5948196,
+    "tensor_data_read": false,
+    "blob_digest_recomputed": false
+  },
+  {
+    "model": "qwen2.5:1.5b",
+    "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+    "manifest": "/usr/share/ollama/.ollama/models/manifests/registry.ollama.ai/library/qwen2.5/1.5b",
+    "manifest_digest": "sha256:183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+    "size_bytes": 986048512,
+    "gguf_version": 3,
+    "tensor_count": 338,
+    "metadata": {
+      "general.architecture": "qwen2",
+      "general.type": "model",
+      "general.name": "Qwen2.5 1.5B Instruct",
+      "general.finetune": "Instruct",
+      "general.basename": "Qwen2.5",
+      "general.size_label": "1.5B",
+      "general.license": "apache-2.0",
+      "general.license.link": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/LICENSE",
+      "general.base_model.count": 1,
+      "general.base_model.0.name": "Qwen2.5 1.5B",
+      "general.base_model.0.organization": "Qwen",
+      "general.base_model.0.repo_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B",
+      "general.tags": {
+        "element_type": 8,
+        "count": 2
+      },
+      "general.languages": {
+        "element_type": 8,
+        "count": 1
+      },
+      "qwen2.context_length": 32768,
+      "general.file_type": 15,
+      "general.quantization_version": 2
+    },
+    "tensor_types": {
+      "Q6_K": 29,
+      "F32": 141,
+      "Q4_K": 168
+    },
+    "elements_by_type": {
+      "Q6_K": 431554560,
+      "F32": 144896,
+      "Q4_K": 1112014848
+    },
+    "header_end_offset": 5950948,
+    "tensor_data_read": false,
+    "blob_digest_recomputed": false
+  },
+  {
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+    "manifest": "/usr/share/ollama/.ollama/models/manifests/registry.ollama.ai/library/qwen2.5/3b-instruct-q4_K_M",
+    "manifest_digest": "sha256:5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+    "size_bytes": 1929903008,
+    "gguf_version": 3,
+    "tensor_count": 434,
+    "metadata": {
+      "general.architecture": "qwen2",
+      "general.type": "model",
+      "general.name": "Qwen2.5 3B Instruct",
+      "general.finetune": "Instruct",
+      "general.basename": "Qwen2.5",
+      "general.size_label": "3B",
+      "general.license": "other",
+      "general.license.name": "qwen-research",
+      "general.license.link": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE",
+      "general.base_model.count": 1,
+      "general.base_model.0.name": "Qwen2.5 3B",
+      "general.base_model.0.organization": "Qwen",
+      "general.base_model.0.repo_url": "https://huggingface.co/Qwen/Qwen2.5-3B",
+      "general.tags": {
+        "element_type": 8,
+        "count": 2
+      },
+      "general.languages": {
+        "element_type": 8,
+        "count": 1
+      },
+      "qwen2.context_length": 32768,
+      "general.file_type": 15,
+      "general.quantization_version": 2
+    },
+    "tensor_types": {
+      "Q6_K": 37,
+      "F32": 181,
+      "Q4_K": 216
+    },
+    "elements_by_type": {
+      "Q6_K": 726401024,
+      "F32": 241664,
+      "Q4_K": 2359296000
+    },
+    "header_end_offset": 5956490,
+    "tensor_data_read": false,
+    "blob_digest_recomputed": false
+  },
+  {
+    "model": "qwen2.5:7b",
+    "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+    "manifest": "/usr/share/ollama/.ollama/models/manifests/registry.ollama.ai/library/qwen2.5/7b",
+    "manifest_digest": "sha256:2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+    "size_bytes": 4683073952,
+    "gguf_version": 3,
+    "tensor_count": 339,
+    "metadata": {
+      "general.architecture": "qwen2",
+      "general.type": "model",
+      "general.name": "Qwen2.5 7B Instruct",
+      "general.finetune": "Instruct",
+      "general.basename": "Qwen2.5",
+      "general.size_label": "7B",
+      "general.license": "apache-2.0",
+      "general.license.link": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/LICENSE",
+      "general.base_model.count": 1,
+      "general.base_model.0.name": "Qwen2.5 7B",
+      "general.base_model.0.organization": "Qwen",
+      "general.base_model.0.repo_url": "https://huggingface.co/Qwen/Qwen2.5-7B",
+      "general.tags": {
+        "element_type": 8,
+        "count": 2
+      },
+      "general.languages": {
+        "element_type": 8,
+        "count": 1
+      },
+      "qwen2.context_length": 32768,
+      "general.file_type": 15,
+      "general.quantization_version": 2
+    },
+    "tensor_types": {
+      "Q4_K": 169,
+      "F32": 141,
+      "Q6_K": 29
+    },
+    "elements_by_type": {
+      "Q4_K": 6094061568,
+      "F32": 333312,
+      "Q6_K": 1521221632
+    },
+    "header_end_offset": 5953935,
+    "tensor_data_read": false,
+    "blob_digest_recomputed": false
+  }
+]

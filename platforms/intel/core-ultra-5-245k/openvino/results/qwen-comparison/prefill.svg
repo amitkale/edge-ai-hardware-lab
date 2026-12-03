@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="570" viewBox="0 0 1000 570">
+<rect width="1000" height="570" fill="white"/>
+<text x="20" y="30" font-family="sans-serif" font-size="20">Prefill: 256 synthetic tokens</text>
+<text x="20" y="55" font-family="sans-serif" font-size="13">Mean tokens/s; error bars = sample SD (five repetitions); context capacity 1024</text>
+<text x="20" y="104" font-family="sans-serif" font-size="13">0.5b CPU</text>
+<rect x="250" y="90" width="644.37" height="20" fill="#2563eb"/>
+<path d="M 891.10 100 H 897.64 M 891.10 95 V 105 M 897.64 95 V 105" stroke="black" fill="none"/>
+<text x="905.64" y="104" font-family="sans-serif" font-size="12">2080.96</text>
+<text x="20" y="140" font-family="sans-serif" font-size="13">0.5b GPU</text>
+<rect x="250" y="126" width="639.20" height="20" fill="#059669"/>
+<path d="M 878.40 136 H 900.00 M 878.40 131 V 141 M 900.00 131 V 141" stroke="black" fill="none"/>
+<text x="908.00" y="140" font-family="sans-serif" font-size="12">2064.26</text>
+<text x="20" y="176" font-family="sans-serif" font-size="13">0.5b NPU</text>
+<rect x="250" y="162" width="399.99" height="20" fill="#d97706"/>
+<path d="M 641.69 172 H 658.30 M 641.69 167 V 177 M 658.30 167 V 177" stroke="black" fill="none"/>
+<text x="666.30" y="176" font-family="sans-serif" font-size="12">1291.75</text>
+<text x="20" y="212" font-family="sans-serif" font-size="13">1.5b CPU</text>
+<rect x="250" y="198" width="198.68" height="20" fill="#2563eb"/>
+<path d="M 447.79 208 H 449.57 M 447.79 203 V 213 M 449.57 203 V 213" stroke="black" fill="none"/>
+<text x="457.57" y="212" font-family="sans-serif" font-size="12">641.62</text>
+<text x="20" y="248" font-family="sans-serif" font-size="13">1.5b GPU</text>
+<rect x="250" y="234" width="214.41" height="20" fill="#059669"/>
+<path d="M 457.50 244 H 471.33 M 457.50 239 V 249 M 471.33 239 V 249" stroke="black" fill="none"/>
+<text x="479.33" y="248" font-family="sans-serif" font-size="12">692.43</text>
+<text x="20" y="284" font-family="sans-serif" font-size="13">1.5b NPU</text>
+<rect x="250" y="270" width="145.57" height="20" fill="#d97706"/>
+<path d="M 394.60 280 H 396.55 M 394.60 275 V 285 M 396.55 275 V 285" stroke="black" fill="none"/>
+<text x="404.55" y="284" font-family="sans-serif" font-size="12">470.12</text>
+<text x="20" y="320" font-family="sans-serif" font-size="13">3b-instruct-q4_K_M CPU</text>
+<rect x="250" y="306" width="93.98" height="20" fill="#2563eb"/>
+<path d="M 343.79 316 H 344.17 M 343.79 311 V 321 M 344.17 311 V 321" stroke="black" fill="none"/>
+<text x="352.17" y="320" font-family="sans-serif" font-size="12">303.50</text>
+<text x="20" y="356" font-family="sans-serif" font-size="13">3b-instruct-q4_K_M GPU</text>
+<rect x="250" y="342" width="107.78" height="20" fill="#059669"/>
+<path d="M 355.78 352 H 359.78 M 355.78 347 V 357 M 359.78 347 V 357" stroke="black" fill="none"/>
+<text x="367.78" y="356" font-family="sans-serif" font-size="12">348.07</text>
+<text x="20" y="392" font-family="sans-serif" font-size="13">3b-instruct-q4_K_M NPU</text>
+<rect x="250" y="378" width="74.84" height="20" fill="#d97706"/>
+<path d="M 324.51 388 H 325.16 M 324.51 383 V 393 M 325.16 383 V 393" stroke="black" fill="none"/>
+<text x="333.16" y="392" font-family="sans-serif" font-size="12">241.68</text>
+<text x="20" y="428" font-family="sans-serif" font-size="13">7b CPU</text>
+<rect x="250" y="414" width="42.25" height="20" fill="#2563eb"/>
+<path d="M 292.17 424 H 292.33 M 292.17 419 V 429 M 292.33 419 V 429" stroke="black" fill="none"/>
+<text x="300.33" y="428" font-family="sans-serif" font-size="12">136.44</text>
+<text x="20" y="464" font-family="sans-serif" font-size="13">7b GPU</text>
+<rect x="250" y="450" width="50.83" height="20" fill="#059669"/>
+<path d="M 300.43 460 H 301.24 M 300.43 455 V 465 M 301.24 455 V 465" stroke="black" fill="none"/>
+<text x="309.24" y="464" font-family="sans-serif" font-size="12">164.16</text>
+<text x="20" y="500" font-family="sans-serif" font-size="13">7b NPU</text>
+<rect x="250" y="486" width="33.39" height="20" fill="#d97706"/>
+<path d="M 283.32 496 H 283.46 M 283.32 491 V 501 M 283.46 491 V 501" stroke="black" fill="none"/>
+<text x="291.46" y="500" font-family="sans-serif" font-size="12">107.83</text>
+</svg>

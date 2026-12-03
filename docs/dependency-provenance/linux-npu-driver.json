@@ -1,0 +1,6 @@
+{
+  "upstream": "https://github.com/intel/linux-npu-driver.git",
+  "commit": "ad10c532ab076ecd89473366a8e488a2944d524b",
+  "status": "?? intel-npu-smi\n",
+  "worktree": "worktree $COPY/experiments/openvino/vendor/linux-npu-driver\nHEAD ad10c532ab076ecd89473366a8e488a2944d524b\nbranch refs/heads/main\n\n"
+}

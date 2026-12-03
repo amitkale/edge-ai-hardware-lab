@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460"><rect width="900" height="460" fill="white"/>
+<text x="25" y="30" font-family="sans-serif" font-size="20">7B CPU decode versus context capacity</text>
+<text x="25" y="55" font-family="sans-serif" font-size="13">128 synthetic decode tokens; mean ± sample SD; compilation and warmup excluded</text>
+<text x="25" y="120" font-family="sans-serif">Capacity 256</text>
+<rect x="220" y="100" height="30" width="501.13" fill="#d97706"/>
+<path d="M 720.25 115 H 722.01" stroke="black"/>
+<text x="732.01" y="120" font-family="sans-serif">7.89 tokens/s</text>
+<text x="25" y="192" font-family="sans-serif">Capacity 512</text>
+<rect x="220" y="172" height="30" width="501.52" fill="#d97706"/>
+<path d="M 720.73 187 H 722.32" stroke="black"/>
+<text x="732.32" y="192" font-family="sans-serif">7.90 tokens/s</text>
+<text x="25" y="264" font-family="sans-serif">Capacity 768</text>
+<rect x="220" y="244" height="30" width="498.97" fill="#d97706"/>
+<path d="M 713.10 259 H 724.84" stroke="black"/>
+<text x="734.84" y="264" font-family="sans-serif">7.86 tokens/s</text>
+<text x="25" y="336" font-family="sans-serif">Capacity 1024</text>
+<rect x="220" y="316" height="30" width="504.35" fill="#d97706"/>
+<path d="M 722.24 331 H 726.46" stroke="black"/>
+<text x="736.46" y="336" font-family="sans-serif">7.94 tokens/s</text>
+</svg>

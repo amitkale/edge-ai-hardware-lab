@@ -1,0 +1,6 @@
+model,device,status,test,mean_tokens_s,median_tokens_s,stdev_tokens_s,wall_seconds,sampled_peak_rss_kib
+qwen2.5:0.5b,CPU,ok,pp32,1202.551137,1202.55,0.0,5.20830062999994,1376688
+qwen2.5:0.5b,CPU,ok,tg8,76.097548,76.0975,0.0,5.20830062999994,1376688
+qwen2.5:0.5b,GPU,ok,pp32,716.377922,716.378,0.0,9.21681465499978,1968172
+qwen2.5:0.5b,GPU,ok,tg8,32.104515,32.1045,0.0,9.21681465499978,1968172
+qwen2.5:0.5b,NPU,failed,,,,,3.406606514000032,648808

@@ -1,0 +1,16 @@
+{
+  "id": "llama-bench-synthetic-decode-v1",
+  "description": "Pinned llama-bench test_gen, seed token, no real prompt or prefill phase; allocated capacity varies independently of short history",
+  "capacities": [256, 512, 768, 1024],
+  "optional_capacities": [2048, 4096, 8192],
+  "decode_tokens": 128,
+  "repetitions": 5,
+  "warmup": "llama-bench built-in",
+  "batch": 256,
+  "microbatch": 256,
+  "kv_k": "f16",
+  "kv_v": "f16",
+  "flash_attention": "on",
+  "process_policy": "fresh process per device/capacity; samples within process",
+  "persistent_cache": "not requested"
+}

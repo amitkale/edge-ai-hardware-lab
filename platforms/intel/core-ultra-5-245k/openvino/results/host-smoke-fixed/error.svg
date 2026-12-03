@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340"><rect width="100%" height="100%" fill="white"/>
+<text x="10" y="25" font-family="sans-serif">Total relative L2 error (log10); bars scaled -6.39 to -1.12</text>
+<text x="10" y="55" font-size="12">CPU fp32 hint=default N=512 B=1</text><rect x="440" y="43" width="0.00" height="15" fill="#2563eb"/><text x="945" y="55" font-size="11">-6.39</text>
+<text x="10" y="77" font-size="12">GPU fp32 hint=default N=512 B=1</text><rect x="440" y="65" width="324.21" height="15" fill="#2563eb"/><text x="945" y="77" font-size="11">-2.97</text>
+<text x="10" y="99" font-size="12">CPU fp16 hint=default N=512 B=1</text><rect x="440" y="87" width="270.27" height="15" fill="#2563eb"/><text x="945" y="99" font-size="11">-3.54</text>
+<text x="10" y="121" font-size="12">GPU fp16 hint=default N=512 B=1</text><rect x="440" y="109" width="324.21" height="15" fill="#2563eb"/><text x="945" y="121" font-size="11">-2.97</text>
+<text x="10" y="143" font-size="12">CPU bf16 hint=default N=512 B=1</text><rect x="440" y="131" width="367.36" height="15" fill="#2563eb"/><text x="945" y="143" font-size="11">-2.52</text>
+<text x="10" y="165" font-size="12">GPU bf16 hint=default N=512 B=1</text><rect x="440" y="153" width="363.48" height="15" fill="#2563eb"/><text x="945" y="165" font-size="11">-2.56</text>
+<text x="10" y="187" font-size="12">CPU int8 hint=default N=512 B=1</text><rect x="440" y="175" width="394.62" height="15" fill="#2563eb"/><text x="945" y="187" font-size="11">-2.23</text>
+<text x="10" y="209" font-size="12">GPU int8 hint=default N=512 B=1</text><rect x="440" y="197" width="393.01" height="15" fill="#2563eb"/><text x="945" y="209" font-size="11">-2.25</text>
+<text x="10" y="231" font-size="12">CPU int4 hint=default N=512 B=1</text><rect x="440" y="219" width="500.00" height="15" fill="#2563eb"/><text x="945" y="231" font-size="11">-1.12</text>
+<text x="10" y="253" font-size="12">GPU int4 hint=default N=512 B=1</text><rect x="440" y="241" width="nan" height="15" fill="#2563eb"/><text x="945" y="253" font-size="11">nan</text>
+</svg>

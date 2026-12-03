@@ -1,0 +1,41 @@
+{
+  "tag": "v0.12.0",
+  "assets": [
+    {
+      "name": "geniex-bench-windows-arm64-v0.12.0.zip",
+      "size": 95848002,
+      "digest": "sha256:c1326c1d220fa7a04ca95876513146d5bef34477ab04c247dd32ef437dc7ab4c",
+      "browser_download_url": "https://github.com/qualcomm/GenieX/releases/download/v0.12.0/geniex-bench-windows-arm64-v0.12.0.zip"
+    },
+    {
+      "name": "geniex-bench-windows-arm64-v0.12.0.zip.sha256",
+      "size": 105,
+      "digest": "sha256:c1d5ce5dc5f6e4c2486cf23f4028c921c38b73f5f6b28c4fb21fe066f725bfe8",
+      "browser_download_url": "https://github.com/qualcomm/GenieX/releases/download/v0.12.0/geniex-bench-windows-arm64-v0.12.0.zip.sha256"
+    },
+    {
+      "name": "geniex-cli-setup-windows-arm64-v0.12.0.exe",
+      "size": 72654512,
+      "digest": "sha256:1d9de0144c42456cb89f7306e3f4885d5a5898def6c5dacd0f49cc91d07c10ce",
+      "browser_download_url": "https://github.com/qualcomm/GenieX/releases/download/v0.12.0/geniex-cli-setup-windows-arm64-v0.12.0.exe"
+    },
+    {
+      "name": "geniex-cli-setup-windows-arm64-v0.12.0.exe.sha256",
+      "size": 109,
+      "digest": "sha256:98ea056c5cced72ddf615931f3cb270803aba70b816a14c581c4f5cfac553f54",
+      "browser_download_url": "https://github.com/qualcomm/GenieX/releases/download/v0.12.0/geniex-cli-setup-windows-arm64-v0.12.0.exe.sha256"
+    },
+    {
+      "name": "geniex-sdk-windows-arm64-v0.12.0.zip",
+      "size": 95866491,
+      "digest": "sha256:0420541ea042b1d4a784b4a363a05c711cd83f871b1acdc44b3f21f093d20cf4",
+      "browser_download_url": "https://github.com/qualcomm/GenieX/releases/download/v0.12.0/geniex-sdk-windows-arm64-v0.12.0.zip"
+    },
+    {
+      "name": "geniex-sdk-windows-arm64-v0.12.0.zip.sha256",
+      "size": 103,
+      "digest": "sha256:5edfc3eee7c2805ca763515d4e34b17eac0ae59abab5f48101ecd0ee4cb33a23",
+      "browser_download_url": "https://github.com/qualcomm/GenieX/releases/download/v0.12.0/geniex-sdk-windows-arm64-v0.12.0.zip.sha256"
+    }
+  ]
+}

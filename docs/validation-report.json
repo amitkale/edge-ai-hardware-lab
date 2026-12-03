@@ -1,0 +1,30 @@
+{
+  "python_syntax": 21,
+  "json_files": 37,
+  "shell_files": 3,
+  "broken_markdown_links": [],
+  "cloud_access": false,
+  "commits_created": false,
+  "powershell": "unavailable; syntax and hardware execution unvalidated",
+  "intel_numerical_helpers": "blocked: NumPy unavailable",
+  "snapdragon_patch": "applies to pinned source; compile not validated",
+  "intel_patches": "context then capacity equals inherited modified source",
+  "historical_result_files": 153,
+  "isolated_tests": {
+    "returncode": 0,
+    "output": "test_authoritative_import_and_flags (test_processing.Processing.test_authoritative_import_and_flags) ... ok\ntest_command_controls (test_processing.Processing.test_command_controls) ... ok\ntest_decode_contract (test_processing.Processing.test_decode_contract) ... ok\ntest_sample_statistics (test_processing.Processing.test_sample_statistics) ... ok\ntest_incremental_resume_identity_and_failures (test_runner.Runner.test_incremental_resume_identity_and_failures) ... ok\ntest_timeout_is_preserved (test_runner.Runner.test_timeout_is_preserved) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 1.192s\n\nOK\n"
+  },
+  "isolated_bundle_dry_run": "passed",
+  "intel_summary_reproduction": "CSV rows identical including means/SD",
+  "audit": {
+    "candidate_files": 235,
+    "candidate_bytes": 15871450,
+    "findings": [],
+    "limitations": "Pattern scan is not a guarantee; manually review unknown secrets and logs. Empty host-projected directories excluded."
+  },
+  "source_candidate_bytes": 15869166,
+  "workspace_disk_usage": "17M",
+  "original_regular_file_bytes": 57431107034,
+  "bundle_bytes": 28482,
+  "git_remotes": []
+}

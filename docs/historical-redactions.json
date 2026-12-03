@@ -1,0 +1,22 @@
+{
+  "policy": "Identity/path text only. Measurements, prompts, timestamps, device placement and runtime versions unchanged. Original hashes refer to private originals; published files differ only where listed. Historical path placeholders are not executable paths. Device UUID/LUID values also replaced with REDACTED-DEVICE-ID; property names/support lists retained.",
+  "files": [
+    "results/qwen-comparison-protocol.json",
+    "results/llama-bench-help.txt",
+    "results/qwen-context-diagnostic/results.json",
+    "results/qwen-context-comparison/results.json",
+    "results/qwen-smoke-flash/results.json",
+    "results/qwen-context-gpu/results.json",
+    "results/qwen-generation/results.json",
+    "results/representative/results.json",
+    "results/qwen-comparison/results.json",
+    "results/host-smoke/results.json",
+    "results/representative-attempt/results.json",
+    "results/precision-hints/results.json",
+    "results/qwen-context-cpu/results.json",
+    "results/host-smoke-verified/results.json",
+    "results/host-smoke-fixed/results.json",
+    "results/qwen-smoke/results.json",
+    "results/environment-smoke/results.json"
+  ]
+}

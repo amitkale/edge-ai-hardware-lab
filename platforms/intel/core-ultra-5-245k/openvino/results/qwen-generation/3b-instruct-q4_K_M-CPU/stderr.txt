@@ -1,0 +1,40 @@
+0.00.035.395 I llama_completion: llama backend init
+0.00.035.403 I llama_completion: load the model and apply lora adapter, if any
+0.00.185.333 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.03.366.854 I cmn          init: llama threadpool init, n_threads = 14
+0.07.223.845 I 
+0.07.223.907 I system_info: n_threads = 14 (n_threads_batch = 14) / 14 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.07.223.907 I 
+0.07.224.009 I sampler seed: 4294967295
+0.07.224.017 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.07.224.023 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.07.224.024 I generate: n_ctx = 1024, n_batch = 256, n_predict = 32, n_keep = 0
+0.07.224.024 I 
+0.09.031.921 I common_perf_print:    sampling time =       7.00 ms
+0.09.031.922 I common_perf_print:    samplers time =       2.37 ms /    56 tokens
+0.09.031.926 I common_perf_print:        load time =    7062.03 ms
+0.09.031.927 I common_perf_print: prompt eval time =     146.16 ms /    28 tokens (    5.22 ms per token,   191.58 tokens per second)
+0.09.031.927 I common_perf_print:        eval time =    1654.11 ms /    27 runs   (   61.26 ms per token,    16.32 tokens per second)
+0.09.031.928 I common_perf_print:       total time =    1808.08 ms /    55 tokens
+0.09.031.928 I common_perf_print: unaccounted time =       0.83 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.09.031.928 I common_perf_print:    graphs reused =         26
+0.09.031.929 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+0.09.218.686 W ov-supports-op: ---- summary (distinct op kinds, with call counts) ----
+0.09.218.689 W ov-supports-op:   ACCEPT   ADD                      2916 call(s)
+0.09.218.690 W ov-supports-op:   ACCEPT   DUP                      15 call(s)
+0.09.218.690 W ov-supports-op:   ACCEPT   FLASH_ATTN_EXT           540 call(s)
+0.09.218.690 W ov-supports-op:   ACCEPT   GET_ROWS                 62 call(s)
+0.09.218.691 W ov-supports-op:   ACCEPT   GLU/SWIGLU               540 call(s)
+0.09.218.691 W ov-supports-op:   ACCEPT   MUL                      1241 call(s)
+0.09.218.691 W ov-supports-op:   ACCEPT   MUL_MAT                  4301 call(s)
+0.09.218.691 W ov-supports-op:   ACCEPT   NONE                     7605 call(s)
+0.09.218.691 W ov-supports-op:   ACCEPT   PERMUTE                  1080 call(s)
+0.09.218.691 W ov-supports-op:   ACCEPT   RMS_NORM                 1167 call(s)
+0.09.218.691 W ov-supports-op:   ACCEPT   ROPE                     1080 call(s)
+0.09.218.691 W ov-supports-op:   ACCEPT   SET_ROWS                 1095 call(s)
+0.09.218.692 W ov-supports-op:   ACCEPT   VIEW                     1080 call(s)
+0.09.218.692 W ov-supports-op: 13 op kind(s) accepted, 0 rejected -- every op was supported, so no split originated here

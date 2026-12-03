@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Edge AI Hardware Lab normalized capacity sweep",
+  "type": "object",
+  "required": ["schema_version", "platform", "config", "model_sha256", "binary_sha256", "cases"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "platform": {"type": "string"},
+    "model_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "binary_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "config": {"type": "object"},
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["device", "capacity", "status", "command", "placement", "metrics", "statistics"],
+        "properties": {
+          "device": {"enum": ["CPU", "GPU", "NPU"]},
+          "capacity": {"type": "integer", "minimum": 1},
+          "status": {"enum": ["ok", "failed", "timeout"]},
+          "command": {"type": "array", "items": {"type": "string"}},
+          "placement": {
+            "type": "object",
+            "required": ["verified", "cpu_fallback"],
+            "properties": {"verified": {"type": "boolean"}, "cpu_fallback": {"type": ["boolean", "null"]}}
+          },
+          "metrics": {"type": "object", "description": "Unavailable metrics use null; units in docs/result-schema.md"},
+          "statistics": {
+            "type": ["object", "null"],
+            "properties": {
+              "count": {"type": "integer", "minimum": 1},
+              "mean": {"type": "number", "exclusiveMinimum": 0},
+              "median": {"type": "number", "exclusiveMinimum": 0},
+              "sample_stdev": {"type": ["number", "null"], "minimum": 0},
+              "minimum": {"type": "number", "exclusiveMinimum": 0},
+              "maximum": {"type": "number", "exclusiveMinimum": 0}
+            }
+          }
+        }
+      }
+    }
+  }
+}

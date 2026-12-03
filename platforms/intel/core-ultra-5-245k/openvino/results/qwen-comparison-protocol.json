@@ -1,0 +1,74 @@
+{
+  "status": "completed",
+  "models": [
+    "qwen2.5:0.5b",
+    "qwen2.5:1.5b",
+    "qwen2.5:3b-instruct-q4_K_M",
+    "qwen2.5:7b"
+  ],
+  "framework": "One pinned llama.cpp build with OpenVINO enabled for CPU, GPU, NPU",
+  "existing_openvino_cmake": "$EXTERNAL_VENVS/openvino/lib/python3.14/site-packages/openvino/cmake",
+  "proposed_system_packages": [
+    "build-essential",
+    "cmake",
+    "ninja-build",
+    "libtbb-dev",
+    "ocl-icd-opencl-dev",
+    "opencl-headers",
+    "opencl-clhpp-headers",
+    "libcurl4-openssl-dev"
+  ],
+  "device_selection": "GGML_OPENVINO_DEVICE set explicitly to CPU, GPU, NPU; verify placement logs and report CPU graph operations separately",
+  "source_artifacts": "Same existing GGUF blob per model across devices; record backend conversions/requantization",
+  "planned_context_tokens": 1024,
+  "planned_prompt_tokens": 256,
+  "planned_generated_tokens": 128,
+  "planned_measured_repetitions": 5,
+  "planned_concurrency": 1,
+  "stages": [
+    "inspect pinned backend code and binary help",
+    "tiny smoke test on every device with 0.5B",
+    "validate deterministic generation and inspect placement",
+    "run four-model prefill and decode sweep sequentially",
+    "save raw logs, JSON, CSV, Markdown and plots"
+  ],
+  "controls": [
+    "fixed benchmark token workload and seed where supported",
+    "greedy sampling for real-prompt generation checks",
+    "same context/batch and microbatch where backend permits",
+    "separate startup/compilation/warmup from steady timings",
+    "record actual token counts; mark unsupported cases rather than silently switching devices",
+    "record framework commit, runtime, artifact identifiers, cache policy, placement, memory and host interference"
+  ],
+  "limits": [
+    "llama-bench uses synthetic token workloads and does not measure answer quality",
+    "NPU may requantize source GGUF weights; same artifact does not ensure identical internal arithmetic",
+    "Earlier Ollama CPU/Vulkan results are historical context, not a matched framework comparison"
+  ],
+  "no_driver_or_model_changes": true,
+  "source_commit": "52f6e0247a5a7b0aecaa8e70ac128f6942899c4c",
+  "actual": {
+    "context_capacity": 1024,
+    "prefill_tokens": 256,
+    "decode_tokens": 128,
+    "decode_initial_history": "synthetic seed token; separate from prefill",
+    "repetitions": 5,
+    "batch": 256,
+    "microbatch": 256,
+    "host_threads": 14,
+    "kv_cache": "f16",
+    "flash_attention": "on",
+    "successful_benchmark_cases": 12,
+    "successful_real_prompt_cases": 12,
+    "real_prompt_max_new_tokens": 32,
+    "temperature": 0,
+    "seed": 42
+  },
+  "result_files": [
+    "qwen-comparison/results.json",
+    "qwen-comparison/results.csv",
+    "qwen-comparison/comparison.md",
+    "qwen-generation/results.json",
+    "qwen-generation/summary.md"
+  ]
+}

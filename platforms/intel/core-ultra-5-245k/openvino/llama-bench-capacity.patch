@@ -1,0 +1,18 @@
+--- a/tools/llama-bench/llama-bench.cpp
++++ b/tools/llama-bench/llama-bench.cpp
+@@ -1308,7 +1308,14 @@
+     llama_context_params to_llama_cparams() const {
+         llama_context_params cparams = llama_context_default_params();
+ 
+-        cparams.n_ctx           = std::max(n_prompt + n_gen + n_depth, 1024); // ai-harness: matched context capacity
++        // ai-harness: vary capacity without invoking automatic model fitting.
++        // The default preserves the original four-model benchmark semantics.
++        const char * capacity_env = std::getenv("AI_HARNESS_CONTEXT_CAPACITY");
++        const int requested_capacity = capacity_env ? std::stoi(capacity_env) : 1024;
++        if (requested_capacity < n_prompt + n_gen + n_depth || requested_capacity <= 0) {
++            throw std::invalid_argument("Context capacity cannot hold the benchmark workload");
++        }
++        cparams.n_ctx           = requested_capacity; // ai-harness: matched context capacity
+         cparams.n_batch         = n_batch;
+         cparams.n_ubatch        = n_ubatch;
+         cparams.type_k          = type_k;

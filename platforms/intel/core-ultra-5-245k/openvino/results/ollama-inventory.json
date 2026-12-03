@@ -1,0 +1,156 @@
+[
+  {
+    "model": "hf.co/3amthoughts/zenfinance-3b/Q4_K_M",
+    "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-a7baf5e5a503f104b2add1a5bab8dd064225a970e95c67ecf25291c9e7b38526",
+    "digest": "sha256:a7baf5e5a503f104b2add1a5bab8dd064225a970e95c67ecf25291c9e7b38526",
+    "size_bytes": 2019377056,
+    "magic": "GGUF",
+    "gguf_version": 3,
+    "tensor_count": 254,
+    "metadata_count": 32,
+    "compatibility": "Header only; tensor quantization and backend compatibility not yet verified."
+  },
+  {
+    "model": "registry.ollama.ai/library/embeddinggemma-2/740m",
+    "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-111e84992a0406bacb70d11dddd8874001c783cc56b82c462ec82a2f5b8d08b1",
+    "digest": "sha256:111e84992a0406bacb70d11dddd8874001c783cc56b82c462ec82a2f5b8d08b1",
+    "size_bytes": 303957280,
+    "magic": "GGUF",
+    "gguf_version": 3,
+    "tensor_count": 413,
+    "metadata_count": 48,
+    "compatibility": "Header only; tensor quantization and backend compatibility not yet verified."
+  },
+  {
+    "model": "registry.ollama.ai/library/gemma3/4b-it-q4_K_M",
+    "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1",
+    "digest": "sha256:f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1",
+    "size_bytes": 2499012288,
+    "magic": "GGUF",
+    "gguf_version": 3,
+    "tensor_count": 444,
+    "metadata_count": 32,
+    "compatibility": "Header only; tensor quantization and backend compatibility not yet verified."
+  },
+  {
+    "model": "registry.ollama.ai/library/nomic-embed-text/latest",
+    "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-970aa74c0a90ef7482477cf803618e776e173c007bf957f635f1015bfcfef0e6",
+    "digest": "sha256:970aa74c0a90ef7482477cf803618e776e173c007bf957f635f1015bfcfef0e6",
+    "size_bytes": 274290656,
+    "magic": "GGUF",
+    "gguf_version": 3,
+    "tensor_count": 112,
+    "metadata_count": 24,
+    "compatibility": "Header only; tensor quantization and backend compatibility not yet verified."
+  },
+  {
+    "model": "registry.ollama.ai/library/phi3/mini",
+    "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-633fc5be925f9a484b61d6f9b9a78021eeb462100bd557309f01ba84cac26adf",
+    "digest": "sha256:633fc5be925f9a484b61d6f9b9a78021eeb462100bd557309f01ba84cac26adf",
+    "size_bytes": 2176177120,
+    "magic": "GGUF",
+    "gguf_version": 3,
+    "tensor_count": 197,
+    "metadata_count": 36,
+    "compatibility": "Header only; tensor quantization and backend compatibility not yet verified."
+  },
+  {
+    "model": "registry.ollama.ai/library/qwen2.5/0.5b",
+    "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+    "digest": "sha256:c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+    "size_bytes": 397807936,
+    "magic": "GGUF",
+    "gguf_version": 3,
+    "tensor_count": 290,
+    "metadata_count": 34,
+    "compatibility": "Header only; tensor quantization and backend compatibility not yet verified."
+  },
+  {
+    "model": "registry.ollama.ai/library/qwen2.5/1.5b",
+    "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+    "digest": "sha256:183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+    "size_bytes": 986048512,
+    "magic": "GGUF",
+    "gguf_version": 3,
+    "tensor_count": 338,
+    "metadata_count": 34,
+    "compatibility": "Header only; tensor quantization and backend compatibility not yet verified."
+  },
+  {
+    "model": "registry.ollama.ai/library/qwen2.5/1.5b-instruct-q4_K_M",
+    "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+    "digest": "sha256:183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+    "size_bytes": 986048512,
+    "magic": "GGUF",
+    "gguf_version": 3,
+    "tensor_count": 338,
+    "metadata_count": 34,
+    "compatibility": "Header only; tensor quantization and backend compatibility not yet verified."
+  },
+  {
+    "model": "registry.ollama.ai/library/qwen2.5/1.5b-instruct-q8_0",
+    "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-144ea9981a90447fb1dbbd8f0a872e3dea0f6eed3db2adde402f22b752ea1caa",
+    "digest": "sha256:144ea9981a90447fb1dbbd8f0a872e3dea0f6eed3db2adde402f22b752ea1caa",
+    "size_bytes": 1646573056,
+    "magic": "GGUF",
+    "gguf_version": 3,
+    "tensor_count": 338,
+    "metadata_count": 34,
+    "compatibility": "Header only; tensor quantization and backend compatibility not yet verified."
+  },
+  {
+    "model": "registry.ollama.ai/library/qwen2.5/3b-instruct-q4_K_M",
+    "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+    "digest": "sha256:5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6",
+    "size_bytes": 1929903008,
+    "magic": "GGUF",
+    "gguf_version": 3,
+    "tensor_count": 434,
+    "metadata_count": 35,
+    "compatibility": "Header only; tensor quantization and backend compatibility not yet verified."
+  },
+  {
+    "model": "registry.ollama.ai/library/qwen2.5/7b",
+    "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+    "digest": "sha256:2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+    "size_bytes": 4683073952,
+    "magic": "GGUF",
+    "gguf_version": 3,
+    "tensor_count": 339,
+    "metadata_count": 34,
+    "compatibility": "Header only; tensor quantization and backend compatibility not yet verified."
+  },
+  {
+    "model": "registry.ollama.ai/library/qwen2.5-coder/1.5b",
+    "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-29d8c98fa6b098e200069bfb88b9508dc3e85586d20cba59f8dda9a808165104",
+    "digest": "sha256:29d8c98fa6b098e200069bfb88b9508dc3e85586d20cba59f8dda9a808165104",
+    "size_bytes": 986048576,
+    "magic": "GGUF",
+    "gguf_version": 3,
+    "tensor_count": 338,
+    "metadata_count": 34,
+    "compatibility": "Header only; tensor quantization and backend compatibility not yet verified."
+  },
+  {
+    "model": "registry.ollama.ai/library/qwen2.5-coder/3b",
+    "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-4a188102020e9c9530b687fd6400f775c45e90a0d7baafe65bd0a36963fbb7ba",
+    "digest": "sha256:4a188102020e9c9530b687fd6400f775c45e90a0d7baafe65bd0a36963fbb7ba",
+    "size_bytes": 1929903072,
+    "magic": "GGUF",
+    "gguf_version": 3,
+    "tensor_count": 434,
+    "metadata_count": 35,
+    "compatibility": "Header only; tensor quantization and backend compatibility not yet verified."
+  },
+  {
+    "model": "registry.ollama.ai/library/qwen2.5-coder/7b",
+    "blob": "/usr/share/ollama/.ollama/models/blobs/sha256-60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463",
+    "digest": "sha256:60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463",
+    "size_bytes": 4683074048,
+    "magic": "GGUF",
+    "gguf_version": 3,
+    "tensor_count": 339,
+    "metadata_count": 34,
+    "compatibility": "Header only; tensor quantization and backend compatibility not yet verified."
+  }
+]

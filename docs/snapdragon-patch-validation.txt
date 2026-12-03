@@ -1,0 +1,1 @@
+Patch applies cleanly to GenieX v0.12.0 llama.cpp submodule 93cf736a8d1d46aa922e27eb64aa712bcd5ebc30. Source-text validation only; not compiled or run on Windows.
