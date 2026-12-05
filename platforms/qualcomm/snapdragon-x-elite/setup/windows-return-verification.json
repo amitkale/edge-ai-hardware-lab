@@ -1,0 +1,494 @@
+{
+  "archive_sha256": "92a5b520a09aac41fa9c8eac0f776089428e385a841c8f90547b2e463634e17b",
+  "archive_bytes": 9260623,
+  "executable_sha256": "e41e66fc460cd926895e2264cb002f3602d1f1bdde167501a879bfc306aca051",
+  "executable_bytes": 243712,
+  "zip_crc": "passed",
+  "manifest_covered_bin_files": 18,
+  "unchanged_vendor_files": 17,
+  "source_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+  "source_sha256": "3aafb7b176ac612a571f88e3a8769914b40b691253460bedf7290f8c16b998b0",
+  "msvc_version": "14.44.35207",
+  "build_info_sha256": "f65d80dde5fcbee68c35ffc6834904bd4a4bf590962fea509651e9b2eb11b1d1",
+  "upstream_build_number_known": false,
+  "custom_executable_markers": [
+    "AI_HARNESS_CONTEXT_CAPACITY",
+    "edge-lab: repetition=",
+    "custom patched ARM64 build",
+    "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30"
+  ],
+  "packaged_import_symbols": "All named/ordinal imports resolve to exports of packaged DLLs where available; forwarded export targets and LoadLibrary/GetProcAddress calls require native checks",
+  "pe_images": {
+    "geniex_plugin.dll": {
+      "machine": "0xaa64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "geniex.dll",
+        "ggml-base.dll",
+        "ggml.dll",
+        "kernel32.dll",
+        "llama-common.dll",
+        "llama.dll",
+        "msvcp140.dll",
+        "mtmd.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "export_count": 2
+    },
+    "ggml-base.dll": {
+      "machine": "0xaa64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "kernel32.dll",
+        "msvcp140.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "export_count": 701
+    },
+    "ggml-cpu.dll": {
+      "machine": "0xaa64",
+      "imports": [
+        "advapi32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "ggml-base.dll",
+        "kernel32.dll",
+        "msvcp140.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "export_count": 64
+    },
+    "ggml-hexagon.dll": {
+      "machine": "0xaa64",
+      "imports": [
+        "advapi32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "ggml-base.dll",
+        "kernel32.dll",
+        "msvcp140.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "export_count": 14
+    },
+    "ggml-opencl.dll": {
+      "machine": "0xaa64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "ggml-base.dll",
+        "kernel32.dll",
+        "msvcp140.dll",
+        "opencl.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "export_count": 3
+    },
+    "ggml.dll": {
+      "machine": "0xaa64",
+      "imports": [
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "ggml-base.dll",
+        "ggml-cpu.dll",
+        "ggml-hexagon.dll",
+        "ggml-opencl.dll",
+        "kernel32.dll",
+        "msvcp140.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "export_count": 16
+    },
+    "libomp140.aarch64.dll": {
+      "machine": "0xaa64",
+      "imports": [
+        "kernel32.dll",
+        "psapi.dll"
+      ],
+      "delay_imports": [],
+      "export_count": 673
+    },
+    "llama-bench.exe": {
+      "machine": "0xaa64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "ggml-base.dll",
+        "ggml.dll",
+        "kernel32.dll",
+        "llama-common.dll",
+        "llama.dll",
+        "msvcp140.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "export_count": 0
+    },
+    "llama-common.dll": {
+      "machine": "0xaa64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "ggml-base.dll",
+        "ggml.dll",
+        "kernel32.dll",
+        "llama.dll",
+        "msvcp140.dll",
+        "vcruntime140.dll",
+        "ws2_32.dll"
+      ],
+      "delay_imports": [],
+      "export_count": 3358
+    },
+    "llama.dll": {
+      "machine": "0xaa64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "ggml-base.dll",
+        "ggml.dll",
+        "kernel32.dll",
+        "msvcp140.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "export_count": 299
+    },
+    "mtmd.dll": {
+      "machine": "0xaa64",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "ggml-base.dll",
+        "ggml.dll",
+        "kernel32.dll",
+        "llama.dll",
+        "msvcp140.dll",
+        "vcruntime140.dll"
+      ],
+      "delay_imports": [],
+      "export_count": 1325
+    }
+  },
+  "external_imports": {
+    "geniex.dll": [
+      "geniex_plugin.dll"
+    ],
+    "kernel32.dll": [
+      "geniex_plugin.dll",
+      "ggml-base.dll",
+      "ggml-cpu.dll",
+      "ggml-hexagon.dll",
+      "ggml-opencl.dll",
+      "ggml.dll",
+      "libomp140.aarch64.dll",
+      "llama-bench.exe",
+      "llama-common.dll",
+      "llama.dll",
+      "mtmd.dll"
+    ],
+    "msvcp140.dll": [
+      "geniex_plugin.dll",
+      "ggml-base.dll",
+      "ggml-cpu.dll",
+      "ggml-hexagon.dll",
+      "ggml-opencl.dll",
+      "ggml.dll",
+      "llama-bench.exe",
+      "llama-common.dll",
+      "llama.dll",
+      "mtmd.dll"
+    ],
+    "vcruntime140.dll": [
+      "geniex_plugin.dll",
+      "ggml-base.dll",
+      "ggml-cpu.dll",
+      "ggml-hexagon.dll",
+      "ggml-opencl.dll",
+      "ggml.dll",
+      "llama-bench.exe",
+      "llama-common.dll",
+      "llama.dll",
+      "mtmd.dll"
+    ],
+    "api-ms-win-crt-locale-l1-1-0.dll": [
+      "geniex_plugin.dll",
+      "ggml-hexagon.dll",
+      "ggml-opencl.dll",
+      "ggml.dll",
+      "llama-bench.exe",
+      "llama-common.dll",
+      "llama.dll"
+    ],
+    "api-ms-win-crt-stdio-l1-1-0.dll": [
+      "geniex_plugin.dll",
+      "ggml-base.dll",
+      "ggml-cpu.dll",
+      "ggml-hexagon.dll",
+      "ggml-opencl.dll",
+      "llama-bench.exe",
+      "llama-common.dll",
+      "llama.dll",
+      "mtmd.dll"
+    ],
+    "api-ms-win-crt-math-l1-1-0.dll": [
+      "geniex_plugin.dll",
+      "ggml-base.dll",
+      "ggml-cpu.dll",
+      "ggml-hexagon.dll",
+      "ggml-opencl.dll",
+      "llama-bench.exe",
+      "llama-common.dll",
+      "llama.dll",
+      "mtmd.dll"
+    ],
+    "api-ms-win-crt-filesystem-l1-1-0.dll": [
+      "geniex_plugin.dll",
+      "ggml-opencl.dll",
+      "llama-common.dll",
+      "llama.dll",
+      "mtmd.dll"
+    ],
+    "api-ms-win-crt-environment-l1-1-0.dll": [
+      "geniex_plugin.dll",
+      "ggml-base.dll",
+      "ggml-cpu.dll",
+      "ggml-hexagon.dll",
+      "ggml-opencl.dll",
+      "ggml.dll",
+      "llama-bench.exe",
+      "llama-common.dll",
+      "llama.dll",
+      "mtmd.dll"
+    ],
+    "api-ms-win-crt-string-l1-1-0.dll": [
+      "geniex_plugin.dll",
+      "ggml-base.dll",
+      "ggml-cpu.dll",
+      "ggml-hexagon.dll",
+      "ggml-opencl.dll",
+      "ggml.dll",
+      "llama-bench.exe",
+      "llama-common.dll",
+      "llama.dll",
+      "mtmd.dll"
+    ],
+    "api-ms-win-crt-time-l1-1-0.dll": [
+      "geniex_plugin.dll",
+      "ggml-base.dll",
+      "llama-bench.exe",
+      "llama-common.dll"
+    ],
+    "api-ms-win-crt-runtime-l1-1-0.dll": [
+      "geniex_plugin.dll",
+      "ggml-base.dll",
+      "ggml-cpu.dll",
+      "ggml-hexagon.dll",
+      "ggml-opencl.dll",
+      "ggml.dll",
+      "llama-bench.exe",
+      "llama-common.dll",
+      "llama.dll",
+      "mtmd.dll"
+    ],
+    "api-ms-win-crt-heap-l1-1-0.dll": [
+      "geniex_plugin.dll",
+      "ggml-base.dll",
+      "ggml-cpu.dll",
+      "ggml-hexagon.dll",
+      "ggml-opencl.dll",
+      "ggml.dll",
+      "llama-bench.exe",
+      "llama-common.dll",
+      "llama.dll",
+      "mtmd.dll"
+    ],
+    "api-ms-win-crt-convert-l1-1-0.dll": [
+      "geniex_plugin.dll",
+      "ggml-base.dll",
+      "ggml-cpu.dll",
+      "ggml-hexagon.dll",
+      "ggml-opencl.dll",
+      "llama-bench.exe",
+      "llama-common.dll",
+      "llama.dll",
+      "mtmd.dll"
+    ],
+    "api-ms-win-crt-utility-l1-1-0.dll": [
+      "ggml-base.dll",
+      "llama-bench.exe"
+    ],
+    "advapi32.dll": [
+      "ggml-cpu.dll",
+      "ggml-hexagon.dll"
+    ],
+    "opencl.dll": [
+      "ggml-opencl.dll"
+    ],
+    "psapi.dll": [
+      "libomp140.aarch64.dll"
+    ],
+    "ws2_32.dll": [
+      "llama-common.dll"
+    ]
+  },
+  "required_runtime_closure": [
+    "ggml-base.dll",
+    "ggml-cpu.dll",
+    "ggml-hexagon.dll",
+    "ggml-opencl.dll",
+    "ggml.dll",
+    "llama-bench.exe",
+    "llama-common.dll",
+    "llama.dll"
+  ],
+  "status": {
+    "source_compilation": true,
+    "arm64_link": true,
+    "offline_artifact_verification": true,
+    "native_startup": false,
+    "native_inference": false,
+    "backend_placement": false,
+    "native_capacity_occupancy_patch": false,
+    "benchmark_measurements": false
+  },
+  "gaps": [
+    "Generated build-info.cpp not present in returned ZIP; its hash is recorded, reconstruction checked separately",
+    "Original manifest omits release archive hash/identity and explicit separate build/native status",
+    "Transcript records final success and earlier failures but omits detailed compiler/linker diagnostics",
+    "System/VC runtime and driver-provided imports, signature trust, dynamic backend loading and ABI require native validation"
+  ],
+  "returned_files": {
+    "build-transcript.txt": {
+      "bytes": 4318,
+      "sha256": "3b5645641c284e44d6e1d0632c0b2ae4a630d3625d7be4b42c8aaf08fe4aa43c"
+    },
+    "build-windows.ps1": {
+      "bytes": 2938,
+      "sha256": "2befed9efe77e6a4de74346528370890eaf7c77a38160b2cd7d6e9cd70d0f551"
+    },
+    "build_with_release.ps1": {
+      "bytes": 5816,
+      "sha256": "7bbcf2d628b7e29350b4366b29aabf480cce44ca382c8af13cce9600333758f5"
+    },
+    "candidate-for-ubuntu.zip": {
+      "bytes": 9260623,
+      "sha256": "92a5b520a09aac41fa9c8eac0f776089428e385a841c8f90547b2e463634e17b"
+    }
+  },
+  "metadata_reconstruction": {
+    "matched_sha256": "f65d80dde5fcbee68c35ffc6834904bd4a4bf590962fea509651e9b2eb11b1d1",
+    "method": "Expanded returned PowerShell here-string with recorded revision; LF internal newlines plus CRLF terminator matches ASCII Set-Content output. Reconstructed file retained only in ignored artifacts; not an original return."
+  },
+  "transcript_attempts": [
+    {
+      "start": "20261203202829",
+      "end": "20261203202858",
+      "outcome": "link failed",
+      "compiler_target": "x64 (14.52.37025)"
+    },
+    {
+      "start": "20261203204620",
+      "end": "20261203204637",
+      "outcome": "link failed",
+      "compiler_target": "ARM64 (14.44.35207)"
+    },
+    {
+      "start": "20261203205821",
+      "end": "20261203205838",
+      "outcome": "candidate built, packaged, AA64 header reported",
+      "compiler_target": "ARM64 (14.44.35207)"
+    }
+  ],
+  "deployment_repack": {
+    "bytes": 9260623,
+    "sha256": "66fe82341eb4f9a130a6e75c33c34686396a574a356c17eea2a6c6a94ecdfca6",
+    "executable_and_runtime_bytes_unchanged": true
+  },
+  "external_dependency_classification": {
+    "optional_sdk_bridge": "geniex.dll is absent, imported only by geniex_plugin.dll outside the benchmark/CPU/OpenCL/Hexagon static closure; do not equate with a required bench import",
+    "driver_interface": "OpenCL.dll is required by ggml-opencl and must be supplied by the target environment",
+    "vc_runtime": "msvcp140.dll and vcruntime140.dll must resolve to compatible native ARM64 runtime libraries on target",
+    "system": "Other listed Windows/API-set imports are target OS dependencies",
+    "dynamic_limit": "Hexagon RPC/driver and signature behaviour may involve dynamic lookup not captured by import tables"
+  },
+  "linux_parser_control_crosscheck": "Native-validation evidence parser also passed against Linux-built source for d16/n8 decode and p16/n0 prefill; not Windows or Snapdragon execution",
+  "release_archive": {
+    "name": "geniex-bench-windows-arm64-v0.12.0.zip",
+    "sha256": "c1326c1d220fa7a04ca95876513146d5bef34477ab04c247dd32ef437dc7ab4c"
+  },
+  "canonical_script_status": "Integrated returned fixes plus future-only provenance improvements; canonical refinements did not build the returned executable"
+}

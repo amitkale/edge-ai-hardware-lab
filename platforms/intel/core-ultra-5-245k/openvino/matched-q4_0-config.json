@@ -23,18 +23,19 @@
   "decode_tokens": 128,
   "repetitions": 5,
   "warmup": "builtin",
-  "threads": 4,
+  "threads": 14,
   "batch": 256,
   "microbatch": 256,
   "kv_k": "f16",
   "kv_v": "f16",
   "flash_attention": "on",
   "offload_layers": 99,
-  "case_timeout_s": 300,
-  "sweep_budget_s": 1800,
+  "case_timeout_s": 600,
+  "sweep_budget_s": 7200,
   "validation": {
     "capacity_patch_verified": false,
-    "note": "Provisional device IDs: replace using --list-devices. Four threads is an explicit starting choice, not Intel's 14. CPU fallback and full offload require log review."
+    "note": "Retain the revalidated Intel 14-host-thread policy. Verify the actual capacity-patched binary; record placement separately. Q4_0 is a new matched series, not a replacement for Q4_K_M.",
+    "workload_controls_required": true
   },
   "platform": "intel",
   "backend": "openvino",

@@ -1,122 +1,85 @@
-# Session 1 — 60-minute compatibility discovery
+# Experiment 1 — 90-minute matched capacity session
 
-Do all local preparation before starting cloud minutes. You have 1,000 minutes total, with at most 120 per session; this plan budgets 60. Do not rely on filesystem persistence. Use portal screen mirroring for Task Manager, device/driver monitoring and diagnostics. Export results by minute 50 even if a test fails.
+The returned candidate is ready for a preceding **30-minute native-validation session** using [these exact stages A–D commands](llamacpp/WINDOWS-BUILD.md). This 90-minute runbook applies only to the later primary grid. Do not start the primary session until the [readiness gates](experiment1-readiness.md) are resolved. No session has been used. The owner creates and ends sessions; SSH disconnection is not termination.
 
-## Before the session (Ubuntu)
+## Before starting the clock
 
-```bash
-python3 -m unittest discover -s tests -v
-python3 scripts/bundle_snapdragon.py
-```
+- Stage both pinned 7B Q4_0 shards, native Python if needed, and a capacity-patched ARM64 benchmark candidate with unchanged matching release DLLs/catalog.
+- Validate candidate loading off-cloud if a Windows ARM64 device is available. At minimum complete compilation/link checks on a Windows ARM64-targeting toolchain; source-only Linux checks do not prove native compatibility.
+- Run the matched Intel Q4_0 series locally, retaining its own model/build hashes and reviewed placement. Keep the original Q4_K_M series as historical evidence.
+- Run repository tests and `python3 scripts/bundle_snapdragon.py` on Ubuntu. Package the runtime with `llamacpp/package_candidate.py`. No SDK/kernel rebuilds, administrator installation, testsigning changes or driver updates are planned remotely.
+- Obtain the current portal tunnel command, forwarded SSH host/port, user, key path, fingerprint instructions and session expiry. Store these only in ignored private configuration. Confirm screen mirroring is available.
 
-Optionally stage the pinned smoke model and runtime archive locally if outbound access may be blocked. Runtime URL/hash are in setup/bootstrap-config.json. Model acquisition is explicit via scripts/acquire_model.py. No 7B weights are needed for session 1. Keep session endpoint/key settings outside tracked source.
+## Minute 0–5: connect and discover
 
-## 0–5 minutes — connect
-
-1. Start an interactive compute session in QDC. Choose at most 60 minutes if the UI permits. Note the wall-clock end time separately; local commands do not stop billing.
-2. Run the exact tunnel command from the current Connect dialog and keep it alive. Verify the host fingerprint using portal guidance. Connect to the forwarded device SSH port using its provided user and identity. Do not reuse an old session's endpoint.
-3. Upload from a separate Ubuntu terminal after setting QDC_HOST/QDC_PORT/QDC_USER/QDC_IDENTITY:
+Use the provided SSH tunnel; preserve host-key verification. Set QDC_HOST/QDC_PORT/QDC_USER/QDC_IDENTITY locally and upload the code-only bundle:
 
 ```bash
 bash platforms/qualcomm/snapdragon-x-elite/setup/transfer.sh upload-bundle
 ```
 
-The helper verifies the ZIP SHA-256 and extracts it into edge-lab. Open PowerShell on the device if SSH opens cmd.exe:
+On the device, start native PowerShell, change to `$HOME/edge-lab` and run:
 
 ```powershell
-powershell -NoProfile
-cd $HOME\edge-lab
 $lab = 'platforms/qualcomm/snapdragon-x-elite'
-```
-
-Stop after five minutes of unresolved SSH/tunnel failure: collect the portal error, terminate the session and troubleshoot offline. Screen mirroring can confirm shell/OS and connectivity.
-
-## 5–10 minutes — inventory
-
-```powershell
 & "$lab/inventory/inventory.ps1"
 Get-Content results/inventory/summary.md
-[System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture
-[System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture
-Get-Command python,py,geniex,geniex-bench -ErrorAction SilentlyContinue
-```
-
-Stop the Windows workflow if OS/native architecture is different. Record exact Snapdragon SKU, driver versions, RAM and available disk. No serials, network identifiers or entire environment dumps. Check Task Manager GPU/NPU pages in the mirrored screen. Lack of a monitoring graph alone does not establish runtime unavailability.
-
-## 10–20 minutes — portable runtime
-
-```powershell
-& "$lab/setup/bootstrap.ps1" -Stage validate -DryRun
-& "$lab/setup/bootstrap.ps1" -Stage runtime
-$bench = (Get-Content -Raw results/setup/benchmark-path.txt).Trim()
-& $bench --help 2>&1 | Set-Content results/setup/geniex-bench-help.log
-```
-
-Bootstrap verifies the package hash and ARM64 PE architecture without administrator installation, reboot or persistent system changes. If already staged, put the ZIP at the configured artifacts/downloads path and rerun. A missing DLL is a runtime dependency finding: retain the error and inspect package layout. Give recovery at most five minutes. Do not install full SDKs or rebuild on the cloud clock. If prebuilt tools fail, inventory available native llama.cpp binaries; capture help/device listings, but do not relabel another runtime's measurements as this baseline.
-
-## 20–30 minutes — small model
-
-```powershell
-& "$lab/setup/bootstrap.ps1" -Stage model
-Get-FileHash -Algorithm SHA256 artifacts/models/qwen2.5-0.5b-q4_0.gguf
-```
-
-If internet is restricted, upload only the staged small model from Ubuntu with transfer.sh upload-model, then rename to the configured name:
-
-```powershell
-Move-Item artifacts/models/qwen2.5-0.5b-instruct-q4_0.gguf artifacts/models/qwen2.5-0.5b-q4_0.gguf
-& "$lab/setup/bootstrap.ps1" -Stage model
-```
-
-Estimate transfer time from the first minute. If download/transfer cannot finish within the ten-minute stage, stop it and use a pre-existing small compatible model only with its own manifest/hash; label the changed model. Otherwise finish inventory and logs, end early and stage offline for session 2.
-
-## 30–45 minutes — device smoke
-
-```powershell
-& "$lab/geniex/smoke_test.ps1" -Binary $bench -Devices cpu -Output results/smoke-cpu -TimeoutSeconds 120
-& "$lab/geniex/smoke_test.ps1" -Binary $bench -Devices gpu -Output results/smoke-gpu -TimeoutSeconds 120
-& "$lab/geniex/smoke_test.ps1" -Binary $bench -Devices npu -Output results/smoke-npu -TimeoutSeconds 120
-```
-
-Each uses the same short neutral text, 16 output tokens and context 256. It is a real-prompt compatibility diagnostic, not the Intel synthetic benchmark. Debug logs help identify backend, selected device, offloaded layers, CPU tensors/partitions, unsupported operators and actual HTP/OpenCL execution. Retain native JSON metrics and errors; distinguish load/compile time from wall time and mark unavailable values N/A. No performance conclusions from debug timing.
-
-Decision points:
-
-- CPU succeeds, GPU/NPU fail: preserve errors and proceed to discovery/collection; successful text alone never proves offload.
-- Q4_0 unsupported or memory/driver error: record exact error and package/model hashes; do not start a 7B download.
-- Runtime asks for privileged driver install, testsigning, certificate import or reboot: stop that path and retain evidence. Use available CPU tooling or end early.
-- Native binaries unavailable: record the limitation; do not silently benchmark x64 emulation as ARM64.
-- No administrator access: expected for this portable workflow; defer system changes to provider support.
-
-## 45–50 minutes — capabilities
-
-If Python is present, check architecture and version without installing packages:
-
-```powershell
 python -c "import platform,sys; print(platform.machine()); print(sys.version)"
-python "$lab/llamacpp/benchmark.py"
 ```
 
-The latter prints a plan only. If a direct native llama-bench exists, capture --help and the matching runtime's --list-devices command. Do not set capacity_patch_verified or launch the 7B sweep. Inspect common controls and profiling availability; record whether effective allocated capacity, cache types and actual placement are observable. Unknown metrics stay null.
+Verify Windows ARM64 OS and Python process architecture, exact CPU/core count, RAM, disk, GPU/NPU drivers and runtimes. If OS differs, stop this Windows path and recover inventory. Do not install toolchains to rescue the session. Collect useful errors and ask the owner to end early if SSH/inventory is still blocked after five minutes.
 
-## 50–55 minutes — recover results
+## Minute 5–20: runtime, models and short validation
+
+From Ubuntu upload the prepared minimum runtime and both shards, keeping both files adjacent:
+
+```bash
+bash platforms/qualcomm/snapdragon-x-elite/setup/transfer.sh upload-runtime artifacts/snapdragon-capacity-runtime.zip
+bash platforms/qualcomm/snapdragon-x-elite/setup/transfer.sh upload-model artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf
+bash platforms/qualcomm/snapdragon-x-elite/setup/transfer.sh upload-model artifacts/models/qwen2.5-7b-instruct-q4_0-00002-of-00002.gguf
+```
+
+Transfers are hash-checked. Stop if speed cannot preserve at least ten minutes for final recovery. Do not transfer the full repository or an additional 7B quantization merely for discovery.
+
+Use the exact candidate's help/device listing and runtime loader logs. Check its PE machine type, build manifest and unchanged signed catalog. Never assume device IDs. An `HTP0` alias and `HTP0:0` may differ by build; use enumerated IDs. Task Manager GPU/NPU activity in screen mirroring is corroboration, not sufficient placement evidence.
+
+Create ignored `artifacts/snapdragon.local.json` from `llamacpp/benchmark_config.json` with actual binary/model/device paths. Hash every release DLL/kernel/catalog in runtime_files to bind resume to the whole runtime. Verify source commit, patch and binary build manifest; complete native patch tests for every selected device before setting capacity_patch_verified. Populate validation.native_patch_reports with the corresponding validation.json files. Do not change that flag based only on a patch file or cross-build.
+
+Select CPU threads from the actual homogeneous Oryon core count (one thread per physical core initially); use four host threads for GPU/NPU as an explicit starting policy. Record `threads_by_device`, without thread scaling. Use the same policy for all four capacities within each device. Intel keeps its independently validated 14-host-thread policy.
+
+Make a separate validation config: capacities=[256], decode_tokens=16, repetitions=1. Run each explicitly selected device. Check effective n_ctx=256, initial_position_max=-1, full/partial offload, CPU fallback, f16 KV and flash attention. Unsupported controls stay unsupported. Do not enable CPU fallback to obtain a clean-looking NPU row. If a loader/ABI/SDK issue needs source investigation, recover logs and ask the owner to end the session now.
+
+## Minute 20–75: fixed-work sweep
+
+Restore decode_tokens=128, repetitions=5, capacities=[256,512,768,1024] and built-in warmup. Save separate configuration/output from validation. Confirm the short test predicts enough remaining time for the full grid. Keep profiling off; no persistent compilation cache is requested. Retain ambient backend settings in the private session record and explicitly pin any required HTP mapping/session choice.
+
+```powershell
+python "$lab/llamacpp/benchmark.py" --config artifacts/snapdragon.local.json --output results/qwen-context-comparison
+python "$lab/llamacpp/benchmark.py" --config artifacts/snapdragon.local.json --output results/qwen-context-comparison --execute
+```
+
+Dry-run first, then execute. Fresh process per case; built-in warmup excluded from the five timing samples. Each case has a five-minute cap and the sweep has a 50-minute budget. A device's first failure prevents repeated unchanged failing capacities during that invocation. All attempts/logs are retained; skipped cells are unmeasured. Resume requires identical config/model/binary/runtime hashes and skips prior attempts by default. Retry only after a justified change in a separately identified configuration.
+
+After completed device blocks, run collect.ps1 and recover results from Ubuntu. Record placement verification separately from timing success. Do not count successful JSON or layer-offload labels alone as proof of no CPU fallback. Retain scheduler/backend logs and relevant Task Manager observations with timestamps if needed. Stop inference early enough to collect evidence.
+
+## Minute 75–85: recover and verify
 
 ```powershell
 & "$lab/setup/collect.ps1"
-# Also copy if the compute image exposes the documented location:
-& "$lab/setup/collect.ps1" -CopyToQdcLogs
 ```
-
-From Ubuntu:
 
 ```bash
-bash platforms/qualcomm/snapdragon-x-elite/setup/transfer.sh download-results artifacts/recovered-session1
+bash platforms/qualcomm/snapdragon-x-elite/setup/transfer.sh download-results artifacts/recovered-experiment1
 ```
 
-The helper checks recovered files against the remote SHA-256 manifest. Inspect local inventory/smoke/error logs before ending access. If SCP fails, use the portal file browser and QDC logs. CopyToQdcLogs is an additional recovery route; it is not a reason to omit local collection.
+The helper verifies recovered file hashes. If necessary use the portal file browser or collect.ps1 -CopyToQdcLogs as another recovery route. Check local results, inventory and logs before ending access. Never create the automated-job completion marker for this interactive session.
 
-## 55–60 minutes — reserve and terminate
+## Minute 85–90: owner ends session
 
-Stop any remaining inference/transfer process. Explicitly end the interactive session in QDC, verify terminal/completed status and record consumed minutes privately. Closing SSH alone is not session termination. Do not create the automated-job completion marker for an interactive session.
+Ask the owner to terminate the compute session and confirm portal completion. Record provider-reported charged minutes in setup/cloud-usage.json; no endpoint, credential or serial number goes there. Ending early conserves allocation. Do not start, extend or terminate a session automatically.
 
-Offline after recovery: redact identifiers and endpoints, review placement/fallback, pin any changed model/tool artifacts, and plan the next bounded session. Session 2 should not begin until missing runtime/shard/build prerequisites have been addressed off the cloud clock.
+## Offline reporting
+
+Preserve originals under ignored artifacts; sanitize only publication copies. Annotate placement after evidence review. Generate reports using comparisons/scripts/compare.py with an explicit --intel input: the matched Q4_0 shared-runner result for matched comparisons, or the original Q4_K_M aggregate clearly labelled unmatched. Unverified placement is omitted from comparison numbers. Copy reviewed Snapdragon reports/raw evidence under platform results and cross-platform outputs under comparisons. Keep failures and N/A cells visible; no synthetic replacement values.
+
+Report absolute/normalized throughput, 256→1024 change, configurations and methodological differences. Compare complete stacks, not hardware alone. Do not add energy, model-size, extended-context, operator-profiling or other follow-up experiments.

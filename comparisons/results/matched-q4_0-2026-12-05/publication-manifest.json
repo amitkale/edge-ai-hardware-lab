@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "file": "intel-reviewed.json",
+      "source_sha256": "3e050ea4e005ca17d1a6904c6d177899981797afbdeaeb6b459c0212cadeb81a",
+      "note": "Reviewed publication copy: session PATH omitted; device/user-specific workspace roots normalized to $REPO. Original runtime/model/evidence hashes and all timing samples retained. Original raw session files remain local."
+    },
+    {
+      "file": "snapdragon-reviewed.json",
+      "source_sha256": "0fc4088e093b283d6234058112ed6bb365813baefda6b9ff6934dc6258ecd155",
+      "note": "Reviewed publication copy: session PATH omitted; device/user-specific workspace roots normalized to $REPO. Original runtime/model/evidence hashes and all timing samples retained. Original raw session files remain local."
+    }
+  ],
+  "normalized_path_fields": [],
+  "excluded": "Models, vendor binaries/source trees, private configuration, credentials, raw session logs and Windows transcripts are not included."
+}

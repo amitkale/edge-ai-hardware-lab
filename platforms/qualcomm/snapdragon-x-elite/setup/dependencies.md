@@ -33,3 +33,19 @@ The [Compute Session guide](https://qdc.qualcomm.com/support/user-guide/interact
 The [QDC FAQ](https://qdc.qualcomm.com/support/faq) confirms SCP for compute-device transfers, device cleanup, optional preservation requests and custom logs at C:\Temp\QDC_Logs for compute interactive sessions/jobs. Treat persistence as absent. Confirm outbound internet access and image restrictions on the actual device; public docs do not guarantee arbitrary download endpoints, installed tools or administrator rights. Automated jobs exist but are outside this interactive first-session plan.
 
 For a future [PowerShell automated job](https://qdc.qualcomm.com/support/user-guide/powershell-test-package), QDC extracts the package to C:\Temp\TestContent and uses C:\Temp\QDCTestDone.txt for completion. Do not create that marker as a substitute for ending an interactive session. Export results with SCP and the optional QDC log copy, then explicitly terminate the session in the portal and verify completion. A local timeout only stops a process, not cloud billing.
+
+
+## Experiment 1 update — 3 December 2026
+
+The earlier discovery-only session plan is superseded by [the experiment runbook](../session1-checklist.md). The exact pinned runtime archive was downloaded locally and independently hashed. Its llama_cpp DLLs have ARM64 PE machine type; the package contains no llama-bench executable or its import libraries. Its signed catalog has not been cryptographically validated on Windows here. Component hashes and source/control checks are recorded in [experiment1-preparation.json](experiment1-preparation.json).
+
+The two source revisions have identical test_gen function text. Both clear KV memory before each timed repetition, but std::rand token sequences can differ across OS C runtimes. The lab patch emits initial-position evidence before the timer. Compiling it and running two short capacity checks on Ubuntu passed; native ARM64 linking/loading/placement remains unvalidated.
+
+The Windows guide assumes native Windows build prerequisites; Linux/Android Docker targets are not proof of a supported Windows cross-build. The new release-DLL build recipe is a candidate for an off-cloud Windows MSVC environment, not a validated portable executable. Resolve this gate before paid cloud use. No driver/system-security changes are part of the experiment.
+
+
+## Returned Windows candidate — 3 December 2026
+
+The final returned build successfully linked with MSVC 14.44.35207 for ARM64 after fixing default x64 compiler selection and supplying missing custom build metadata. Offline checks passed: AA64 executable, all 18 manifest entries and 17 unchanged vendor files, matching patched source hash and resolved packaged imports. The generated metadata source hash was independently reconstructed. The original returns remain private and unchanged. Canonical future-build provenance was strengthened separately; the returned executable was not rebuilt. See [verified facts and remaining gaps](windows-return-verification.json) and [native validation commands](../llamacpp/WINDOWS-BUILD.md).
+
+A portable official ARM64 Python package and pinned 0.5B Q4_0 smoke model are staged locally. This supersedes the earlier missing-build gate for a bounded native validation session, not for the full 7B experiment. No native startup, inference, placement or capacity-patch success is claimed.

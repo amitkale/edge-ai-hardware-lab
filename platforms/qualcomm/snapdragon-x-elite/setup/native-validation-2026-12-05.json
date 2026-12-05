@@ -1,0 +1,299 @@
+{
+  "date": "2026-12-05",
+  "scope": "Bounded 0.5B Q4_0 native validation, not primary 7B performance experiment",
+  "checkpoint_sha256": "8999dc62fb21a0dcbd227e210c0441292c46f3e9dd52ac5517f6bb859529470d",
+  "verified_recovered_files": 52,
+  "output_format": "jsonl",
+  "devices": [
+    {
+      "device": "CPU",
+      "device_id": null,
+      "host_threads": 12,
+      "native_inference": true,
+      "patch_controls_passed": true,
+      "placement_verified": false,
+      "report_sha256": "5f439859372abbc8b694f916f14a24c42cf2b1f125ed2bbce5cecbedce55e6ad",
+      "cases": [
+        {
+          "name": "empty-256",
+          "status": "controls-passed-placement-unverified",
+          "evidence": {
+            "effective_capacity": 256,
+            "initial_position_max": -1,
+            "initial_history_tokens": 0,
+            "offloaded_layers": [
+              [
+                "0",
+                "25"
+              ]
+            ],
+            "scheduler_partitions": [
+              "1"
+            ]
+          }
+        },
+        {
+          "name": "empty-512",
+          "status": "controls-passed-placement-unverified",
+          "evidence": {
+            "effective_capacity": 512,
+            "initial_position_max": -1,
+            "initial_history_tokens": 0,
+            "offloaded_layers": [
+              [
+                "0",
+                "25"
+              ]
+            ],
+            "scheduler_partitions": [
+              "1"
+            ]
+          }
+        },
+        {
+          "name": "occupied-512",
+          "status": "controls-passed-placement-unverified",
+          "evidence": {
+            "effective_capacity": 512,
+            "initial_position_max": 15,
+            "initial_history_tokens": 16,
+            "offloaded_layers": [
+              [
+                "0",
+                "25"
+              ]
+            ],
+            "scheduler_partitions": [
+              "1"
+            ]
+          }
+        },
+        {
+          "name": "prefill-control",
+          "status": "controls-passed-placement-unverified",
+          "evidence": {
+            "effective_capacity": 256,
+            "initial_position_max": -1,
+            "initial_history_tokens": 0,
+            "offloaded_layers": [
+              [
+                "0",
+                "25"
+              ]
+            ],
+            "scheduler_partitions": [
+              "1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "device": "GPU",
+      "device_id": "GPUOpenCL",
+      "host_threads": 4,
+      "native_inference": true,
+      "patch_controls_passed": true,
+      "placement_verified": false,
+      "report_sha256": "bab036d8119673ba562c2c993a647bdb5f7afe87e18655823f53fb2f8468b317",
+      "cases": [
+        {
+          "name": "empty-256",
+          "status": "controls-passed-placement-unverified",
+          "evidence": {
+            "effective_capacity": 256,
+            "initial_position_max": -1,
+            "initial_history_tokens": 0,
+            "offloaded_layers": [
+              [
+                "25",
+                "25"
+              ]
+            ],
+            "scheduler_partitions": [
+              "2"
+            ]
+          }
+        },
+        {
+          "name": "empty-512",
+          "status": "controls-passed-placement-unverified",
+          "evidence": {
+            "effective_capacity": 512,
+            "initial_position_max": -1,
+            "initial_history_tokens": 0,
+            "offloaded_layers": [
+              [
+                "25",
+                "25"
+              ]
+            ],
+            "scheduler_partitions": [
+              "2"
+            ]
+          }
+        },
+        {
+          "name": "occupied-512",
+          "status": "controls-passed-placement-unverified",
+          "evidence": {
+            "effective_capacity": 512,
+            "initial_position_max": 15,
+            "initial_history_tokens": 16,
+            "offloaded_layers": [
+              [
+                "25",
+                "25"
+              ]
+            ],
+            "scheduler_partitions": [
+              "2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "device": "NPU",
+      "device_id": "HTP0",
+      "host_threads": 4,
+      "native_inference": true,
+      "patch_controls_passed": true,
+      "placement_verified": false,
+      "report_sha256": "11b743caeb2d55706631b230b5f1f4661f073bf0b9c5b121bb4a29c2a3305fe4",
+      "cases": [
+        {
+          "name": "empty-256",
+          "status": "controls-passed-placement-unverified",
+          "evidence": {
+            "effective_capacity": 256,
+            "initial_position_max": -1,
+            "initial_history_tokens": 0,
+            "offloaded_layers": [
+              [
+                "25",
+                "25"
+              ]
+            ],
+            "scheduler_partitions": [
+              "1"
+            ]
+          }
+        },
+        {
+          "name": "empty-512",
+          "status": "controls-passed-placement-unverified",
+          "evidence": {
+            "effective_capacity": 512,
+            "initial_position_max": -1,
+            "initial_history_tokens": 0,
+            "offloaded_layers": [
+              [
+                "25",
+                "25"
+              ]
+            ],
+            "scheduler_partitions": [
+              "1"
+            ]
+          }
+        },
+        {
+          "name": "occupied-512",
+          "status": "controls-passed-placement-unverified",
+          "evidence": {
+            "effective_capacity": 512,
+            "initial_position_max": 15,
+            "initial_history_tokens": 16,
+            "offloaded_layers": [
+              [
+                "25",
+                "25"
+              ]
+            ],
+            "scheduler_partitions": [
+              "1"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "primary_capacity_patch_verified": true,
+  "full_7b_grid_executed": true,
+  "placement_review_complete": true,
+  "limitations": [
+    "Original JSON array output is truncated; strict JSONL parsing is an explicit workaround, not binary repair",
+    "CLI device-list stdout is missing; exact IDs recovered through exported native C APIs",
+    "GPU full-model scheduler confirms computed host CPU GET_ROWS; excluded from no-CPU-fallback comparison",
+    "NPU uses Hexagon v73 HTP session and one graph partition; HTP host buffers alone do not establish CPU execution"
+  ],
+  "primary_runner_jsonl_support": true,
+  "primary_runner_small_model_integration": {
+    "devices": [
+      "CPU",
+      "GPU",
+      "NPU"
+    ],
+    "capacity": 256,
+    "decode_tokens": 8,
+    "repetitions": 1,
+    "status": "all passed; checkpoint recovered and manifest verified",
+    "diagnostic_only": true,
+    "checkpoint_sha256": "c017139f385fec1d4b964e18671e070574051c8776cc896eee6f554440ce602b",
+    "verified_checkpoint_files": 59
+  },
+  "full_7b_validation": {
+    "model_shards_verified_locally_and_remotely": true,
+    "cases": [
+      {
+        "device": "CPU",
+        "status": "ok",
+        "capacity": 256,
+        "decode_tokens": 16,
+        "repetitions": 1,
+        "initial_history_tokens": 0,
+        "scheduler_partitions": [
+          "CPU"
+        ],
+        "report_sha256": "69031ddf1d39b98a96eeeabb3171eb4a724493f2b0f98666360cb4868c4cbfac"
+      },
+      {
+        "device": "GPU",
+        "status": "ok",
+        "capacity": 256,
+        "decode_tokens": 16,
+        "repetitions": 1,
+        "initial_history_tokens": 0,
+        "scheduler_partitions": [
+          "CPU",
+          "OpenCL"
+        ],
+        "report_sha256": "4bf095309f6bcb5355214516333203d626bb106059af55f53a5e7dce58d8b72f"
+      },
+      {
+        "device": "NPU",
+        "status": "ok",
+        "capacity": 256,
+        "decode_tokens": 16,
+        "repetitions": 1,
+        "initial_history_tokens": 0,
+        "scheduler_partitions": [
+          "HTP0"
+        ],
+        "report_sha256": "a243e95bbd3a431afb280ae62ba853f7e155e54ae091e43a2b5dc9bb7a2883c0"
+      }
+    ],
+    "checkpoint_sha256": "12fcdf5795a6758040b1fdeedb16ca8f26df8db5ba39a8ecd9cdb9c336ca4f1d",
+    "verified_checkpoint_files": 68,
+    "gpu_placement_detail": "Separate scheduler level-2 diagnostic identifies a computed CPU GET_ROWS token embedding node (c=1); GPU excluded from primary no-CPU-fallback series",
+    "primary_grid_status": "CPU/NPU primary grid complete: eight successful cases; GPU excluded for confirmed host CPU GET_ROWS"
+  },
+  "primary_results_record": "primary-results-2026-12-05.json",
+  "tracked_template_capacity_patch_verified": false,
+  "primary_measured_devices": [
+    "CPU",
+    "NPU"
+  ],
+  "placement_scope": "CPU/NPU primary placement reviewed; GPU computed host CPU embedding work confirmed and excluded. Original small-model reports retain their original unverified placement flags."
+}

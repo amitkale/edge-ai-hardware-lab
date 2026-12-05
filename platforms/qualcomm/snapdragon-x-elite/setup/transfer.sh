@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # No connections occur without an explicit operation and user-provided session values.
 set -euo pipefail
-operation=${1:?Use upload-bundle, upload-model, download-results, or check-model}
+operation=${1:?Use upload-bundle, upload-runtime, upload-python, upload-model, download-results, or check-model}
 : "${QDC_HOST:?Set QDC_HOST from the current Connect dialog/tunnel}"
 : "${QDC_PORT:?Set QDC_PORT}"
 : "${QDC_USER:?Set QDC_USER}"
@@ -13,6 +13,19 @@ scp_args=(-P "$QDC_PORT" -i "$QDC_IDENTITY" -o ConnectTimeout=15 -o BatchMode=ye
 remote="$QDC_USER@$QDC_HOST"
 start=$SECONDS
 case $operation in
+ upload-python)
+    file=${2:-artifacts/downloads/python-3.14.4-embed-arm64.zip}
+    hash=$(sha256sum "$file"); hash=${hash%% *}
+    [[ $hash == 55bc0d232f16a8450e6c37c774e4cf397f5212d5e4603e5b92bd1fe85451eead ]] || { echo 'Portable Python hash mismatch' >&2; exit 2; }
+    scp "${scp_args[@]}" "$file" "$remote:python-arm64.zip"
+    ssh "${ssh_args[@]}" "$remote" "powershell -NoProfile -Command \"if ((Get-FileHash -Algorithm SHA256 python-arm64.zip).Hash.ToLower() -ne '$hash') { throw 'Python hash mismatch' }; Expand-Archive python-arm64.zip -DestinationPath edge-lab/artifacts/python-arm64 -Force\""
+    ;;
+ upload-runtime)
+    file=${2:-artifacts/snapdragon-capacity-runtime.zip}
+    scp "${scp_args[@]}" "$file" "$remote:snapdragon-capacity-runtime.zip"
+    hash=$(sha256sum "$file"); hash=${hash%% *}
+    ssh "${ssh_args[@]}" "$remote" "powershell -NoProfile -Command \"if ((Get-FileHash -Algorithm SHA256 snapdragon-capacity-runtime.zip).Hash.ToLower() -ne '$hash') { throw 'Runtime hash mismatch' }; Expand-Archive snapdragon-capacity-runtime.zip -DestinationPath edge-lab/artifacts/runtime -Force\""
+    ;;
  upload-bundle)
     file=${2:-artifacts/snapdragon-session1.zip}
     scp "${scp_args[@]}" "$file" "$remote:snapdragon-session1.zip"

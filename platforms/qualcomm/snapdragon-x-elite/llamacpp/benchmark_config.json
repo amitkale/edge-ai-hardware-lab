@@ -2,7 +2,7 @@
   "binary": "artifacts/runtime/bin/llama-bench.exe",
   "model": "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
   "model_sha256": "09cda9ec3aff8b5d3a760ddd16d26351e2dbf01f5c4ad4d05e18ac666708a6a2",
-  "runtime_commit": null,
+  "runtime_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
   "quantization": "Q4_0",
   "devices": [
     "CPU",
@@ -29,11 +29,19 @@
   "kv_v": "f16",
   "flash_attention": "on",
   "offload_layers": 99,
-  "case_timeout_s": 180,
-  "sweep_budget_s": 1800,
+  "case_timeout_s": 300,
+  "sweep_budget_s": 3000,
   "validation": {
     "capacity_patch_verified": false,
-    "note": "Provisional device IDs: replace using --list-devices. Four threads is an explicit starting choice, not Intel's 14. CPU fallback and full offload require log review."
+    "note": "Bounded native 0.5B smoke and patch controls pass on CPU/GPU/NPU using JSONL. Keep primary gate false pending full-model placement and reviewed run configuration.",
+    "native_arm64_required": true,
+    "empty_history_required": true,
+    "workload_controls_required": true,
+    "native_patch_reports": {
+      "CPU": "results/native-patch-jsonl/CPU/validation.json",
+      "GPU": "results/native-patch-jsonl/GPU/validation.json",
+      "NPU": "results/native-patch-jsonl/NPU/validation.json"
+    }
   },
   "additional_model_files": [
     {
@@ -41,5 +49,82 @@
       "sha256": "db92b5c30da42fbfa33af1c501f4be6fcba1c85348d879d794b475154c0fe564"
     }
   ],
-  "workload_id": "llama-bench-synthetic-decode-v1"
+  "workload_id": "llama-bench-synthetic-decode-v1",
+  "stop_device_on_failure": true,
+  "runtime_files": [
+    {
+      "path": "artifacts/runtime/bin/geniex_plugin.dll",
+      "sha256": "ce736d8bfa1037eb80a725291d58497d983dfc16ab3ac1d0cedf15290ce85c38"
+    },
+    {
+      "path": "artifacts/runtime/bin/ggml-base.dll",
+      "sha256": "ceb2fe2ec7c7d37cf361f0186921cd9b67af57217d57a1b2e6befc9fb94283d9"
+    },
+    {
+      "path": "artifacts/runtime/bin/ggml-cpu.dll",
+      "sha256": "8b9b808b63dc4909274dd2b59e874511b7567429221d24c039b6edd08a9c460c"
+    },
+    {
+      "path": "artifacts/runtime/bin/ggml-hexagon.dll",
+      "sha256": "004f50858862c5c44a94eabf7754d75521ed4457d48024f94a5fc7a2e14f1d96"
+    },
+    {
+      "path": "artifacts/runtime/bin/ggml-opencl.dll",
+      "sha256": "f3fa058f0a8b3e9f81c8b4804350b4ba6de05d5e7ce6f1b6386b7164feaef31d"
+    },
+    {
+      "path": "artifacts/runtime/bin/ggml.dll",
+      "sha256": "0690d2fb74a733967efad1ce4c52a5a9acd5651bbb40c93e4aafd3fab5ca0442"
+    },
+    {
+      "path": "artifacts/runtime/bin/libggml-htp-v73.so",
+      "sha256": "43786e2aa9ebc70cb17a879c1ff821263cb1fc4a673ca08720c7be25a8aa0ddd"
+    },
+    {
+      "path": "artifacts/runtime/bin/libggml-htp-v75.so",
+      "sha256": "d940820955eb4331b252ebb359bc37ce36b31df7432eb1b72ccdd762aa292033"
+    },
+    {
+      "path": "artifacts/runtime/bin/libggml-htp-v79.so",
+      "sha256": "9a4de6e9feb52a5b60d90187e276aba519f0741e58ade918afd57dc235750e70"
+    },
+    {
+      "path": "artifacts/runtime/bin/libggml-htp-v81.so",
+      "sha256": "a628f42c50788cb6c9ab797ee155c84fa9d1db32d6aaf59c0bb56c6ddfaac482"
+    },
+    {
+      "path": "artifacts/runtime/bin/libggml-htp-v85.so",
+      "sha256": "9eea42f6854607c48052b89283a480d70cd454ce6ee6a76b5b5c66b8e9092d9f"
+    },
+    {
+      "path": "artifacts/runtime/bin/libggml-htp.cat",
+      "sha256": "cbff7cbfa391f0a79c78432572ef926bbbc07c9d6889ddd21e2a4e48ffa3a8e9"
+    },
+    {
+      "path": "artifacts/runtime/bin/libggml-htp.inf",
+      "sha256": "8e8cfc91b9e7966734dc7924b021e5f6f5a2a5e30a431ce52a1dbbae789f4729"
+    },
+    {
+      "path": "artifacts/runtime/bin/libomp140.aarch64.dll",
+      "sha256": "4b7108af47f2f1bd1973a9ae3a61861e13e787e1846d24fa90e7a6240a0b566c"
+    },
+    {
+      "path": "artifacts/runtime/bin/llama-common.dll",
+      "sha256": "1226d967a3b26fd06d3aeaf7a0899b52ae392c09c2a8cd1a48667d907dcdaabd"
+    },
+    {
+      "path": "artifacts/runtime/bin/llama.dll",
+      "sha256": "6c90584f7d4bca212801f7c08e229944ac80ea69283b77d822aa019a5112ec51"
+    },
+    {
+      "path": "artifacts/runtime/bin/mtmd.dll",
+      "sha256": "b8ebae2386d16e02d07a6944aa5a8858979beb5ecd04112bfe02308d35bcba33"
+    }
+  ],
+  "output_format": "jsonl",
+  "threads_by_device": {
+    "CPU": 12,
+    "GPU": 4,
+    "NPU": 4
+  }
 }

@@ -58,7 +58,7 @@
       "quantization": "Q4_K_M",
       "size_bytes": 4683073952,
       "sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
-      "hash_status": "historical blob name; historical inspection explicitly did not recompute payload digest; cache not exposed here",
+      "hash_status": "Payload SHA-256 independently verified on 2026-12-03; matches historical manifest digest. Exact local GGUF retained under ignored artifacts.",
       "source": "https://ollama.com/library/qwen2.5:7b",
       "runtime": "Intel pinned OpenVINO/llama.cpp; CPU/Adreno candidate; Hexagon not controlled full-offload baseline",
       "license": "Apache-2.0 per GGUF metadata",

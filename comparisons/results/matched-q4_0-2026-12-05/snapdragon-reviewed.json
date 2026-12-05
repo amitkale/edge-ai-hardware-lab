@@ -1,0 +1,1398 @@
+{
+  "schema_version": 1,
+  "platform": "qualcomm",
+  "identity": "Publication copy; use source_sha256 and the unchanged raw evidence for original run identity",
+  "started_utc": "2026-12-05T13:25:24.694431+00:00",
+  "config": {
+    "binary": "artifacts/runtime/bin/llama-bench.exe",
+    "model": "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+    "model_sha256": "09cda9ec3aff8b5d3a760ddd16d26351e2dbf01f5c4ad4d05e18ac666708a6a2",
+    "runtime_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+    "quantization": "Q4_0",
+    "devices": [
+      "CPU",
+      "NPU"
+    ],
+    "device_ids": {
+      "GPU": "GPUOpenCL",
+      "NPU": "HTP0"
+    },
+    "capacities": [
+      256,
+      512,
+      768,
+      1024
+    ],
+    "decode_tokens": 128,
+    "repetitions": 5,
+    "warmup": "builtin",
+    "threads": 4,
+    "batch": 256,
+    "microbatch": 256,
+    "kv_k": "f16",
+    "kv_v": "f16",
+    "flash_attention": "on",
+    "offload_layers": 99,
+    "case_timeout_s": 300,
+    "sweep_budget_s": 1200,
+    "validation": {
+      "capacity_patch_verified": true,
+      "note": "Private CPU/NPU primary run: same-binary native patch reports pass; full 7B capacity-256 diagnostic reviewed with CPU-only or HTP-only scheduler partitions. Review placement for each measured capacity before reporting.",
+      "native_arm64_required": true,
+      "empty_history_required": true,
+      "workload_controls_required": true,
+      "native_patch_reports": {
+        "CPU": "results/native-patch-jsonl/CPU/validation.json",
+        "GPU": "results/native-patch-jsonl/GPU/validation.json",
+        "NPU": "results/native-patch-jsonl/NPU/validation.json"
+      }
+    },
+    "additional_model_files": [
+      {
+        "path": "artifacts/models/qwen2.5-7b-instruct-q4_0-00002-of-00002.gguf",
+        "sha256": "db92b5c30da42fbfa33af1c501f4be6fcba1c85348d879d794b475154c0fe564"
+      }
+    ],
+    "workload_id": "llama-bench-synthetic-decode-v1",
+    "stop_device_on_failure": true,
+    "runtime_files": [
+      {
+        "path": "artifacts/runtime/bin/geniex_plugin.dll",
+        "sha256": "ce736d8bfa1037eb80a725291d58497d983dfc16ab3ac1d0cedf15290ce85c38"
+      },
+      {
+        "path": "artifacts/runtime/bin/ggml-base.dll",
+        "sha256": "ceb2fe2ec7c7d37cf361f0186921cd9b67af57217d57a1b2e6befc9fb94283d9"
+      },
+      {
+        "path": "artifacts/runtime/bin/ggml-cpu.dll",
+        "sha256": "8b9b808b63dc4909274dd2b59e874511b7567429221d24c039b6edd08a9c460c"
+      },
+      {
+        "path": "artifacts/runtime/bin/ggml-hexagon.dll",
+        "sha256": "004f50858862c5c44a94eabf7754d75521ed4457d48024f94a5fc7a2e14f1d96"
+      },
+      {
+        "path": "artifacts/runtime/bin/ggml-opencl.dll",
+        "sha256": "f3fa058f0a8b3e9f81c8b4804350b4ba6de05d5e7ce6f1b6386b7164feaef31d"
+      },
+      {
+        "path": "artifacts/runtime/bin/ggml.dll",
+        "sha256": "0690d2fb74a733967efad1ce4c52a5a9acd5651bbb40c93e4aafd3fab5ca0442"
+      },
+      {
+        "path": "artifacts/runtime/bin/libggml-htp-v73.so",
+        "sha256": "43786e2aa9ebc70cb17a879c1ff821263cb1fc4a673ca08720c7be25a8aa0ddd"
+      },
+      {
+        "path": "artifacts/runtime/bin/libggml-htp-v75.so",
+        "sha256": "d940820955eb4331b252ebb359bc37ce36b31df7432eb1b72ccdd762aa292033"
+      },
+      {
+        "path": "artifacts/runtime/bin/libggml-htp-v79.so",
+        "sha256": "9a4de6e9feb52a5b60d90187e276aba519f0741e58ade918afd57dc235750e70"
+      },
+      {
+        "path": "artifacts/runtime/bin/libggml-htp-v81.so",
+        "sha256": "a628f42c50788cb6c9ab797ee155c84fa9d1db32d6aaf59c0bb56c6ddfaac482"
+      },
+      {
+        "path": "artifacts/runtime/bin/libggml-htp-v85.so",
+        "sha256": "9eea42f6854607c48052b89283a480d70cd454ce6ee6a76b5b5c66b8e9092d9f"
+      },
+      {
+        "path": "artifacts/runtime/bin/libggml-htp.cat",
+        "sha256": "cbff7cbfa391f0a79c78432572ef926bbbc07c9d6889ddd21e2a4e48ffa3a8e9"
+      },
+      {
+        "path": "artifacts/runtime/bin/libggml-htp.inf",
+        "sha256": "8e8cfc91b9e7966734dc7924b021e5f6f5a2a5e30a431ce52a1dbbae789f4729"
+      },
+      {
+        "path": "artifacts/runtime/bin/libomp140.aarch64.dll",
+        "sha256": "4b7108af47f2f1bd1973a9ae3a61861e13e787e1846d24fa90e7a6240a0b566c"
+      },
+      {
+        "path": "artifacts/runtime/bin/llama-common.dll",
+        "sha256": "1226d967a3b26fd06d3aeaf7a0899b52ae392c09c2a8cd1a48667d907dcdaabd"
+      },
+      {
+        "path": "artifacts/runtime/bin/llama.dll",
+        "sha256": "6c90584f7d4bca212801f7c08e229944ac80ea69283b77d822aa019a5112ec51"
+      },
+      {
+        "path": "artifacts/runtime/bin/mtmd.dll",
+        "sha256": "b8ebae2386d16e02d07a6944aa5a8858979beb5ecd04112bfe02308d35bcba33"
+      }
+    ],
+    "output_format": "jsonl",
+    "threads_by_device": {
+      "CPU": 12,
+      "GPU": 4,
+      "NPU": 4
+    },
+    "unsupported_devices": {
+      "GPU": "Full-model scheduler shows measured token-embedding GET_ROWS on CPU before OpenCL; excluded by no-CPU-fallback rule"
+    },
+    "environment": {
+      "GGML_SCHED_DEBUG": "0",
+      "PATH": "<session PATH omitted; packaged runtime/bin was prepended>"
+    }
+  },
+  "model_sha256": "09cda9ec3aff8b5d3a760ddd16d26351e2dbf01f5c4ad4d05e18ac666708a6a2",
+  "model_files": [
+    {
+      "path": "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+      "sha256": "09cda9ec3aff8b5d3a760ddd16d26351e2dbf01f5c4ad4d05e18ac666708a6a2"
+    },
+    {
+      "path": "artifacts/models/qwen2.5-7b-instruct-q4_0-00002-of-00002.gguf",
+      "sha256": "db92b5c30da42fbfa33af1c501f4be6fcba1c85348d879d794b475154c0fe564"
+    }
+  ],
+  "runtime_files": [
+    {
+      "path": "artifacts/runtime/bin/geniex_plugin.dll",
+      "sha256": "ce736d8bfa1037eb80a725291d58497d983dfc16ab3ac1d0cedf15290ce85c38"
+    },
+    {
+      "path": "artifacts/runtime/bin/ggml-base.dll",
+      "sha256": "ceb2fe2ec7c7d37cf361f0186921cd9b67af57217d57a1b2e6befc9fb94283d9"
+    },
+    {
+      "path": "artifacts/runtime/bin/ggml-cpu.dll",
+      "sha256": "8b9b808b63dc4909274dd2b59e874511b7567429221d24c039b6edd08a9c460c"
+    },
+    {
+      "path": "artifacts/runtime/bin/ggml-hexagon.dll",
+      "sha256": "004f50858862c5c44a94eabf7754d75521ed4457d48024f94a5fc7a2e14f1d96"
+    },
+    {
+      "path": "artifacts/runtime/bin/ggml-opencl.dll",
+      "sha256": "f3fa058f0a8b3e9f81c8b4804350b4ba6de05d5e7ce6f1b6386b7164feaef31d"
+    },
+    {
+      "path": "artifacts/runtime/bin/ggml.dll",
+      "sha256": "0690d2fb74a733967efad1ce4c52a5a9acd5651bbb40c93e4aafd3fab5ca0442"
+    },
+    {
+      "path": "artifacts/runtime/bin/libggml-htp-v73.so",
+      "sha256": "43786e2aa9ebc70cb17a879c1ff821263cb1fc4a673ca08720c7be25a8aa0ddd"
+    },
+    {
+      "path": "artifacts/runtime/bin/libggml-htp-v75.so",
+      "sha256": "d940820955eb4331b252ebb359bc37ce36b31df7432eb1b72ccdd762aa292033"
+    },
+    {
+      "path": "artifacts/runtime/bin/libggml-htp-v79.so",
+      "sha256": "9a4de6e9feb52a5b60d90187e276aba519f0741e58ade918afd57dc235750e70"
+    },
+    {
+      "path": "artifacts/runtime/bin/libggml-htp-v81.so",
+      "sha256": "a628f42c50788cb6c9ab797ee155c84fa9d1db32d6aaf59c0bb56c6ddfaac482"
+    },
+    {
+      "path": "artifacts/runtime/bin/libggml-htp-v85.so",
+      "sha256": "9eea42f6854607c48052b89283a480d70cd454ce6ee6a76b5b5c66b8e9092d9f"
+    },
+    {
+      "path": "artifacts/runtime/bin/libggml-htp.cat",
+      "sha256": "cbff7cbfa391f0a79c78432572ef926bbbc07c9d6889ddd21e2a4e48ffa3a8e9"
+    },
+    {
+      "path": "artifacts/runtime/bin/libggml-htp.inf",
+      "sha256": "8e8cfc91b9e7966734dc7924b021e5f6f5a2a5e30a431ce52a1dbbae789f4729"
+    },
+    {
+      "path": "artifacts/runtime/bin/libomp140.aarch64.dll",
+      "sha256": "4b7108af47f2f1bd1973a9ae3a61861e13e787e1846d24fa90e7a6240a0b566c"
+    },
+    {
+      "path": "artifacts/runtime/bin/llama-common.dll",
+      "sha256": "1226d967a3b26fd06d3aeaf7a0899b52ae392c09c2a8cd1a48667d907dcdaabd"
+    },
+    {
+      "path": "artifacts/runtime/bin/llama.dll",
+      "sha256": "6c90584f7d4bca212801f7c08e229944ac80ea69283b77d822aa019a5112ec51"
+    },
+    {
+      "path": "artifacts/runtime/bin/mtmd.dll",
+      "sha256": "b8ebae2386d16e02d07a6944aa5a8858979beb5ecd04112bfe02308d35bcba33"
+    }
+  ],
+  "native_patch_reports": {
+    "CPU": {
+      "path": "results/native-patch-jsonl/CPU/validation.json",
+      "sha256": "5f439859372abbc8b694f916f14a24c42cf2b1f125ed2bbce5cecbedce55e6ad"
+    },
+    "NPU": {
+      "path": "results/native-patch-jsonl/NPU/validation.json",
+      "sha256": "11b743caeb2d55706631b230b5f1f4661f073bf0b9c5b121bb4a29c2a3305fe4"
+    }
+  },
+  "native_environment": {
+    "os": "Windows",
+    "machine": "ARM64",
+    "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 15:09:05) [MSC v.1944 64 bit (ARM64)]"
+  },
+  "binary_sha256": "e41e66fc460cd926895e2264cb002f3602d1f1bdde167501a879bfc306aca051",
+  "cases": [
+    {
+      "device": "CPU",
+      "capacity": 256,
+      "status": "ok",
+      "command": [
+        "artifacts/runtime/bin/llama-bench.exe",
+        "-m",
+        "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "-p",
+        "0",
+        "-n",
+        "128",
+        "-r",
+        "5",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "12",
+        "-ngl",
+        "0",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "jsonl",
+        "-v",
+        "--device",
+        "none",
+        "--offline"
+      ],
+      "metrics": {
+        "load_s": null,
+        "compile_s": null,
+        "prefill_tokens_s": null,
+        "ttft_s": null,
+        "peak_memory_bytes": null,
+        "utilization": null,
+        "power_w": null
+      },
+      "placement": {
+        "verified": true,
+        "cpu_fallback": false,
+        "layers": [
+          [
+            "0",
+            "29"
+          ]
+        ],
+        "evidence_file": "results\\qwen7b-q4_0-capacity-primary\\CPU-256-attempt1\\stderr.log",
+        "method": "Reviewed full-model diagnostic scheduler backend plus each measured case: selected backend/KV allocation, single graph partition, matching controls and no host CPU compute partition on HTP",
+        "reviewed_evidence_file": "artifacts/primary-grid-recovered-2026-12-05/results/qwen7b-q4_0-capacity-primary/CPU-256-attempt1/stderr.log",
+        "reviewed_log_sha256": "98d5ad4d1c03686162b027a1cc0a8a95acd0b58da28f339dcded6385f34bad31"
+      },
+      "samples_tokens_s": [
+        15.40521356235526,
+        20.76847713810904,
+        13.83169536883934,
+        18.70622979708914,
+        16.670351508948123
+      ],
+      "statistics": {
+        "count": 5,
+        "mean": 17.07639347506818,
+        "median": 16.670351508948123,
+        "sample_stdev": 2.728260727594728,
+        "minimum": 13.83169536883934,
+        "maximum": 20.76847713810904
+      },
+      "returncode": 0,
+      "wall_seconds": 42.19360330000018,
+      "effective_capacity": 256,
+      "initial_position_max": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "initial_history_tokens": 0,
+      "raw_benchmark": {
+        "build_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+        "build_number": 0,
+        "cpu_info": "Snapdragon(R) X Elite - X1E80100 - Qualcomm(R) Oryon(TM) CPU",
+        "gpu_info": "Qualcomm(R) Adreno(TM) X1-85 GPU, Hexagon",
+        "backends": "OpenCL,HTP",
+        "model_filename": "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "model_type": "qwen2 7B Q4_0",
+        "model_size": 4425437184,
+        "model_n_params": 7615616512,
+        "n_batch": 256,
+        "n_ubatch": 256,
+        "n_threads": 12,
+        "cpu_mask": "0x0",
+        "cpu_strict": false,
+        "poll": 50,
+        "type_k": "f16",
+        "type_v": "f16",
+        "n_gpu_layers": 0,
+        "n_cpu_moe": 0,
+        "split_mode": "layer",
+        "main_gpu": 0,
+        "no_kv_offload": false,
+        "flash_attn": 1,
+        "devices": "none",
+        "tensor_split": "0.00",
+        "tensor_buft_overrides": "none",
+        "load_mode": "auto",
+        "lazy_mode": "auto",
+        "embeddings": false,
+        "no_op_offload": 0,
+        "no_host": false,
+        "repack": true,
+        "fit_target": 0,
+        "fit_min_ctx": 0,
+        "n_prompt": 0,
+        "n_gen": 128,
+        "n_depth": 0,
+        "test_time": "2026-12-05T13:25:27Z",
+        "avg_ns": 7649422480,
+        "stddev_ns": 3911865096,
+        "avg_ts": 17.076393,
+        "stddev_ts": 2.728261,
+        "samples_ns": [
+          8308875400,
+          6163186600,
+          9254107800,
+          6842640200,
+          7678302400
+        ],
+        "samples_ts": [
+          15.4052,
+          20.7685,
+          13.8317,
+          18.7062,
+          16.6704
+        ]
+      }
+    },
+    {
+      "device": "CPU",
+      "capacity": 512,
+      "status": "ok",
+      "command": [
+        "artifacts/runtime/bin/llama-bench.exe",
+        "-m",
+        "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "-p",
+        "0",
+        "-n",
+        "128",
+        "-r",
+        "5",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "12",
+        "-ngl",
+        "0",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "jsonl",
+        "-v",
+        "--device",
+        "none",
+        "--offline"
+      ],
+      "metrics": {
+        "load_s": null,
+        "compile_s": null,
+        "prefill_tokens_s": null,
+        "ttft_s": null,
+        "peak_memory_bytes": null,
+        "utilization": null,
+        "power_w": null
+      },
+      "placement": {
+        "verified": true,
+        "cpu_fallback": false,
+        "layers": [
+          [
+            "0",
+            "29"
+          ]
+        ],
+        "evidence_file": "results\\qwen7b-q4_0-capacity-primary\\CPU-512-attempt1\\stderr.log",
+        "method": "Reviewed full-model diagnostic scheduler backend plus each measured case: selected backend/KV allocation, single graph partition, matching controls and no host CPU compute partition on HTP",
+        "reviewed_evidence_file": "artifacts/primary-grid-recovered-2026-12-05/results/qwen7b-q4_0-capacity-primary/CPU-512-attempt1/stderr.log",
+        "reviewed_log_sha256": "79826f2da1debb0def19e5d613e02f06d18c57b7f8fc2e0b3fe265fc529c6730"
+      },
+      "samples_tokens_s": [
+        16.308776927606335,
+        11.855983771974012,
+        15.86387466934201,
+        16.507144672652423,
+        17.506547380335295
+      ],
+      "statistics": {
+        "count": 5,
+        "mean": 15.608465484382014,
+        "median": 16.308776927606335,
+        "sample_stdev": 2.182150781820846,
+        "minimum": 11.855983771974012,
+        "maximum": 17.506547380335295
+      },
+      "returncode": 0,
+      "wall_seconds": 45.50997750000079,
+      "effective_capacity": 512,
+      "initial_position_max": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "initial_history_tokens": 0,
+      "raw_benchmark": {
+        "build_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+        "build_number": 0,
+        "cpu_info": "Snapdragon(R) X Elite - X1E80100 - Qualcomm(R) Oryon(TM) CPU",
+        "gpu_info": "Qualcomm(R) Adreno(TM) X1-85 GPU, Hexagon",
+        "backends": "OpenCL,HTP",
+        "model_filename": "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "model_type": "qwen2 7B Q4_0",
+        "model_size": 4425437184,
+        "model_n_params": 7615616512,
+        "n_batch": 256,
+        "n_ubatch": 256,
+        "n_threads": 12,
+        "cpu_mask": "0x0",
+        "cpu_strict": false,
+        "poll": 50,
+        "type_k": "f16",
+        "type_v": "f16",
+        "n_gpu_layers": 0,
+        "n_cpu_moe": 0,
+        "split_mode": "layer",
+        "main_gpu": 0,
+        "no_kv_offload": false,
+        "flash_attn": 1,
+        "devices": "none",
+        "tensor_split": "0.00",
+        "tensor_buft_overrides": "none",
+        "load_mode": "auto",
+        "lazy_mode": "auto",
+        "embeddings": false,
+        "no_op_offload": 0,
+        "no_host": false,
+        "repack": true,
+        "fit_target": 0,
+        "fit_min_ctx": 0,
+        "n_prompt": 0,
+        "n_gen": 128,
+        "n_depth": 0,
+        "test_time": "2026-12-05T13:26:09Z",
+        "avg_ns": 8355837140,
+        "stddev_ns": 3971400703,
+        "avg_ts": 15.608465,
+        "stddev_ts": 2.182151,
+        "samples_ns": [
+          7848534600,
+          10796236100,
+          8068646700,
+          7754218100,
+          7311550200
+        ],
+        "samples_ts": [
+          16.3088,
+          11.856,
+          15.8639,
+          16.5071,
+          17.5065
+        ]
+      }
+    },
+    {
+      "device": "CPU",
+      "capacity": 768,
+      "status": "ok",
+      "command": [
+        "artifacts/runtime/bin/llama-bench.exe",
+        "-m",
+        "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "-p",
+        "0",
+        "-n",
+        "128",
+        "-r",
+        "5",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "12",
+        "-ngl",
+        "0",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "jsonl",
+        "-v",
+        "--device",
+        "none",
+        "--offline"
+      ],
+      "metrics": {
+        "load_s": null,
+        "compile_s": null,
+        "prefill_tokens_s": null,
+        "ttft_s": null,
+        "peak_memory_bytes": null,
+        "utilization": null,
+        "power_w": null
+      },
+      "placement": {
+        "verified": true,
+        "cpu_fallback": false,
+        "layers": [
+          [
+            "0",
+            "29"
+          ]
+        ],
+        "evidence_file": "results\\qwen7b-q4_0-capacity-primary\\CPU-768-attempt1\\stderr.log",
+        "method": "Reviewed full-model diagnostic scheduler backend plus each measured case: selected backend/KV allocation, single graph partition, matching controls and no host CPU compute partition on HTP",
+        "reviewed_evidence_file": "artifacts/primary-grid-recovered-2026-12-05/results/qwen7b-q4_0-capacity-primary/CPU-768-attempt1/stderr.log",
+        "reviewed_log_sha256": "212422bd7119d70a6dd14cff6cfc0b8a39823a029500ec88a55040903b37510e"
+      },
+      "samples_tokens_s": [
+        13.27154571681495,
+        12.59728338206038,
+        13.703894051426518,
+        13.100629847578471,
+        13.332538241860055
+      ],
+      "statistics": {
+        "count": 5,
+        "mean": 13.201178247948075,
+        "median": 13.27154571681495,
+        "sample_stdev": 0.4030289064089154,
+        "minimum": 12.59728338206038,
+        "maximum": 13.703894051426518
+      },
+      "returncode": 0,
+      "wall_seconds": 52.33650320000015,
+      "effective_capacity": 768,
+      "initial_position_max": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "initial_history_tokens": 0,
+      "raw_benchmark": {
+        "build_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+        "build_number": 0,
+        "cpu_info": "Snapdragon(R) X Elite - X1E80100 - Qualcomm(R) Oryon(TM) CPU",
+        "gpu_info": "Qualcomm(R) Adreno(TM) X1-85 GPU, Hexagon",
+        "backends": "OpenCL,HTP",
+        "model_filename": "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "model_type": "qwen2 7B Q4_0",
+        "model_size": 4425437184,
+        "model_n_params": 7615616512,
+        "n_batch": 256,
+        "n_ubatch": 256,
+        "n_threads": 12,
+        "cpu_mask": "0x0",
+        "cpu_strict": false,
+        "poll": 50,
+        "type_k": "f16",
+        "type_v": "f16",
+        "n_gpu_layers": 0,
+        "n_cpu_moe": 0,
+        "split_mode": "layer",
+        "main_gpu": 0,
+        "no_kv_offload": false,
+        "flash_attn": 1,
+        "devices": "none",
+        "tensor_split": "0.00",
+        "tensor_buft_overrides": "none",
+        "load_mode": "auto",
+        "lazy_mode": "auto",
+        "embeddings": false,
+        "no_op_offload": 0,
+        "no_host": false,
+        "repack": true,
+        "fit_target": 0,
+        "fit_min_ctx": 0,
+        "n_prompt": 0,
+        "n_gen": 128,
+        "n_depth": 0,
+        "test_time": "2026-12-05T13:26:55Z",
+        "avg_ns": 9703424200,
+        "stddev_ns": 299838222,
+        "avg_ts": 13.201178,
+        "stddev_ts": 0.403029,
+        "samples_ns": [
+          9644694200,
+          10160920900,
+          9340410800,
+          9770522600,
+          9600572500
+        ],
+        "samples_ts": [
+          13.2715,
+          12.5973,
+          13.7039,
+          13.1006,
+          13.3325
+        ]
+      }
+    },
+    {
+      "device": "CPU",
+      "capacity": 1024,
+      "status": "ok",
+      "command": [
+        "artifacts/runtime/bin/llama-bench.exe",
+        "-m",
+        "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "-p",
+        "0",
+        "-n",
+        "128",
+        "-r",
+        "5",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "12",
+        "-ngl",
+        "0",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "jsonl",
+        "-v",
+        "--device",
+        "none",
+        "--offline"
+      ],
+      "metrics": {
+        "load_s": null,
+        "compile_s": null,
+        "prefill_tokens_s": null,
+        "ttft_s": null,
+        "peak_memory_bytes": null,
+        "utilization": null,
+        "power_w": null
+      },
+      "placement": {
+        "verified": true,
+        "cpu_fallback": false,
+        "layers": [
+          [
+            "0",
+            "29"
+          ]
+        ],
+        "evidence_file": "results\\qwen7b-q4_0-capacity-primary\\CPU-1024-attempt1\\stderr.log",
+        "method": "Reviewed full-model diagnostic scheduler backend plus each measured case: selected backend/KV allocation, single graph partition, matching controls and no host CPU compute partition on HTP",
+        "reviewed_evidence_file": "artifacts/primary-grid-recovered-2026-12-05/results/qwen7b-q4_0-capacity-primary/CPU-1024-attempt1/stderr.log",
+        "reviewed_log_sha256": "1ad0abc447fc74149f1d464b00ed0e1dac948c64feaab52163a9aa911b108439"
+      },
+      "samples_tokens_s": [
+        12.665436199750117,
+        8.351035898376193,
+        5.395690200882811,
+        14.497729831066902,
+        14.11958429693521
+      ],
+      "statistics": {
+        "count": 5,
+        "mean": 11.005895285402246,
+        "median": 12.665436199750117,
+        "sample_stdev": 3.973811874525544,
+        "minimum": 5.395690200882811,
+        "maximum": 14.497729831066902
+      },
+      "returncode": 0,
+      "wall_seconds": 71.44643799999994,
+      "effective_capacity": 1024,
+      "initial_position_max": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "initial_history_tokens": 0,
+      "raw_benchmark": {
+        "build_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+        "build_number": 0,
+        "cpu_info": "Snapdragon(R) X Elite - X1E80100 - Qualcomm(R) Oryon(TM) CPU",
+        "gpu_info": "Qualcomm(R) Adreno(TM) X1-85 GPU, Hexagon",
+        "backends": "OpenCL,HTP",
+        "model_filename": "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "model_type": "qwen2 7B Q4_0",
+        "model_size": 4425437184,
+        "model_n_params": 7615616512,
+        "n_batch": 256,
+        "n_ubatch": 256,
+        "n_threads": 12,
+        "cpu_mask": "0x0",
+        "cpu_strict": false,
+        "poll": 50,
+        "type_k": "f16",
+        "type_v": "f16",
+        "n_gpu_layers": 0,
+        "n_cpu_moe": 0,
+        "split_mode": "layer",
+        "main_gpu": 0,
+        "no_kv_offload": false,
+        "flash_attn": 1,
+        "devices": "none",
+        "tensor_split": "0.00",
+        "tensor_buft_overrides": "none",
+        "load_mode": "auto",
+        "lazy_mode": "auto",
+        "embeddings": false,
+        "no_op_offload": 0,
+        "no_host": false,
+        "repack": true,
+        "fit_target": 0,
+        "fit_min_ctx": 0,
+        "n_prompt": 0,
+        "n_gen": 128,
+        "n_depth": 0,
+        "test_time": "2026-12-05T13:27:48Z",
+        "avg_ns": 13410142580,
+        "stddev_ns": 4140330182,
+        "avg_ts": 11.005895,
+        "stddev_ts": 3.973812,
+        "samples_ns": [
+          10106244900,
+          15327439800,
+          23722637000,
+          8828968500,
+          9065422700
+        ],
+        "samples_ts": [
+          12.6654,
+          8.35104,
+          5.39569,
+          14.4977,
+          14.1196
+        ]
+      }
+    },
+    {
+      "device": "NPU",
+      "capacity": 256,
+      "status": "ok",
+      "command": [
+        "artifacts/runtime/bin/llama-bench.exe",
+        "-m",
+        "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "-p",
+        "0",
+        "-n",
+        "128",
+        "-r",
+        "5",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "4",
+        "-ngl",
+        "99",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "jsonl",
+        "-v",
+        "--device",
+        "HTP0",
+        "--offline"
+      ],
+      "metrics": {
+        "load_s": null,
+        "compile_s": null,
+        "prefill_tokens_s": null,
+        "ttft_s": null,
+        "peak_memory_bytes": null,
+        "utilization": null,
+        "power_w": null
+      },
+      "placement": {
+        "verified": true,
+        "cpu_fallback": false,
+        "layers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "evidence_file": "results\\qwen7b-q4_0-capacity-primary\\NPU-256-attempt1\\stderr.log",
+        "method": "Reviewed full-model diagnostic scheduler backend plus each measured case: selected backend/KV allocation, single graph partition, matching controls and no host CPU compute partition on HTP",
+        "reviewed_evidence_file": "artifacts/primary-grid-recovered-2026-12-05/results/qwen7b-q4_0-capacity-primary/NPU-256-attempt1/stderr.log",
+        "reviewed_log_sha256": "4382caa8deaf6c6d60694d7a32cbd82adc6383f6ecac3e32f805f9e84c9d905e"
+      },
+      "samples_tokens_s": [
+        10.818969904068448,
+        10.85436771997875,
+        10.801970802694873,
+        10.858470785101964,
+        10.85690129108913
+      ],
+      "statistics": {
+        "count": 5,
+        "mean": 10.838136100586633,
+        "median": 10.85436771997875,
+        "sample_stdev": 0.026001774447126976,
+        "minimum": 10.801970802694873,
+        "maximum": 10.858470785101964
+      },
+      "returncode": 0,
+      "wall_seconds": 64.35133289999976,
+      "effective_capacity": 256,
+      "initial_position_max": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "initial_history_tokens": 0,
+      "raw_benchmark": {
+        "build_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+        "build_number": 0,
+        "cpu_info": "Snapdragon(R) X Elite - X1E80100 - Qualcomm(R) Oryon(TM) CPU",
+        "gpu_info": "Qualcomm(R) Adreno(TM) X1-85 GPU, Hexagon",
+        "backends": "OpenCL,HTP",
+        "model_filename": "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "model_type": "qwen2 7B Q4_0",
+        "model_size": 4425437184,
+        "model_n_params": 7615616512,
+        "n_batch": 256,
+        "n_ubatch": 256,
+        "n_threads": 4,
+        "cpu_mask": "0x0",
+        "cpu_strict": false,
+        "poll": 50,
+        "type_k": "f16",
+        "type_v": "f16",
+        "n_gpu_layers": 99,
+        "n_cpu_moe": 0,
+        "split_mode": "layer",
+        "main_gpu": 0,
+        "no_kv_offload": false,
+        "flash_attn": 1,
+        "devices": "HTP0",
+        "tensor_split": "0.00",
+        "tensor_buft_overrides": "none",
+        "load_mode": "auto",
+        "lazy_mode": "auto",
+        "embeddings": false,
+        "no_op_offload": 0,
+        "no_host": false,
+        "repack": true,
+        "fit_target": 0,
+        "fit_min_ctx": 0,
+        "n_prompt": 0,
+        "n_gen": 128,
+        "n_depth": 0,
+        "test_time": "2026-12-05T13:28:59Z",
+        "avg_ns": 11810203240,
+        "stddev_ns": 28367822,
+        "avg_ts": 10.838136,
+        "stddev_ts": 0.026002,
+        "samples_ns": [
+          11831070900,
+          11792487900,
+          11849689500,
+          11788031900,
+          11789736000
+        ],
+        "samples_ts": [
+          10.819,
+          10.8544,
+          10.802,
+          10.8585,
+          10.8569
+        ]
+      }
+    },
+    {
+      "device": "NPU",
+      "capacity": 512,
+      "status": "ok",
+      "command": [
+        "artifacts/runtime/bin/llama-bench.exe",
+        "-m",
+        "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "-p",
+        "0",
+        "-n",
+        "128",
+        "-r",
+        "5",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "4",
+        "-ngl",
+        "99",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "jsonl",
+        "-v",
+        "--device",
+        "HTP0",
+        "--offline"
+      ],
+      "metrics": {
+        "load_s": null,
+        "compile_s": null,
+        "prefill_tokens_s": null,
+        "ttft_s": null,
+        "peak_memory_bytes": null,
+        "utilization": null,
+        "power_w": null
+      },
+      "placement": {
+        "verified": true,
+        "cpu_fallback": false,
+        "layers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "evidence_file": "results\\qwen7b-q4_0-capacity-primary\\NPU-512-attempt1\\stderr.log",
+        "method": "Reviewed full-model diagnostic scheduler backend plus each measured case: selected backend/KV allocation, single graph partition, matching controls and no host CPU compute partition on HTP",
+        "reviewed_evidence_file": "artifacts/primary-grid-recovered-2026-12-05/results/qwen7b-q4_0-capacity-primary/NPU-512-attempt1/stderr.log",
+        "reviewed_log_sha256": "70d2c2d000c9b50531fead516aee2ce25bacee82e62aeaa3b73028afa44b3aa1"
+      },
+      "samples_tokens_s": [
+        10.834818444121595,
+        10.828172102019925,
+        10.835205030352288,
+        10.831034199523575,
+        10.833406423561698
+      ],
+      "statistics": {
+        "count": 5,
+        "mean": 10.832527239915816,
+        "median": 10.833406423561698,
+        "sample_stdev": 0.0029321296834601026,
+        "minimum": 10.828172102019925,
+        "maximum": 10.835205030352288
+      },
+      "returncode": 0,
+      "wall_seconds": 64.34725479999997,
+      "effective_capacity": 512,
+      "initial_position_max": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "initial_history_tokens": 0,
+      "raw_benchmark": {
+        "build_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+        "build_number": 0,
+        "cpu_info": "Snapdragon(R) X Elite - X1E80100 - Qualcomm(R) Oryon(TM) CPU",
+        "gpu_info": "Qualcomm(R) Adreno(TM) X1-85 GPU, Hexagon",
+        "backends": "OpenCL,HTP",
+        "model_filename": "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "model_type": "qwen2 7B Q4_0",
+        "model_size": 4425437184,
+        "model_n_params": 7615616512,
+        "n_batch": 256,
+        "n_ubatch": 256,
+        "n_threads": 4,
+        "cpu_mask": "0x0",
+        "cpu_strict": false,
+        "poll": 50,
+        "type_k": "f16",
+        "type_v": "f16",
+        "n_gpu_layers": 99,
+        "n_cpu_moe": 0,
+        "split_mode": "layer",
+        "main_gpu": 0,
+        "no_kv_offload": false,
+        "flash_attn": 1,
+        "devices": "HTP0",
+        "tensor_split": "0.00",
+        "tensor_buft_overrides": "none",
+        "load_mode": "auto",
+        "lazy_mode": "auto",
+        "embeddings": false,
+        "no_op_offload": 0,
+        "no_host": false,
+        "repack": true,
+        "fit_target": 0,
+        "fit_min_ctx": 0,
+        "n_prompt": 0,
+        "n_gen": 128,
+        "n_depth": 0,
+        "test_time": "2026-12-05T13:30:04Z",
+        "avg_ns": 11816264540,
+        "stddev_ns": 3198870,
+        "avg_ts": 10.832527,
+        "stddev_ts": 0.002932,
+        "samples_ns": [
+          11813765100,
+          11821016400,
+          11813343600,
+          11817892700,
+          11815304900
+        ],
+        "samples_ts": [
+          10.8348,
+          10.8282,
+          10.8352,
+          10.831,
+          10.8334
+        ]
+      }
+    },
+    {
+      "device": "NPU",
+      "capacity": 768,
+      "status": "ok",
+      "command": [
+        "artifacts/runtime/bin/llama-bench.exe",
+        "-m",
+        "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "-p",
+        "0",
+        "-n",
+        "128",
+        "-r",
+        "5",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "4",
+        "-ngl",
+        "99",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "jsonl",
+        "-v",
+        "--device",
+        "HTP0",
+        "--offline"
+      ],
+      "metrics": {
+        "load_s": null,
+        "compile_s": null,
+        "prefill_tokens_s": null,
+        "ttft_s": null,
+        "peak_memory_bytes": null,
+        "utilization": null,
+        "power_w": null
+      },
+      "placement": {
+        "verified": true,
+        "cpu_fallback": false,
+        "layers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "evidence_file": "results\\qwen7b-q4_0-capacity-primary\\NPU-768-attempt1\\stderr.log",
+        "method": "Reviewed full-model diagnostic scheduler backend plus each measured case: selected backend/KV allocation, single graph partition, matching controls and no host CPU compute partition on HTP",
+        "reviewed_evidence_file": "artifacts/primary-grid-recovered-2026-12-05/results/qwen7b-q4_0-capacity-primary/NPU-768-attempt1/stderr.log",
+        "reviewed_log_sha256": "7e10618bd6342945b668a6ad113d7e0ae49ded57fabacbafcf6947ee65e908bb"
+      },
+      "samples_tokens_s": [
+        10.831390635981856,
+        10.84015035525671,
+        10.818602397496955,
+        10.844050573466435,
+        10.843293067442234
+      ],
+      "statistics": {
+        "count": 5,
+        "mean": 10.835497405928837,
+        "median": 10.84015035525671,
+        "sample_stdev": 0.010699133377477693,
+        "minimum": 10.818602397496955,
+        "maximum": 10.844050573466435
+      },
+      "returncode": 0,
+      "wall_seconds": 64.46480250000059,
+      "effective_capacity": 768,
+      "initial_position_max": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "initial_history_tokens": 0,
+      "raw_benchmark": {
+        "build_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+        "build_number": 0,
+        "cpu_info": "Snapdragon(R) X Elite - X1E80100 - Qualcomm(R) Oryon(TM) CPU",
+        "gpu_info": "Qualcomm(R) Adreno(TM) X1-85 GPU, Hexagon",
+        "backends": "OpenCL,HTP",
+        "model_filename": "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "model_type": "qwen2 7B Q4_0",
+        "model_size": 4425437184,
+        "model_n_params": 7615616512,
+        "n_batch": 256,
+        "n_ubatch": 256,
+        "n_threads": 4,
+        "cpu_mask": "0x0",
+        "cpu_strict": false,
+        "poll": 50,
+        "type_k": "f16",
+        "type_v": "f16",
+        "n_gpu_layers": 99,
+        "n_cpu_moe": 0,
+        "split_mode": "layer",
+        "main_gpu": 0,
+        "no_kv_offload": false,
+        "flash_attn": 1,
+        "devices": "HTP0",
+        "tensor_split": "0.00",
+        "tensor_buft_overrides": "none",
+        "load_mode": "auto",
+        "lazy_mode": "auto",
+        "embeddings": false,
+        "no_op_offload": 0,
+        "no_host": false,
+        "repack": true,
+        "fit_target": 0,
+        "fit_min_ctx": 0,
+        "n_prompt": 0,
+        "n_gen": 128,
+        "n_depth": 0,
+        "test_time": "2026-12-05T13:31:08Z",
+        "avg_ns": 11813034060,
+        "stddev_ns": 11673059,
+        "avg_ts": 10.835497,
+        "stddev_ts": 0.010699,
+        "samples_ns": [
+          11817503800,
+          11807954300,
+          11831472800,
+          11803707400,
+          11804532000
+        ],
+        "samples_ts": [
+          10.8314,
+          10.8402,
+          10.8186,
+          10.8441,
+          10.8433
+        ]
+      }
+    },
+    {
+      "device": "NPU",
+      "capacity": 1024,
+      "status": "ok",
+      "command": [
+        "artifacts/runtime/bin/llama-bench.exe",
+        "-m",
+        "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "-p",
+        "0",
+        "-n",
+        "128",
+        "-r",
+        "5",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "4",
+        "-ngl",
+        "99",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "jsonl",
+        "-v",
+        "--device",
+        "HTP0",
+        "--offline"
+      ],
+      "metrics": {
+        "load_s": null,
+        "compile_s": null,
+        "prefill_tokens_s": null,
+        "ttft_s": null,
+        "peak_memory_bytes": null,
+        "utilization": null,
+        "power_w": null
+      },
+      "placement": {
+        "verified": true,
+        "cpu_fallback": false,
+        "layers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "evidence_file": "results\\qwen7b-q4_0-capacity-primary\\NPU-1024-attempt1\\stderr.log",
+        "method": "Reviewed full-model diagnostic scheduler backend plus each measured case: selected backend/KV allocation, single graph partition, matching controls and no host CPU compute partition on HTP",
+        "reviewed_evidence_file": "artifacts/primary-grid-recovered-2026-12-05/results/qwen7b-q4_0-capacity-primary/NPU-1024-attempt1/stderr.log",
+        "reviewed_log_sha256": "ffaed4dd22c6c9f28ff4187ea0b9896f5d404e92397084cb41b7bf0136e8e6ab"
+      },
+      "samples_tokens_s": [
+        10.840612239837164,
+        10.841389205448984,
+        10.787034692199128,
+        10.818392640071687,
+        10.790440846242683
+      ],
+      "statistics": {
+        "count": 5,
+        "mean": 10.81557392475993,
+        "median": 10.818392640071687,
+        "sample_stdev": 0.026208064245017135,
+        "minimum": 10.787034692199128,
+        "maximum": 10.841389205448984
+      },
+      "returncode": 0,
+      "wall_seconds": 64.51711219999925,
+      "effective_capacity": 1024,
+      "initial_position_max": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "initial_history_tokens": 0,
+      "raw_benchmark": {
+        "build_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+        "build_number": 0,
+        "cpu_info": "Snapdragon(R) X Elite - X1E80100 - Qualcomm(R) Oryon(TM) CPU",
+        "gpu_info": "Qualcomm(R) Adreno(TM) X1-85 GPU, Hexagon",
+        "backends": "OpenCL,HTP",
+        "model_filename": "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "model_type": "qwen2 7B Q4_0",
+        "model_size": 4425437184,
+        "model_n_params": 7615616512,
+        "n_batch": 256,
+        "n_ubatch": 256,
+        "n_threads": 4,
+        "cpu_mask": "0x0",
+        "cpu_strict": false,
+        "poll": 50,
+        "type_k": "f16",
+        "type_v": "f16",
+        "n_gpu_layers": 99,
+        "n_cpu_moe": 0,
+        "split_mode": "layer",
+        "main_gpu": 0,
+        "no_kv_offload": false,
+        "flash_attn": 1,
+        "devices": "HTP0",
+        "tensor_split": "0.00",
+        "tensor_buft_overrides": "none",
+        "load_mode": "auto",
+        "lazy_mode": "auto",
+        "embeddings": false,
+        "no_op_offload": 0,
+        "no_host": false,
+        "repack": true,
+        "fit_target": 0,
+        "fit_min_ctx": 0,
+        "n_prompt": 0,
+        "n_gen": 128,
+        "n_depth": 0,
+        "test_time": "2026-12-05T13:32:12Z",
+        "avg_ns": 11834841340,
+        "stddev_ns": 28683963,
+        "avg_ts": 10.815574,
+        "stddev_ts": 0.026208,
+        "samples_ns": [
+          11807451200,
+          11806605000,
+          11866097000,
+          11831702200,
+          11862351300
+        ],
+        "samples_ts": [
+          10.8406,
+          10.8414,
+          10.787,
+          10.8184,
+          10.7904
+        ]
+      }
+    }
+  ],
+  "review_provenance": {
+    "raw_source": "artifacts/primary-grid-recovered-2026-12-05/results/qwen7b-q4_0-capacity-primary/results.json",
+    "raw_source_sha256": "8a95942d7f8ad6d09be505c2bc6ad7f4c890d1b909a7bd9704cf46b3b8fa8321",
+    "checkpoint_sha256": "81452b8d47f9f4c33e5d28cec350a0ff474878b732fdd88160d5be08f670aca3",
+    "verified_checkpoint_files": 88,
+    "gpu_exclusion": "Full-model level-2 scheduler log shows computed token-embedding GET_ROWS on host CPU before OpenCL",
+    "placement_scope": "GGML backend assignment; does not identify HMX/HVX/Hexagon scalar execution inside the accelerator backend",
+    "publication_status": "Local reviewed copy; raw evidence remains unchanged and ignored pending publication review"
+  },
+  "publication_copy": {
+    "source_sha256": "0fc4088e093b283d6234058112ed6bb365813baefda6b9ff6934dc6258ecd155",
+    "note": "Reviewed publication copy: session PATH omitted; device/user-specific workspace roots normalized to $REPO. Original runtime/model/evidence hashes and all timing samples retained. Original raw session files remain local."
+  }
+}

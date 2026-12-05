@@ -1,0 +1,16 @@
+{
+  "allocation_minutes": 1000,
+  "recorded_consumed_minutes": null,
+  "remaining_minutes": null,
+  "sessions": [
+    {
+      "date": "2026-12-05",
+      "allocated_duration_minutes": 120,
+      "charged_minutes": null,
+      "status": "Experiment completed and evidence recovered; owner termination and provider usage reconciliation pending",
+      "outcome": "Small/full-model native controls passed; matched CPU/NPU primary sweep passed eight cases; GPU excluded for confirmed host CPU embedding work",
+      "owner_reported_free": true
+    }
+  ],
+  "note": "Owner reports this 120-minute session is free. Completed device work and recovered all evidence. Provider-charged/allocated minutes and remaining allocation are unconfirmed; do not infer zero consumption from a free-session statement. Session termination remains with the owner. No endpoints or credentials are stored here."
+}

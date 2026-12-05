@@ -38,3 +38,28 @@ class Processing(unittest.TestCase):
         self.assertEqual(cmd[cmd.index('--device')+1],'none');self.assertNotIn('--ctx-size',cmd)
         c['threads']=0
         with self.assertRaises(ValueError):m.validate(c)
+
+    def test_shared_reference_and_verified_placement_gate(self):
+        m=load('compare_shared','comparisons/scripts/compare.py')
+        historical=json.loads(m.INTEL.read_text());cases=[]
+        for device,data in historical['datasets'].items():
+            for c in data['cases']:
+                cases.append(dict(c,device=device,capacity=c['effective_capacity'],
+                                  placement={'verified':True,'cpu_fallback':False},
+                                  statistics={'mean':c['mean_tokens_s'],'sample_stdev':c['stdev_tokens_s']}))
+        c=json.loads((ROOT/'platforms/qualcomm/snapdragon-x-elite/llamacpp/benchmark_config.json').read_text())
+        c['quantization']='Q4_K_M'
+        c['unsupported_devices']={'GPU':'CPU embedding lookup in placement diagnostic'}
+        shared={'config':c,'cases':cases,'model_sha256':historical['controls']['model_digest'].removeprefix('sha256:')}
+        rows,flags=m.build(shared,shared)
+        self.assertEqual(rows[0]['intel_CPU_mean'],rows[0]['qualcomm_CPU_mean'])
+        self.assertFalse(any('Quantization' in f for f in flags))
+        self.assertTrue(any('Qualcomm GPU N/A: CPU embedding lookup' in f for f in flags))
+        self.assertIsNone(rows[0]['qualcomm_GPU_mean'])
+        cases[0]['placement']['verified']=False
+        rows,_=m.build(historical,shared)
+        self.assertIsNone(rows[0]['qualcomm_CPU_mean'])
+        with tempfile.TemporaryDirectory() as d:
+            import xml.etree.ElementTree as ET
+            output=Path(d)/'plot.svg';m.plot(rows,output,normalized=True)
+            self.assertEqual(ET.parse(output).getroot().tag,'{http://www.w3.org/2000/svg}svg')

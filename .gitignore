@@ -11,6 +11,8 @@ id_ed25519*
 .aws/
 .agents/
 .codex/
+# Original Windows returns include private transcripts; retain locally.
+from_windows/
 # Generated and installed software
 .venv/
 .venv*/

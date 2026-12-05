@@ -1,3 +1,5 @@
+diff --git a/tools/llama-bench/llama-bench.cpp b/tools/llama-bench/llama-bench.cpp
+index 5cbdda1..8d45b79 100644
 --- a/tools/llama-bench/llama-bench.cpp
 +++ b/tools/llama-bench/llama-bench.cpp
 @@ -15,6 +15,7 @@
@@ -8,7 +10,7 @@
  #include <thread>
  #include <vector>
  #include <unordered_set>
-@@ -1308,7 +1309,13 @@
+@@ -1308,7 +1309,13 @@ struct cmd_params_instance {
      llama_context_params to_llama_cparams() const {
          llama_context_params cparams = llama_context_default_params();
  
@@ -23,3 +25,14 @@
          cparams.n_batch         = n_batch;
          cparams.n_ubatch        = n_ubatch;
          cparams.type_k          = type_k;
+@@ -2484,6 +2491,10 @@ int llama_bench(int argc, char ** argv) {
+                 }
+             }
+ 
++            // Lab evidence emitted outside the timed interval.
++            fprintf(stderr, "edge-lab: repetition=%d initial_position_max=%d\n", i + 1,
++                    int(llama_memory_seq_pos_max(llama_get_memory(ctx), 0)));
++
+             uint64_t t_start = get_time_ns();
+ 
+             if (t.n_prompt > 0) {

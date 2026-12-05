@@ -1,0 +1,149 @@
+{
+  "source_commits": {
+    "intel": "52f6e0247a5a7b0aecaa8e70ac128f6942899c4c",
+    "snapdragon": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30"
+  },
+  "test_gen_identical": true,
+  "test_gen_sha256": "22c98736cfcd11eedc10838bf82b6bd7c589ab5df3662b2e967f4539d5d45767",
+  "warmup": "One synthetic token; each measured repetition clears KV memory before timing",
+  "initial_position_evidence": "Lab patch prints sequence-0 max position before the timed interval; require -1 for each measured repetition",
+  "random_token_limit": "std::rand implementation differs by C runtime; identical source does not establish identical token IDs on Windows and Linux",
+  "archive": {
+    "bytes": 95848002,
+    "sha256": "c1326c1d220fa7a04ca95876513146d5bef34477ab04c247dd32ef437dc7ab4c",
+    "contains_patched_llama_bench": false
+  },
+  "llamacpp_runtime_files": [
+    {
+      "name": "libggml-htp-v73.so",
+      "bytes": 965480,
+      "sha256": "43786e2aa9ebc70cb17a879c1ff821263cb1fc4a673ca08720c7be25a8aa0ddd",
+      "pe_machine": null
+    },
+    {
+      "name": "ggml-opencl.dll",
+      "bytes": 4168704,
+      "sha256": "f3fa058f0a8b3e9f81c8b4804350b4ba6de05d5e7ce6f1b6386b7164feaef31d",
+      "pe_machine": "0xaa64"
+    },
+    {
+      "name": "ggml-base.dll",
+      "bytes": 698880,
+      "sha256": "ceb2fe2ec7c7d37cf361f0186921cd9b67af57217d57a1b2e6befc9fb94283d9",
+      "pe_machine": "0xaa64"
+    },
+    {
+      "name": "libomp140.aarch64.dll",
+      "bytes": 796728,
+      "sha256": "4b7108af47f2f1bd1973a9ae3a61861e13e787e1846d24fa90e7a6240a0b566c",
+      "pe_machine": "0xaa64"
+    },
+    {
+      "name": "llama-common.dll",
+      "bytes": 5560320,
+      "sha256": "1226d967a3b26fd06d3aeaf7a0899b52ae392c09c2a8cd1a48667d907dcdaabd",
+      "pe_machine": "0xaa64"
+    },
+    {
+      "name": "libggml-htp-v79.so",
+      "bytes": 986056,
+      "sha256": "9a4de6e9feb52a5b60d90187e276aba519f0741e58ade918afd57dc235750e70",
+      "pe_machine": null
+    },
+    {
+      "name": "mtmd.dll",
+      "bytes": 1907200,
+      "sha256": "b8ebae2386d16e02d07a6944aa5a8858979beb5ecd04112bfe02308d35bcba33",
+      "pe_machine": "0xaa64"
+    },
+    {
+      "name": "libggml-htp-v81.so",
+      "bytes": 1002504,
+      "sha256": "a628f42c50788cb6c9ab797ee155c84fa9d1db32d6aaf59c0bb56c6ddfaac482",
+      "pe_machine": null
+    },
+    {
+      "name": "ggml-cpu.dll",
+      "bytes": 878080,
+      "sha256": "8b9b808b63dc4909274dd2b59e874511b7567429221d24c039b6edd08a9c460c",
+      "pe_machine": "0xaa64"
+    },
+    {
+      "name": "ggml-hexagon.dll",
+      "bytes": 462848,
+      "sha256": "004f50858862c5c44a94eabf7754d75521ed4457d48024f94a5fc7a2e14f1d96",
+      "pe_machine": "0xaa64"
+    },
+    {
+      "name": "ggml.dll",
+      "bytes": 72704,
+      "sha256": "0690d2fb74a733967efad1ce4c52a5a9acd5651bbb40c93e4aafd3fab5ca0442",
+      "pe_machine": "0xaa64"
+    },
+    {
+      "name": "libggml-htp.inf",
+      "bytes": 825,
+      "sha256": "8e8cfc91b9e7966734dc7924b021e5f6f5a2a5e30a431ce52a1dbbae789f4729",
+      "pe_machine": null
+    },
+    {
+      "name": "libggml-htp.cat",
+      "bytes": 13538,
+      "sha256": "cbff7cbfa391f0a79c78432572ef926bbbc07c9d6889ddd21e2a4e48ffa3a8e9",
+      "pe_machine": null
+    },
+    {
+      "name": "libggml-htp-v85.so",
+      "bytes": 1002504,
+      "sha256": "9eea42f6854607c48052b89283a480d70cd454ce6ee6a76b5b5c66b8e9092d9f",
+      "pe_machine": null
+    },
+    {
+      "name": "libggml-htp-v75.so",
+      "bytes": 965480,
+      "sha256": "d940820955eb4331b252ebb359bc37ce36b31df7432eb1b72ccdd762aa292033",
+      "pe_machine": null
+    },
+    {
+      "name": "geniex_plugin.dll",
+      "bytes": 491520,
+      "sha256": "ce736d8bfa1037eb80a725291d58497d983dfc16ab3ac1d0cedf15290ce85c38",
+      "pe_machine": "0xaa64"
+    },
+    {
+      "name": "llama.dll",
+      "bytes": 3401216,
+      "sha256": "6c90584f7d4bca212801f7c08e229944ac80ea69283b77d822aa019a5112ec51",
+      "pe_machine": "0xaa64"
+    }
+  ],
+  "native_windows_execution_validated": false,
+  "catalog_signature": "Catalog included; Windows chain/membership validation and target loading remain unverified",
+  "cross_compilation": "Pinned upstream Linux toolchain images target Linux/Android. Windows guide assumes Windows MSVC/UCRT/LLVM. No supported Ubuntu-to-Windows ARM64 build was established.",
+  "local_patch_validation": {
+    "platform": "Linux x86_64, GCC 15.2.0; not Windows ARM64",
+    "binary_sha256": "c1b249475171fd6293d7082f0f8d7feca5af090e3fef198382c8b05d39ecab04",
+    "capacities": [
+      256,
+      1024
+    ],
+    "statuses": [
+      "ok",
+      "ok"
+    ],
+    "initial_positions": [
+      [
+        -1,
+        -1
+      ],
+      [
+        -1,
+        -1
+      ]
+    ],
+    "decode_tokens": 1,
+    "repetitions": 2,
+    "purpose": "Compile and capacity/empty-history control validation only; not Snapdragon performance evidence"
+  },
+  "capacity_patch_sha256": "2c7028697596d2e8c8185bedc54f89884e3ea3609628c7e56d8f0660f6863ebf"
+}

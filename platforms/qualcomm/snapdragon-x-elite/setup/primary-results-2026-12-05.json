@@ -1,0 +1,347 @@
+{
+  "date": "2026-12-05",
+  "status": "Primary matched Q4_0 CPU/NPU sweep complete; Snapdragon GPU excluded for confirmed host CPU embedding computation",
+  "model": "Qwen2.5 7B Instruct Q4_0",
+  "model_shard_sha256": [
+    "09cda9ec3aff8b5d3a760ddd16d26351e2dbf01f5c4ad4d05e18ac666708a6a2",
+    "db92b5c30da42fbfa33af1c501f4be6fcba1c85348d879d794b475154c0fe564"
+  ],
+  "controls": {
+    "capacities": [
+      256,
+      512,
+      768,
+      1024
+    ],
+    "decode_tokens": 128,
+    "repetitions": 5,
+    "batch": 256,
+    "microbatch": 256,
+    "kv_k": "f16",
+    "kv_v": "f16",
+    "flash_attention": "on",
+    "warmup": "builtin",
+    "workload_id": "llama-bench-synthetic-decode-v1"
+  },
+  "snapdragon": {
+    "CPU": {
+      "host_threads": 12,
+      "cases": [
+        {
+          "capacity": 256,
+          "mean_tokens_s": 17.07639347506818,
+          "sample_stdev": 2.728260727594728,
+          "samples_tokens_s": [
+            15.40521356235526,
+            20.76847713810904,
+            13.83169536883934,
+            18.70622979708914,
+            16.670351508948123
+          ],
+          "placement_verified": true
+        },
+        {
+          "capacity": 512,
+          "mean_tokens_s": 15.608465484382014,
+          "sample_stdev": 2.182150781820846,
+          "samples_tokens_s": [
+            16.308776927606335,
+            11.855983771974012,
+            15.86387466934201,
+            16.507144672652423,
+            17.506547380335295
+          ],
+          "placement_verified": true
+        },
+        {
+          "capacity": 768,
+          "mean_tokens_s": 13.201178247948075,
+          "sample_stdev": 0.4030289064089154,
+          "samples_tokens_s": [
+            13.27154571681495,
+            12.59728338206038,
+            13.703894051426518,
+            13.100629847578471,
+            13.332538241860055
+          ],
+          "placement_verified": true
+        },
+        {
+          "capacity": 1024,
+          "mean_tokens_s": 11.005895285402246,
+          "sample_stdev": 3.973811874525544,
+          "samples_tokens_s": [
+            12.665436199750117,
+            8.351035898376193,
+            5.395690200882811,
+            14.497729831066902,
+            14.11958429693521
+          ],
+          "placement_verified": true
+        }
+      ],
+      "change_256_to_1024_percent": -35.549064845155755
+    },
+    "NPU": {
+      "host_threads": 4,
+      "cases": [
+        {
+          "capacity": 256,
+          "mean_tokens_s": 10.838136100586633,
+          "sample_stdev": 0.026001774447126976,
+          "samples_tokens_s": [
+            10.818969904068448,
+            10.85436771997875,
+            10.801970802694873,
+            10.858470785101964,
+            10.85690129108913
+          ],
+          "placement_verified": true
+        },
+        {
+          "capacity": 512,
+          "mean_tokens_s": 10.832527239915816,
+          "sample_stdev": 0.0029321296834601026,
+          "samples_tokens_s": [
+            10.834818444121595,
+            10.828172102019925,
+            10.835205030352288,
+            10.831034199523575,
+            10.833406423561698
+          ],
+          "placement_verified": true
+        },
+        {
+          "capacity": 768,
+          "mean_tokens_s": 10.835497405928837,
+          "sample_stdev": 0.010699133377477693,
+          "samples_tokens_s": [
+            10.831390635981856,
+            10.84015035525671,
+            10.818602397496955,
+            10.844050573466435,
+            10.843293067442234
+          ],
+          "placement_verified": true
+        },
+        {
+          "capacity": 1024,
+          "mean_tokens_s": 10.81557392475993,
+          "sample_stdev": 0.026208064245017135,
+          "samples_tokens_s": [
+            10.840612239837164,
+            10.841389205448984,
+            10.787034692199128,
+            10.818392640071687,
+            10.790440846242683
+          ],
+          "placement_verified": true
+        }
+      ],
+      "change_256_to_1024_percent": -0.2081739481522238
+    }
+  },
+  "intel": {
+    "CPU": {
+      "host_threads": 14,
+      "cases": [
+        {
+          "capacity": 256,
+          "mean_tokens_s": 8.210574969463094,
+          "sample_stdev": 0.1447272402010559,
+          "samples_tokens_s": [
+            8.424738928197339,
+            8.025000050936807,
+            8.196949609854686,
+            8.163205547605306,
+            8.242980710721328
+          ],
+          "placement_verified": true
+        },
+        {
+          "capacity": 512,
+          "mean_tokens_s": 8.246605044309263,
+          "sample_stdev": 0.0975774335328726,
+          "samples_tokens_s": [
+            8.183686617792933,
+            8.1197222819736,
+            8.27289517786251,
+            8.372904677301133,
+            8.283816466616141
+          ],
+          "placement_verified": true
+        },
+        {
+          "capacity": 768,
+          "mean_tokens_s": 8.136157635961785,
+          "sample_stdev": 0.09454933121233527,
+          "samples_tokens_s": [
+            8.225377497979455,
+            8.173058021345344,
+            8.212051339740466,
+            8.046808477534295,
+            8.023492843209366
+          ],
+          "placement_verified": true
+        },
+        {
+          "capacity": 1024,
+          "mean_tokens_s": 8.09878051282113,
+          "sample_stdev": 0.14434148231687793,
+          "samples_tokens_s": [
+            7.962499603845427,
+            8.120731495780063,
+            7.937628690994977,
+            8.25009555136594,
+            8.222947222119242
+          ],
+          "placement_verified": true
+        }
+      ],
+      "change_256_to_1024_percent": -1.3615910829357536
+    },
+    "GPU": {
+      "host_threads": 14,
+      "cases": [
+        {
+          "capacity": 256,
+          "mean_tokens_s": 13.014183300442134,
+          "sample_stdev": 0.20404982243463526,
+          "samples_tokens_s": [
+            12.670706032579487,
+            13.034312751742375,
+            13.213261246195406,
+            13.096442386929228,
+            13.056194084764176
+          ],
+          "placement_verified": true
+        },
+        {
+          "capacity": 512,
+          "mean_tokens_s": 13.13773266248494,
+          "sample_stdev": 0.11242475958159603,
+          "samples_tokens_s": [
+            13.200115867853313,
+            13.000358517183876,
+            13.039957866013491,
+            13.18343337553255,
+            13.264797685841469
+          ],
+          "placement_verified": true
+        },
+        {
+          "capacity": 768,
+          "mean_tokens_s": 13.184602933504513,
+          "sample_stdev": 0.1187410833871209,
+          "samples_tokens_s": [
+            13.322487300747762,
+            13.118793307613137,
+            13.016544250650897,
+            13.222480692715243,
+            13.242709115795527
+          ],
+          "placement_verified": true
+        },
+        {
+          "capacity": 1024,
+          "mean_tokens_s": 13.219205106520894,
+          "sample_stdev": 0.08906763488568677,
+          "samples_tokens_s": [
+            13.296128370080714,
+            13.294885611279389,
+            13.258926599006012,
+            13.125794486523029,
+            13.120290465715323
+          ],
+          "placement_verified": true
+        }
+      ],
+      "change_256_to_1024_percent": 1.5753720486770373
+    },
+    "NPU": {
+      "host_threads": 14,
+      "cases": [
+        {
+          "capacity": 256,
+          "mean_tokens_s": 6.618207429699413,
+          "sample_stdev": 0.012340355001431831,
+          "samples_tokens_s": [
+            6.625312789298424,
+            6.632128525418073,
+            6.608943891182346,
+            6.6020824818174955,
+            6.622569460780727
+          ],
+          "placement_verified": true
+        },
+        {
+          "capacity": 512,
+          "mean_tokens_s": 6.156726165946441,
+          "sample_stdev": 0.01579659881297386,
+          "samples_tokens_s": [
+            6.173186294498996,
+            6.157128425172608,
+            6.1319940395584585,
+            6.154165343478047,
+            6.167156727024098
+          ],
+          "placement_verified": true
+        },
+        {
+          "capacity": 768,
+          "mean_tokens_s": 5.639373352352234,
+          "sample_stdev": 0.017123196397232626,
+          "samples_tokens_s": [
+            5.643391152829509,
+            5.654294290495899,
+            5.644188965263667,
+            5.6452262861118765,
+            5.609766067060215
+          ],
+          "placement_verified": true
+        },
+        {
+          "capacity": 1024,
+          "mean_tokens_s": 2.8600156845065414,
+          "sample_stdev": 0.0025233172147124824,
+          "samples_tokens_s": [
+            2.8601954088010433,
+            2.8578129617190347,
+            2.8642294812998603,
+            2.8584574956893074,
+            2.8593830750234606
+          ],
+          "placement_verified": true
+        }
+      ],
+      "change_256_to_1024_percent": -56.78564452857534
+    }
+  },
+  "snapdragon_gpu": "N/A: scheduler level-2 log identifies computed token-embedding GET_ROWS on host CPU before OpenCL",
+  "snapdragon_binary_sha256": "e41e66fc460cd926895e2264cb002f3602d1f1bdde167501a879bfc306aca051",
+  "intel_binary_sha256": "1fb739118be38e134ec7fa2220437453f69aae4c5a6af33dd70106a85971bcc4",
+  "snapdragon_source_commit": "93cf736a8d1d46aa922e27eb64aa712bcd5ebc30",
+  "intel_source_commit": "52f6e0247a5a7b0aecaa8e70ac128f6942899c4c",
+  "native_record": "native-validation-2026-12-05.json",
+  "recovery": {
+    "raw_source": "artifacts/primary-grid-recovered-2026-12-05/results/qwen7b-q4_0-capacity-primary/results.json",
+    "raw_source_sha256": "8a95942d7f8ad6d09be505c2bc6ad7f4c890d1b909a7bd9704cf46b3b8fa8321",
+    "checkpoint_sha256": "81452b8d47f9f4c33e5d28cec350a0ff474878b732fdd88160d5be08f670aca3",
+    "verified_checkpoint_files": 88,
+    "gpu_exclusion": "Full-model level-2 scheduler log shows computed token-embedding GET_ROWS on host CPU before OpenCL",
+    "placement_scope": "GGML backend assignment; does not identify HMX/HVX/Hexagon scalar execution inside the accelerator backend",
+    "publication_status": "Local reviewed copy; raw evidence remains unchanged and ignored pending publication review"
+  },
+  "local_report": "artifacts/matched-q4_0-comparison-2026-12-05/comparison.md",
+  "publication_status": "Reviewed summary and portable comparison series included in the repository; original raw session evidence and private configuration remain ignored locally.",
+  "limitations": [
+    "Five samples within each process, one fresh process per device/capacity; no between-session uncertainty established",
+    "Fixed ordered capacities do not isolate capacity from clock, thermal or order effects",
+    "Compare complete software/runtime stacks; host thread policies intentionally differ",
+    "Source test_gen matches, but Windows/Linux std::rand token streams need not match",
+    "NPU placement review establishes HTP GGML backend execution without a host CPU graph partition; it does not distinguish HMX/HVX/Hexagon scalar arithmetic",
+    "Candidate still loses array JSON footer; explicit strict JSONL is a validated output path, not a binary repair",
+    "Intel sandbox visibility failures retained; successful accelerator results use a separate hardware-enabled invocation"
+  ],
+  "published_report": "comparisons/results/matched-q4_0-2026-12-05/comparison.md"
+}
