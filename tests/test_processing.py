@@ -63,3 +63,34 @@ class Processing(unittest.TestCase):
             import xml.etree.ElementTree as ET
             output=Path(d)/'plot.svg';m.plot(rows,output,normalized=True)
             self.assertEqual(ET.parse(output).getroot().tag,'{http://www.w3.org/2000/svg}svg')
+
+    def test_amd_placement_gate_and_plot(self):
+        m=load('compare_amd','comparisons/scripts/compare.py')
+        intel=json.loads((ROOT/'comparisons/results/matched-q4_0-2026-12-05/intel-reviewed.json').read_text())
+        amd=json.loads(json.dumps(intel));amd['platform']='amd'
+        amd['cases']=[c for c in amd['cases'] if c['device']=='GPU']
+        rows,flags=m.build(intel,amd=amd)
+        self.assertEqual(rows[0]['amd_GPU_mean'],rows[0]['intel_GPU_mean'])
+        amd['cases'][0]['placement']['cpu_fallback']=True
+        rows,flags=m.build(intel,amd=amd)
+        self.assertIsNone(rows[0]['amd_GPU_mean'])
+        self.assertTrue(any('AMD GPU placement/fallback' in f for f in flags))
+        amd['cases'][1]['effective_capacity']=256
+        rows,_=m.build(intel,amd=amd)
+        self.assertIsNone(rows[1]['amd_GPU_mean'])
+        amd['model_files'][1]['sha256']='different'
+        _,flags=m.build(intel,amd=amd)
+        self.assertTrue(any('AMD model shard hashes differ' in f for f in flags))
+        with tempfile.TemporaryDirectory() as d:
+            import xml.etree.ElementTree as ET
+            path=Path(d)/'plot.svg';m.plot(rows,path)
+            self.assertEqual(ET.parse(path).getroot().tag,'{http://www.w3.org/2000/svg}svg')
+
+    def test_amd_scheduler_placement(self):
+        m=load('amd_runner','platforms/amd/radeon-rx-7900-xt/vulkan/run.py')
+        self.assertFalse(m.placement('', 'Vulkan1'))
+        self.assertFalse(m.placement('## SPLIT #0: CPU # 0 inputs\n## SPLIT #1: Vulkan1 # 2 inputs', 'Vulkan1'))
+        self.assertTrue(m.placement('## SPLIT #0: Vulkan1 # 2 inputs', 'Vulkan1'))
+        c=json.loads((ROOT/'platforms/amd/radeon-rx-7900-xt/vulkan/benchmark_config.json').read_text())
+        cmd=m.BENCH.command(c,'GPU',256)
+        self.assertEqual(cmd[cmd.index('-ot')+1],'token_embd.weight=Vulkan1')

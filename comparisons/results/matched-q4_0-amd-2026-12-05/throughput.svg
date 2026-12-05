@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="500"><rect width="940" height="500" fill="white"/>
+<text x="25" y="30" font-family="sans-serif" font-size="20">Decode throughput (tokens/s)</text>
+<text x="25" y="55" font-family="sans-serif">Mean ± sample SD; unverified placement and unavailable measurements omitted</text>
+<path d="M100 400.00 H750" stroke="#ddd"/>
+<text x="25" y="400.00" font-family="sans-serif">0.00</text>
+<path d="M100 346.00 H750" stroke="#ddd"/>
+<text x="25" y="346.00" font-family="sans-serif">31.87</text>
+<path d="M100 292.00 H750" stroke="#ddd"/>
+<text x="25" y="292.00" font-family="sans-serif">63.74</text>
+<path d="M100 238.00 H750" stroke="#ddd"/>
+<text x="25" y="238.00" font-family="sans-serif">95.61</text>
+<path d="M100 184.00 H750" stroke="#ddd"/>
+<text x="25" y="184.00" font-family="sans-serif">127.48</text>
+<path d="M100 130.00 H750" stroke="#ddd"/>
+<text x="25" y="130.00" font-family="sans-serif">159.34</text>
+<text x="88.0" y="430" font-family="sans-serif">256</text>
+<text x="304.66666666666663" y="430" font-family="sans-serif">512</text>
+<text x="521.3333333333333" y="430" font-family="sans-serif">768</text>
+<text x="738.0" y="430" font-family="sans-serif">1024</text>
+<polyline points="100.00,386.09 316.67,386.03 533.33,386.21 750.00,386.28" fill="none" stroke="#2563eb" stroke-width="2"/>
+<text x="770" y="130" fill="#2563eb" font-family="sans-serif">intel CPU</text>
+<circle cx="100.00" cy="386.09" r="4" fill="#2563eb"/>
+<path d="M100.00 386.33 V385.84" stroke="#2563eb"/>
+<circle cx="316.67" cy="386.03" r="4" fill="#2563eb"/>
+<path d="M316.67 386.19 V385.86" stroke="#2563eb"/>
+<circle cx="533.33" cy="386.21" r="4" fill="#2563eb"/>
+<path d="M533.33 386.37 V386.05" stroke="#2563eb"/>
+<circle cx="750.00" cy="386.28" r="4" fill="#2563eb"/>
+<path d="M750.00 386.52 V386.03" stroke="#2563eb"/>
+<polyline points="100.00,377.95 316.67,377.74 533.33,377.66 750.00,377.60" fill="none" stroke="#16a34a" stroke-width="2"/>
+<text x="770" y="160" fill="#16a34a" font-family="sans-serif">intel GPU</text>
+<circle cx="100.00" cy="377.95" r="4" fill="#16a34a"/>
+<path d="M100.00 378.29 V377.60" stroke="#16a34a"/>
+<circle cx="316.67" cy="377.74" r="4" fill="#16a34a"/>
+<path d="M316.67 377.93 V377.55" stroke="#16a34a"/>
+<circle cx="533.33" cy="377.66" r="4" fill="#16a34a"/>
+<path d="M533.33 377.86 V377.46" stroke="#16a34a"/>
+<circle cx="750.00" cy="377.60" r="4" fill="#16a34a"/>
+<path d="M750.00 377.75 V377.45" stroke="#16a34a"/>
+<polyline points="100.00,388.79 316.67,389.57 533.33,390.44 750.00,395.15" fill="none" stroke="#d97706" stroke-width="2"/>
+<text x="770" y="190" fill="#d97706" font-family="sans-serif">intel NPU</text>
+<circle cx="100.00" cy="388.79" r="4" fill="#d97706"/>
+<path d="M100.00 388.81 V388.76" stroke="#d97706"/>
+<circle cx="316.67" cy="389.57" r="4" fill="#d97706"/>
+<path d="M316.67 389.59 V389.54" stroke="#d97706"/>
+<circle cx="533.33" cy="390.44" r="4" fill="#d97706"/>
+<path d="M533.33 390.47 V390.42" stroke="#d97706"/>
+<circle cx="750.00" cy="395.15" r="4" fill="#d97706"/>
+<path d="M750.00 395.16 V395.15" stroke="#d97706"/>
+<polyline points="100.00,371.06 316.67,373.55 533.33,377.63 750.00,381.35" fill="none" stroke="#9333ea" stroke-width="2"/>
+<text x="770" y="220" fill="#9333ea" font-family="sans-serif">qualcomm CPU</text>
+<circle cx="100.00" cy="371.06" r="4" fill="#9333ea"/>
+<path d="M100.00 375.69 V366.44" stroke="#9333ea"/>
+<circle cx="316.67" cy="373.55" r="4" fill="#9333ea"/>
+<path d="M316.67 377.25 V369.85" stroke="#9333ea"/>
+<circle cx="533.33" cy="377.63" r="4" fill="#9333ea"/>
+<path d="M533.33 378.31 V376.95" stroke="#9333ea"/>
+<circle cx="750.00" cy="381.35" r="4" fill="#9333ea"/>
+<path d="M750.00 388.08 V374.62" stroke="#9333ea"/>
+<polyline points="100.00,381.64 316.67,381.64 533.33,381.64 750.00,381.67" fill="none" stroke="#0891b2" stroke-width="2"/>
+<text x="770" y="250" fill="#0891b2" font-family="sans-serif">qualcomm NPU</text>
+<circle cx="100.00" cy="381.64" r="4" fill="#0891b2"/>
+<path d="M100.00 381.68 V381.59" stroke="#0891b2"/>
+<circle cx="316.67" cy="381.64" r="4" fill="#0891b2"/>
+<path d="M316.67 381.65 V381.64" stroke="#0891b2"/>
+<circle cx="533.33" cy="381.64" r="4" fill="#0891b2"/>
+<path d="M533.33 381.66 V381.62" stroke="#0891b2"/>
+<circle cx="750.00" cy="381.67" r="4" fill="#0891b2"/>
+<path d="M750.00 381.72 V381.63" stroke="#0891b2"/>
+<polyline points="100.00,165.62 316.67,165.58 533.33,165.89 750.00,166.03" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="770" y="280" fill="#dc2626" font-family="sans-serif">amd GPU</text>
+<circle cx="100.00" cy="165.62" r="4" fill="#dc2626"/>
+<path d="M100.00 166.03 V165.22" stroke="#dc2626"/>
+<circle cx="316.67" cy="165.58" r="4" fill="#dc2626"/>
+<path d="M316.67 165.77 V165.40" stroke="#dc2626"/>
+<circle cx="533.33" cy="165.89" r="4" fill="#dc2626"/>
+<path d="M533.33 166.11 V165.66" stroke="#dc2626"/>
+<circle cx="750.00" cy="166.03" r="4" fill="#dc2626"/>
+<path d="M750.00 166.32 V165.75" stroke="#dc2626"/>
+<text x="210" y="475" font-family="sans-serif">Allocated context capacity (tokens); fixed short decode history</text></svg>

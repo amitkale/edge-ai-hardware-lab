@@ -32,11 +32,14 @@ def command(c, device, capacity):
     else:
         args+=['--device','none' if device=='CPU' else c['device_ids'][device]]
     args+=['--offline']
+    args+=c.get('extra_args',[])
     if c['warmup']=='none':args+=['--no-warmup']
     return args
 
 
 def validate(c):
+    if not isinstance(c.get('extra_args',[]),list) or any(not isinstance(x,str) for x in c.get('extra_args',[])):
+        raise ValueError('extra_args must be a list of strings')
     for k in ['decode_tokens','repetitions','batch','microbatch','threads','case_timeout_s','sweep_budget_s']:
         if not isinstance(c[k],int) or c[k]<1:raise ValueError(k+' must be a positive integer')
     if not c['capacities'] or min(c['capacities'])<max(256,c['decode_tokens']):raise ValueError('Invalid capacities')

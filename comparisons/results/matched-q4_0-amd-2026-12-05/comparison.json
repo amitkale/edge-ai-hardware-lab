@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "intel": "intel-reviewed.json",
+    "qualcomm": "snapdragon-reviewed.json",
+    "amd": "reviewed.json"
+  },
+  "comparability_flags": [
+    "Runtime/backend/internal arithmetic differ: OpenVINO versus Snapdragon stack; compare complete stacks",
+    "Allocated capacity and actual KV occupancy must be verified from each runtime log",
+    "Fresh processes per case; measured samples within each process; no persistent cache requested; cold filesystem caches are not established",
+    "Synthetic decode matches workload shape; std::rand token IDs can differ between Windows and Linux C runtimes",
+    "Five samples within a process do not establish between-session uncertainty; fixed case order does not isolate clock or thermal effects",
+    "Qualcomm GPU N/A: Full-model scheduler shows measured token-embedding GET_ROWS on CPU before OpenCL; excluded by no-CPU-fallback rule",
+    "Host threads: Intel reference 14; Qualcomm policy {'CPU': 12, 'GPU': 4, 'NPU': 4}; stack-specific policies retained",
+    "AMD uses llama.cpp Vulkan/RADV with explicit token_embd.weight placement on Radeon; host orchestration and transfers remain",
+    "AMD Vulkan and Intel OpenVINO differ in backend/internal arithmetic; compare complete stacks",
+    "AMD placement diagnostics are separate from timing at every capacity; only verified cases without CPU graph fallback are included"
+  ],
+  "rows": [
+    {
+      "context_capacity": 256,
+      "intel_CPU_mean": 8.210574969463094,
+      "intel_CPU_sd": 0.1447272402010559,
+      "qualcomm_CPU_mean": 17.07639347506818,
+      "qualcomm_CPU_sd": 2.728260727594728,
+      "intel_GPU_mean": 13.014183300442134,
+      "intel_GPU_sd": 0.20404982243463526,
+      "qualcomm_GPU_mean": null,
+      "qualcomm_GPU_sd": null,
+      "intel_NPU_mean": 6.618207429699413,
+      "intel_NPU_sd": 0.012340355001431831,
+      "qualcomm_NPU_mean": 10.838136100586633,
+      "qualcomm_NPU_sd": 0.026001774447126976,
+      "amd_GPU_mean": 138.32132180014528,
+      "amd_GPU_sd": 0.23880568059237872
+    },
+    {
+      "context_capacity": 512,
+      "intel_CPU_mean": 8.246605044309263,
+      "intel_CPU_sd": 0.0975774335328726,
+      "qualcomm_CPU_mean": 15.608465484382014,
+      "qualcomm_CPU_sd": 2.182150781820846,
+      "intel_GPU_mean": 13.13773266248494,
+      "intel_GPU_sd": 0.11242475958159603,
+      "qualcomm_GPU_mean": null,
+      "qualcomm_GPU_sd": null,
+      "intel_NPU_mean": 6.156726165946441,
+      "intel_NPU_sd": 0.01579659881297386,
+      "qualcomm_NPU_mean": 10.832527239915816,
+      "qualcomm_NPU_sd": 0.0029321296834601026,
+      "amd_GPU_mean": 138.34453739086715,
+      "amd_GPU_sd": 0.10912721732095675
+    },
+    {
+      "context_capacity": 768,
+      "intel_CPU_mean": 8.136157635961785,
+      "intel_CPU_sd": 0.09454933121233527,
+      "qualcomm_CPU_mean": 13.201178247948075,
+      "qualcomm_CPU_sd": 0.4030289064089154,
+      "intel_GPU_mean": 13.184602933504513,
+      "intel_GPU_sd": 0.1187410833871209,
+      "qualcomm_GPU_mean": null,
+      "qualcomm_GPU_sd": null,
+      "intel_NPU_mean": 5.639373352352234,
+      "intel_NPU_sd": 0.017123196397232626,
+      "qualcomm_NPU_mean": 10.835497405928837,
+      "qualcomm_NPU_sd": 0.010699133377477693,
+      "amd_GPU_mean": 138.1648622662311,
+      "amd_GPU_sd": 0.1312997487062358
+    },
+    {
+      "context_capacity": 1024,
+      "intel_CPU_mean": 8.09878051282113,
+      "intel_CPU_sd": 0.14434148231687793,
+      "qualcomm_CPU_mean": 11.005895285402246,
+      "qualcomm_CPU_sd": 3.973811874525544,
+      "intel_GPU_mean": 13.219205106520894,
+      "intel_GPU_sd": 0.08906763488568677,
+      "qualcomm_GPU_mean": null,
+      "qualcomm_GPU_sd": null,
+      "intel_NPU_mean": 2.8600156845065414,
+      "intel_NPU_sd": 0.0025233172147124824,
+      "qualcomm_NPU_mean": 10.81557392475993,
+      "qualcomm_NPU_sd": 0.026208064245017135,
+      "amd_GPU_mean": 138.0779312076676,
+      "amd_GPU_sd": 0.16659419627359376
+    }
+  ]
+}

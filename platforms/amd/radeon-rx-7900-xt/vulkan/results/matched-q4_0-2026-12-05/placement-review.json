@@ -1,0 +1,66 @@
+[
+  {
+    "capacity": 256,
+    "diagnostic_sha256": "fa48da31ad86119e750a1158dc4de56622e7e9787b5fc8e9840a49ec4286b850",
+    "split_devices": [
+      "Vulkan1"
+    ],
+    "split_observations": 7,
+    "embedding_examples": [
+      "node #  0 (  GET_ROWS):                 embd (  14K) [Vulka         ] use=2,c=1:    token_embd.weight ( 292M) [Vulka         ] Vulkan1#inp_tokens#0 (   0K) [ NULL         ]",
+      "node #  1 (  GET_ROWS):               node_1 (  14K) [Vulka         ] use=1,c=0:    token_embd.weight ( 292M) [Vulka         ] Vulkan1#inp_mixed_to (   0K) [ NULL         ]"
+    ],
+    "timed_log_sha256": "0a10dfc0a1d02a56af0056fa16d722e377f9c3d58d061b946ce389d2a2bce797",
+    "timed_graph_reserve": [
+      "sched_reserve: graph: nodes = 961, splits = 1, input objects = 4, input tensors = 9"
+    ]
+  },
+  {
+    "capacity": 512,
+    "diagnostic_sha256": "74286ca79da120fb2d9a89764b2f01fd05bf3d87c6cd8953590d4239a15c0984",
+    "split_devices": [
+      "Vulkan1"
+    ],
+    "split_observations": 7,
+    "embedding_examples": [
+      "node #  0 (  GET_ROWS):                 embd (  14K) [Vulka         ] use=2,c=1:    token_embd.weight ( 292M) [Vulka         ] Vulkan1#inp_tokens#0 (   0K) [ NULL         ]",
+      "node #  1 (  GET_ROWS):               node_1 (  14K) [Vulka         ] use=1,c=0:    token_embd.weight ( 292M) [Vulka         ] Vulkan1#inp_mixed_to (   0K) [ NULL         ]"
+    ],
+    "timed_log_sha256": "2e1b9c572e0d7d1ec552a718a8a093f19f1acda7f586906046e24d5aa1125e2c",
+    "timed_graph_reserve": [
+      "sched_reserve: graph: nodes = 961, splits = 1, input objects = 4, input tensors = 9"
+    ]
+  },
+  {
+    "capacity": 768,
+    "diagnostic_sha256": "686d59ee834ecad845f2eac792ec16aebfce7a6d4f9f33532a58bbf35ae11858",
+    "split_devices": [
+      "Vulkan1"
+    ],
+    "split_observations": 7,
+    "embedding_examples": [
+      "node #  0 (  GET_ROWS):                 embd (  14K) [Vulka         ] use=2,c=1:    token_embd.weight ( 292M) [Vulka         ] Vulkan1#inp_tokens#0 (   0K) [ NULL         ]",
+      "node #  1 (  GET_ROWS):               node_1 (  14K) [Vulka         ] use=1,c=0:    token_embd.weight ( 292M) [Vulka         ] Vulkan1#inp_mixed_to (   0K) [ NULL         ]"
+    ],
+    "timed_log_sha256": "c38a194f574cf554ce5e4eca848970c63a4e35a449913588dcb74da30469e561",
+    "timed_graph_reserve": [
+      "sched_reserve: graph: nodes = 961, splits = 1, input objects = 4, input tensors = 9"
+    ]
+  },
+  {
+    "capacity": 1024,
+    "diagnostic_sha256": "5a365bc28dab2207f1ede3b57d2024afd1206ab4200d39f07a74acc3ee7474d0",
+    "split_devices": [
+      "Vulkan1"
+    ],
+    "split_observations": 7,
+    "embedding_examples": [
+      "node #  0 (  GET_ROWS):                 embd (  14K) [Vulka         ] use=2,c=1:    token_embd.weight ( 292M) [Vulka         ] Vulkan1#inp_tokens#0 (   0K) [ NULL         ]",
+      "node #  1 (  GET_ROWS):               node_1 (  14K) [Vulka         ] use=1,c=0:    token_embd.weight ( 292M) [Vulka         ] Vulkan1#inp_mixed_to (   0K) [ NULL         ]"
+    ],
+    "timed_log_sha256": "05d35f414268b4a086388a7df86247105c9c8c9bc1872d5ac7536b015d9dc85a",
+    "timed_graph_reserve": [
+      "sched_reserve: graph: nodes = 961, splits = 1, input objects = 4, input tensors = 9"
+    ]
+  }
+]

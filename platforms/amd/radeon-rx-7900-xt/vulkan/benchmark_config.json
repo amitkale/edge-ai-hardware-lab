@@ -1,0 +1,51 @@
+{
+  "binary": "build-vulkan/bin/llama-bench",
+  "model": "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+  "model_sha256": "09cda9ec3aff8b5d3a760ddd16d26351e2dbf01f5c4ad4d05e18ac666708a6a2",
+  "runtime_commit": "52f6e0247a5a7b0aecaa8e70ac128f6942899c4c",
+  "quantization": "Q4_0",
+  "devices": [
+    "GPU"
+  ],
+  "device_ids": {
+    "GPU": "Vulkan1"
+  },
+  "capacities": [
+    256,
+    512,
+    768,
+    1024
+  ],
+  "decode_tokens": 128,
+  "repetitions": 5,
+  "warmup": "builtin",
+  "threads": 14,
+  "batch": 256,
+  "microbatch": 256,
+  "kv_k": "f16",
+  "kv_v": "f16",
+  "flash_attention": "on",
+  "offload_layers": 99,
+  "case_timeout_s": 300,
+  "sweep_budget_s": 3000,
+  "validation": {
+    "capacity_patch_verified": true,
+    "note": "Pinned source with the existing Intel context/capacity patches; empty KV before every repetition reviewed in source. Verify effective capacity and placement per case.",
+    "workload_controls_required": true
+  },
+  "platform": "amd",
+  "backend": "vulkan",
+  "additional_model_files": [
+    {
+      "path": "artifacts/models/qwen2.5-7b-instruct-q4_0-00002-of-00002.gguf",
+      "sha256": "db92b5c30da42fbfa33af1c501f4be6fcba1c85348d879d794b475154c0fe564"
+    }
+  ],
+  "workload_id": "llama-bench-synthetic-decode-v1",
+  "output_format": "json",
+  "stop_device_on_failure": true,
+  "extra_args": [
+    "-ot",
+    "token_embd.weight=Vulkan1"
+  ]
+}

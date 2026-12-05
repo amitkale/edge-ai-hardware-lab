@@ -1,4 +1,4 @@
-"""Import authoritative Intel results and optionally compare a Qualcomm sweep."""
+"""Import authoritative Intel results and compare reviewed Qualcomm/AMD sweeps."""
 import argparse
 import csv
 import json
@@ -27,7 +27,8 @@ def reference(data):
     return dict(datasets=datasets,controls=dict(capacities=c['capacities']))
 
 
-def build(intel, qualcomm=None):
+def build(intel, qualcomm=None, amd=None):
+    intel_source=intel
     intel=reference(intel)
     datasets=intel['datasets'];capacities=intel['controls']['capacities']
     rows=[];flags=[]
@@ -66,13 +67,35 @@ def build(intel, qualcomm=None):
             s=cases[-1]['statistics'] if cases else {}
             row[f'qualcomm_{device}_mean']=s.get('mean');row[f'qualcomm_{device}_sd']=s.get('sample_stdev')
         rows.append(row)
+    if amd:
+        c=amd['config'];ref=intel_source.get('config',{})
+        for key in ['workload_id','decode_tokens','repetitions','batch','microbatch','kv_k','kv_v','flash_attention','warmup','capacities','quantization','threads']:
+            if c.get(key)!=ref.get(key):flags.append(f'{key}: Intel {ref.get(key)!r}; AMD {c.get(key)!r}')
+        intel_hashes=[x['sha256'] for x in intel_source.get('model_files',[])]
+        amd_hashes=[x['sha256'] for x in amd.get('model_files',[])]
+        if not intel_hashes or intel_hashes!=amd_hashes:flags.append('AMD model shard hashes differ or are unavailable; review source model identity')
+        flags+=['AMD uses llama.cpp Vulkan/RADV with explicit token_embd.weight placement on Radeon; host orchestration and transfers remain',
+                'AMD Vulkan and Intel OpenVINO differ in backend/internal arithmetic; compare complete stacks',
+                'AMD placement diagnostics are separate from timing at every capacity; only verified cases without CPU graph fallback are included']
+        if c.get('runtime_commit')!=ref.get('runtime_commit'):
+            flags.append('AMD and Intel runtime commits differ or are unavailable; review source equivalence')
+        for row in rows:
+            cases=[x for x in amd['cases'] if x['device']=='GPU' and x['capacity']==row['context_capacity']
+                   and x.get('effective_capacity')==row['context_capacity'] and x['status']=='ok'
+                   and x.get('placement',{}).get('verified') and x['placement'].get('cpu_fallback') is False
+                   and 'GPU' not in c.get('unsupported_devices',{})]
+            stat=cases[-1]['statistics'] if cases else {}
+            row['amd_GPU_mean']=stat.get('mean');row['amd_GPU_sd']=stat.get('sample_stdev')
+        for case in amd['cases']:
+            if not case.get('placement',{}).get('verified') or case['placement'].get('cpu_fallback') is not False:
+                flags.append(f"AMD GPU placement/fallback unverified or CPU fallback present at capacity {case['capacity']}")
     return rows,list(dict.fromkeys(flags))
 
 
 def plot(rows, path, normalized=False, qualcomm_only=False):
-    colors=['#2563eb','#16a34a','#d97706','#9333ea','#0891b2','#dc2626'];series=[]
-    for platform in (['qualcomm'] if qualcomm_only else ['intel','qualcomm']):
-        for device in ['CPU','GPU','NPU']:
+    colors=['#2563eb','#16a34a','#d97706','#9333ea','#0891b2','#dc2626','#be123c'];series=[]
+    for platform in (['qualcomm'] if qualcomm_only else ['intel','qualcomm']+(['amd'] if 'amd_GPU_mean' in rows[0] else [])):
+        for device in (['GPU'] if platform=='amd' else ['CPU','GPU','NPU']):
             base=rows[0][f'{platform}_{device}_mean'] if normalized else 1
             if not base:continue
             points=[(r['context_capacity'],r[f'{platform}_{device}_mean']/base,(r[f'{platform}_{device}_sd'] or 0)/base)
@@ -98,25 +121,31 @@ def plot(rows, path, normalized=False, qualcomm_only=False):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--intel',type=Path,default=INTEL)
-    p.add_argument('--qualcomm',type=Path);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
-    rows,flags=build(json.loads(a.intel.read_text()),json.loads(a.qualcomm.read_text()) if a.qualcomm else None)
+    p.add_argument('--amd',type=Path);p.add_argument('--qualcomm',type=Path);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    rows,flags=build(json.loads(a.intel.read_text()),json.loads(a.qualcomm.read_text()) if a.qualcomm else None,json.loads(a.amd.read_text()) if a.amd else None)
     a.output.mkdir(parents=True,exist_ok=True)
-    (a.output/'comparison.json').write_text(json.dumps({'schema_version':1,'sources':{'intel':str(a.intel.relative_to(ROOT)) if a.intel.is_relative_to(ROOT) else a.intel.name,'qualcomm':a.qualcomm.name if a.qualcomm else None},'comparability_flags':flags,'rows':rows},indent=2)+'\n')
+    (a.output/'comparison.json').write_text(json.dumps({'schema_version':1,'sources':{'intel':str(a.intel.relative_to(ROOT)) if a.intel.is_relative_to(ROOT) else a.intel.name,'qualcomm':a.qualcomm.name if a.qualcomm else None,'amd':a.amd.name if a.amd else None},'comparability_flags':flags,'rows':rows},indent=2)+'\n')
     with (a.output/'comparison.csv').open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n");w.writeheader();w.writerows({k:('N/A' if v is None else v) for k,v in r.items()} for r in rows)
     lines=['# Complete inference stack comparison','','Mean tok/s ± sample standard deviation. N/A means unmeasured or unavailable.','',
            '|Context capacity|Intel CPU|Qualcomm CPU|Intel iGPU|Qualcomm iGPU|Intel NPU|Qualcomm NPU|','|---:|---:|---:|---:|---:|---:|---:|']
+    if a.amd:
+        lines[-2]=lines[-2][:-1]+'|AMD Radeon dGPU|'
+        lines[-1]+='---:|'
     for r in rows:
         cells=[str(r['context_capacity'])]
         for device in ['CPU','GPU','NPU']:
             for platform in ['intel','qualcomm']:
                 mean=r[f'{platform}_{device}_mean'];sd=r[f'{platform}_{device}_sd']
                 cells.append('N/A' if mean is None else f'{mean:.3f} ± '+('N/A' if sd is None else f'{sd:.3f}'))
+        if a.amd:
+            mean=r['amd_GPU_mean'];sd=r['amd_GPU_sd']
+            cells.append('N/A' if mean is None else f'{mean:.3f} ± '+('N/A' if sd is None else f'{sd:.3f}'))
         lines.append('|'+ '|'.join(cells)+'|')
     lines+=['','## Comparability review','']+['- '+x for x in flags]
     lines+=['','## Capacity sensitivity','','|Stack/device|1024 / 256|Change|','|---|---:|---:|']
-    for platform in ['intel','qualcomm']:
-        for device in ['CPU','GPU','NPU']:
+    for platform in ['intel','qualcomm']+(['amd'] if a.amd else []):
+        for device in (['GPU'] if platform=='amd' else ['CPU','GPU','NPU']):
             small=rows[0][f'{platform}_{device}_mean'];large=rows[-1][f'{platform}_{device}_mean']
             if small and large:lines.append(f'|{platform} {device}|{large/small:.4f}|{100*(large/small-1):+.2f}%|')
     lines+=['','[Absolute throughput](throughput.svg) · [Normalized throughput](normalized.svg)']

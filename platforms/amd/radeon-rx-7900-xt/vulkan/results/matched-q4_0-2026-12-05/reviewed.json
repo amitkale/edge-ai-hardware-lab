@@ -1,0 +1,903 @@
+{
+  "schema_version": 1,
+  "platform": "amd",
+  "identity": "Publication copy; original identity and evidence retained locally",
+  "started_utc": "2026-12-05T15:21:24.376400+00:00",
+  "config": {
+    "binary": "$VULKAN_BIN/llama-bench",
+    "model": "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+    "model_sha256": "09cda9ec3aff8b5d3a760ddd16d26351e2dbf01f5c4ad4d05e18ac666708a6a2",
+    "runtime_commit": "52f6e0247a5a7b0aecaa8e70ac128f6942899c4c",
+    "quantization": "Q4_0",
+    "devices": [
+      "GPU"
+    ],
+    "device_ids": {
+      "GPU": "Vulkan1"
+    },
+    "capacities": [
+      256,
+      512,
+      768,
+      1024
+    ],
+    "decode_tokens": 128,
+    "repetitions": 5,
+    "warmup": "builtin",
+    "threads": 14,
+    "batch": 256,
+    "microbatch": 256,
+    "kv_k": "f16",
+    "kv_v": "f16",
+    "flash_attention": "on",
+    "offload_layers": 99,
+    "case_timeout_s": 300,
+    "sweep_budget_s": 3000,
+    "validation": {
+      "capacity_patch_verified": true,
+      "note": "Pinned source with the existing Intel context/capacity patches; empty KV before every repetition reviewed in source. Verify effective capacity and placement per case.",
+      "workload_controls_required": true
+    },
+    "platform": "amd",
+    "backend": "vulkan",
+    "additional_model_files": [
+      {
+        "path": "artifacts/models/qwen2.5-7b-instruct-q4_0-00002-of-00002.gguf",
+        "sha256": "db92b5c30da42fbfa33af1c501f4be6fcba1c85348d879d794b475154c0fe564"
+      }
+    ],
+    "workload_id": "llama-bench-synthetic-decode-v1",
+    "output_format": "json",
+    "stop_device_on_failure": true,
+    "extra_args": [
+      "-ot",
+      "token_embd.weight=Vulkan1"
+    ],
+    "runtime_files": [
+      {
+        "path": "$VULKAN_BIN/libggml-base.so",
+        "sha256": "1239b9a32c4f00a338dcd831319d4466ae56e4ca31d8906e99e7f057569eeadb"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml-base.so.1",
+        "sha256": "1239b9a32c4f00a338dcd831319d4466ae56e4ca31d8906e99e7f057569eeadb"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml-base.so.1.0.0",
+        "sha256": "1239b9a32c4f00a338dcd831319d4466ae56e4ca31d8906e99e7f057569eeadb"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml-cpu.so",
+        "sha256": "3031343104379ada97fc52c100e48295681e050a16af8b01ba39062e447d08df"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml-cpu.so.1",
+        "sha256": "3031343104379ada97fc52c100e48295681e050a16af8b01ba39062e447d08df"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml-cpu.so.1.0.0",
+        "sha256": "3031343104379ada97fc52c100e48295681e050a16af8b01ba39062e447d08df"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml-vulkan.so",
+        "sha256": "2bcf178a3d71b00e279cbe6c9f3e920326cad5982b38dc9898bda71da80674c6"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml-vulkan.so.1",
+        "sha256": "2bcf178a3d71b00e279cbe6c9f3e920326cad5982b38dc9898bda71da80674c6"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml-vulkan.so.1.0.0",
+        "sha256": "2bcf178a3d71b00e279cbe6c9f3e920326cad5982b38dc9898bda71da80674c6"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml.so",
+        "sha256": "ba113a74920ba8b95d1144f70bdf8a80f872e0ba7f1b25cf0911006c7f8a5af9"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml.so.1",
+        "sha256": "ba113a74920ba8b95d1144f70bdf8a80f872e0ba7f1b25cf0911006c7f8a5af9"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml.so.1.0.0",
+        "sha256": "ba113a74920ba8b95d1144f70bdf8a80f872e0ba7f1b25cf0911006c7f8a5af9"
+      },
+      {
+        "path": "$VULKAN_BIN/libllama-bench-impl.so",
+        "sha256": "a71a258097f806cf8ae45956aaebca9a1ce3bae8b9aeef07e98723d52a8ea5f5"
+      },
+      {
+        "path": "$VULKAN_BIN/libllama-common.so",
+        "sha256": "a7a85d20bfab43c0b61724d67d6f7a9fe2c5f177e8ee193b14cfe2e0ba43be3f"
+      },
+      {
+        "path": "$VULKAN_BIN/libllama-common.so.1",
+        "sha256": "a7a85d20bfab43c0b61724d67d6f7a9fe2c5f177e8ee193b14cfe2e0ba43be3f"
+      },
+      {
+        "path": "$VULKAN_BIN/libllama-common.so.1.0.0",
+        "sha256": "a7a85d20bfab43c0b61724d67d6f7a9fe2c5f177e8ee193b14cfe2e0ba43be3f"
+      },
+      {
+        "path": "$VULKAN_BIN/libllama-completion-impl.so",
+        "sha256": "9d2e1a3767b23a761da58e59e3c5d3823b1dcc981a6f711ab0703e1cf87ed9be"
+      },
+      {
+        "path": "$VULKAN_BIN/libllama.so",
+        "sha256": "ce7a761bb32becaa13883eb7e50be7869616f1b0b7382f86db340d5edacb4c54"
+      },
+      {
+        "path": "$VULKAN_BIN/libllama.so.1",
+        "sha256": "ce7a761bb32becaa13883eb7e50be7869616f1b0b7382f86db340d5edacb4c54"
+      },
+      {
+        "path": "$VULKAN_BIN/libllama.so.1.0.0",
+        "sha256": "ce7a761bb32becaa13883eb7e50be7869616f1b0b7382f86db340d5edacb4c54"
+      }
+    ]
+  },
+  "model_sha256": "09cda9ec3aff8b5d3a760ddd16d26351e2dbf01f5c4ad4d05e18ac666708a6a2",
+  "model_files": [
+    {
+      "path": "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+      "sha256": "09cda9ec3aff8b5d3a760ddd16d26351e2dbf01f5c4ad4d05e18ac666708a6a2"
+    },
+    {
+      "path": "artifacts/models/qwen2.5-7b-instruct-q4_0-00002-of-00002.gguf",
+      "sha256": "db92b5c30da42fbfa33af1c501f4be6fcba1c85348d879d794b475154c0fe564"
+    }
+  ],
+  "runtime_files": [
+    {
+      "path": "$VULKAN_BIN/libggml-base.so",
+      "sha256": "1239b9a32c4f00a338dcd831319d4466ae56e4ca31d8906e99e7f057569eeadb"
+    },
+    {
+      "path": "$VULKAN_BIN/libggml-base.so.1",
+      "sha256": "1239b9a32c4f00a338dcd831319d4466ae56e4ca31d8906e99e7f057569eeadb"
+    },
+    {
+      "path": "$VULKAN_BIN/libggml-base.so.1.0.0",
+      "sha256": "1239b9a32c4f00a338dcd831319d4466ae56e4ca31d8906e99e7f057569eeadb"
+    },
+    {
+      "path": "$VULKAN_BIN/libggml-cpu.so",
+      "sha256": "3031343104379ada97fc52c100e48295681e050a16af8b01ba39062e447d08df"
+    },
+    {
+      "path": "$VULKAN_BIN/libggml-cpu.so.1",
+      "sha256": "3031343104379ada97fc52c100e48295681e050a16af8b01ba39062e447d08df"
+    },
+    {
+      "path": "$VULKAN_BIN/libggml-cpu.so.1.0.0",
+      "sha256": "3031343104379ada97fc52c100e48295681e050a16af8b01ba39062e447d08df"
+    },
+    {
+      "path": "$VULKAN_BIN/libggml-vulkan.so",
+      "sha256": "2bcf178a3d71b00e279cbe6c9f3e920326cad5982b38dc9898bda71da80674c6"
+    },
+    {
+      "path": "$VULKAN_BIN/libggml-vulkan.so.1",
+      "sha256": "2bcf178a3d71b00e279cbe6c9f3e920326cad5982b38dc9898bda71da80674c6"
+    },
+    {
+      "path": "$VULKAN_BIN/libggml-vulkan.so.1.0.0",
+      "sha256": "2bcf178a3d71b00e279cbe6c9f3e920326cad5982b38dc9898bda71da80674c6"
+    },
+    {
+      "path": "$VULKAN_BIN/libggml.so",
+      "sha256": "ba113a74920ba8b95d1144f70bdf8a80f872e0ba7f1b25cf0911006c7f8a5af9"
+    },
+    {
+      "path": "$VULKAN_BIN/libggml.so.1",
+      "sha256": "ba113a74920ba8b95d1144f70bdf8a80f872e0ba7f1b25cf0911006c7f8a5af9"
+    },
+    {
+      "path": "$VULKAN_BIN/libggml.so.1.0.0",
+      "sha256": "ba113a74920ba8b95d1144f70bdf8a80f872e0ba7f1b25cf0911006c7f8a5af9"
+    },
+    {
+      "path": "$VULKAN_BIN/libllama-bench-impl.so",
+      "sha256": "a71a258097f806cf8ae45956aaebca9a1ce3bae8b9aeef07e98723d52a8ea5f5"
+    },
+    {
+      "path": "$VULKAN_BIN/libllama-common.so",
+      "sha256": "a7a85d20bfab43c0b61724d67d6f7a9fe2c5f177e8ee193b14cfe2e0ba43be3f"
+    },
+    {
+      "path": "$VULKAN_BIN/libllama-common.so.1",
+      "sha256": "a7a85d20bfab43c0b61724d67d6f7a9fe2c5f177e8ee193b14cfe2e0ba43be3f"
+    },
+    {
+      "path": "$VULKAN_BIN/libllama-common.so.1.0.0",
+      "sha256": "a7a85d20bfab43c0b61724d67d6f7a9fe2c5f177e8ee193b14cfe2e0ba43be3f"
+    },
+    {
+      "path": "$VULKAN_BIN/libllama-completion-impl.so",
+      "sha256": "9d2e1a3767b23a761da58e59e3c5d3823b1dcc981a6f711ab0703e1cf87ed9be"
+    },
+    {
+      "path": "$VULKAN_BIN/libllama.so",
+      "sha256": "ce7a761bb32becaa13883eb7e50be7869616f1b0b7382f86db340d5edacb4c54"
+    },
+    {
+      "path": "$VULKAN_BIN/libllama.so.1",
+      "sha256": "ce7a761bb32becaa13883eb7e50be7869616f1b0b7382f86db340d5edacb4c54"
+    },
+    {
+      "path": "$VULKAN_BIN/libllama.so.1.0.0",
+      "sha256": "ce7a761bb32becaa13883eb7e50be7869616f1b0b7382f86db340d5edacb4c54"
+    }
+  ],
+  "native_patch_reports": {},
+  "native_environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "binary_sha256": "5a89fb897e92570d5a17689a1791d5727ba4e7834f020f8fcb98874bd8213251",
+  "cases": [
+    {
+      "device": "GPU",
+      "capacity": 256,
+      "status": "ok",
+      "command": [
+        "$VULKAN_BIN/llama-bench",
+        "-m",
+        "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "-p",
+        "0",
+        "-n",
+        "128",
+        "-r",
+        "5",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "14",
+        "-ngl",
+        "99",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "json",
+        "-v",
+        "--device",
+        "Vulkan1",
+        "--offline",
+        "-ot",
+        "token_embd.weight=Vulkan1"
+      ],
+      "metrics": {
+        "load_s": null,
+        "compile_s": null,
+        "prefill_tokens_s": null,
+        "ttft_s": null,
+        "peak_memory_bytes": null,
+        "utilization": null,
+        "power_w": null
+      },
+      "placement": {
+        "verified": true,
+        "cpu_fallback": false,
+        "layers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "evidence_file": "platforms/amd/radeon-rx-7900-xt/vulkan/results/matched-q4_0-2026-12-05/GPU-256/stderr.log",
+        "diagnostic_file": "artifacts/amd-matched-q4_0-2026-12-05/placement-256/stderr.log",
+        "diagnostic_sha256": "fa48da31ad86119e750a1158dc4de56622e7e9787b5fc8e9840a49ec4286b850",
+        "reviewed_log_sha256": "0a10dfc0a1d02a56af0056fa16d722e377f9c3d58d061b946ce389d2a2bce797",
+        "method": "Separate full-shape scheduler diagnostics at each capacity show only Radeon splits; timed logs retain one split and explicit embedding override"
+      },
+      "samples_tokens_s": [
+        138.54616407381653,
+        138.57460031204099,
+        138.23913420830246,
+        138.00445984484608,
+        138.2422505617204
+      ],
+      "statistics": {
+        "count": 5,
+        "mean": 138.32132180014528,
+        "median": 138.2422505617204,
+        "sample_stdev": 0.23880568059237872,
+        "minimum": 138.00445984484608,
+        "maximum": 138.57460031204099
+      },
+      "returncode": 0,
+      "wall_seconds": 5.530988860999059,
+      "effective_capacity": 256,
+      "initial_position_max": [],
+      "initial_history_tokens": null,
+      "raw_benchmark": {
+        "build_commit": "52f6e02",
+        "build_number": 1,
+        "cpu_info": "Intel(R) Core(TM) Ultra 5 245K",
+        "gpu_info": "Intel(R) Graphics (ARL), AMD Radeon RX 7900 XT (RADV NAVI31)",
+        "backends": "Vulkan",
+        "model_filename": "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "model_type": "qwen2 7B Q4_0",
+        "model_size": 4425437184,
+        "model_n_params": 7615616512,
+        "n_batch": 256,
+        "n_ubatch": 256,
+        "n_threads": 14,
+        "cpu_mask": "0x0",
+        "cpu_strict": false,
+        "poll": 50,
+        "type_k": "f16",
+        "type_v": "f16",
+        "n_gpu_layers": 99,
+        "n_cpu_moe": 0,
+        "split_mode": "layer",
+        "main_gpu": 0,
+        "no_kv_offload": false,
+        "flash_attn": 1,
+        "devices": "Vulkan1",
+        "tensor_split": "0.00",
+        "tensor_buft_overrides": "token_embd.weight=Vulkan1",
+        "load_mode": "auto",
+        "lazy_mode": "auto",
+        "embeddings": false,
+        "no_op_offload": 0,
+        "no_host": false,
+        "repack": true,
+        "fit_target": 0,
+        "fit_min_ctx": 0,
+        "n_prompt": 0,
+        "n_gen": 128,
+        "n_depth": 0,
+        "test_time": "2026-12-05T15:21:25Z",
+        "avg_ns": 925383763,
+        "stddev_ns": 1597903,
+        "avg_ts": 138.321322,
+        "stddev_ts": 0.238806,
+        "samples_ns": [
+          923879783,
+          923690198,
+          925931725,
+          927506257,
+          925910852
+        ],
+        "samples_ts": [
+          138.546,
+          138.575,
+          138.239,
+          138.004,
+          138.242
+        ]
+      }
+    },
+    {
+      "device": "GPU",
+      "capacity": 512,
+      "status": "ok",
+      "command": [
+        "$VULKAN_BIN/llama-bench",
+        "-m",
+        "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "-p",
+        "0",
+        "-n",
+        "128",
+        "-r",
+        "5",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "14",
+        "-ngl",
+        "99",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "json",
+        "-v",
+        "--device",
+        "Vulkan1",
+        "--offline",
+        "-ot",
+        "token_embd.weight=Vulkan1"
+      ],
+      "metrics": {
+        "load_s": null,
+        "compile_s": null,
+        "prefill_tokens_s": null,
+        "ttft_s": null,
+        "peak_memory_bytes": null,
+        "utilization": null,
+        "power_w": null
+      },
+      "placement": {
+        "verified": true,
+        "cpu_fallback": false,
+        "layers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "evidence_file": "platforms/amd/radeon-rx-7900-xt/vulkan/results/matched-q4_0-2026-12-05/GPU-512/stderr.log",
+        "diagnostic_file": "artifacts/amd-matched-q4_0-2026-12-05/placement-512/stderr.log",
+        "diagnostic_sha256": "74286ca79da120fb2d9a89764b2f01fd05bf3d87c6cd8953590d4239a15c0984",
+        "reviewed_log_sha256": "2e1b9c572e0d7d1ec552a718a8a093f19f1acda7f586906046e24d5aa1125e2c",
+        "method": "Separate full-shape scheduler diagnostics at each capacity show only Radeon splits; timed logs retain one split and explicit embedding override"
+      },
+      "samples_tokens_s": [
+        138.35353427162207,
+        138.32937403864935,
+        138.36103403746944,
+        138.49266716870187,
+        138.18607743789298
+      ],
+      "statistics": {
+        "count": 5,
+        "mean": 138.34453739086715,
+        "median": 138.35353427162207,
+        "sample_stdev": 0.10912721732095675,
+        "minimum": 138.18607743789298,
+        "maximum": 138.49266716870187
+      },
+      "returncode": 0,
+      "wall_seconds": 5.478296332001264,
+      "effective_capacity": 512,
+      "initial_position_max": [],
+      "initial_history_tokens": null,
+      "raw_benchmark": {
+        "build_commit": "52f6e02",
+        "build_number": 1,
+        "cpu_info": "Intel(R) Core(TM) Ultra 5 245K",
+        "gpu_info": "Intel(R) Graphics (ARL), AMD Radeon RX 7900 XT (RADV NAVI31)",
+        "backends": "Vulkan",
+        "model_filename": "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "model_type": "qwen2 7B Q4_0",
+        "model_size": 4425437184,
+        "model_n_params": 7615616512,
+        "n_batch": 256,
+        "n_ubatch": 256,
+        "n_threads": 14,
+        "cpu_mask": "0x0",
+        "cpu_strict": false,
+        "poll": 50,
+        "type_k": "f16",
+        "type_v": "f16",
+        "n_gpu_layers": 99,
+        "n_cpu_moe": 0,
+        "split_mode": "layer",
+        "main_gpu": 0,
+        "no_kv_offload": false,
+        "flash_attn": 1,
+        "devices": "Vulkan1",
+        "tensor_split": "0.00",
+        "tensor_buft_overrides": "token_embd.weight=Vulkan1",
+        "load_mode": "auto",
+        "lazy_mode": "auto",
+        "embeddings": false,
+        "no_op_offload": 0,
+        "no_host": false,
+        "repack": true,
+        "fit_target": 0,
+        "fit_min_ctx": 0,
+        "n_prompt": 0,
+        "n_gen": 128,
+        "n_depth": 0,
+        "test_time": "2026-12-05T15:21:30Z",
+        "avg_ns": 925226728,
+        "stddev_ns": 730540,
+        "avg_ts": 138.344537,
+        "stddev_ts": 0.109127,
+        "samples_ns": [
+          925166102,
+          925327689,
+          925115954,
+          924236659,
+          926287238
+        ],
+        "samples_ts": [
+          138.354,
+          138.329,
+          138.361,
+          138.493,
+          138.186
+        ]
+      }
+    },
+    {
+      "device": "GPU",
+      "capacity": 768,
+      "status": "ok",
+      "command": [
+        "$VULKAN_BIN/llama-bench",
+        "-m",
+        "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "-p",
+        "0",
+        "-n",
+        "128",
+        "-r",
+        "5",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "14",
+        "-ngl",
+        "99",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "json",
+        "-v",
+        "--device",
+        "Vulkan1",
+        "--offline",
+        "-ot",
+        "token_embd.weight=Vulkan1"
+      ],
+      "metrics": {
+        "load_s": null,
+        "compile_s": null,
+        "prefill_tokens_s": null,
+        "ttft_s": null,
+        "peak_memory_bytes": null,
+        "utilization": null,
+        "power_w": null
+      },
+      "placement": {
+        "verified": true,
+        "cpu_fallback": false,
+        "layers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "evidence_file": "platforms/amd/radeon-rx-7900-xt/vulkan/results/matched-q4_0-2026-12-05/GPU-768/stderr.log",
+        "diagnostic_file": "artifacts/amd-matched-q4_0-2026-12-05/placement-768/stderr.log",
+        "diagnostic_sha256": "686d59ee834ecad845f2eac792ec16aebfce7a6d4f9f33532a58bbf35ae11858",
+        "reviewed_log_sha256": "c38a194f574cf554ce5e4eca848970c63a4e35a449913588dcb74da30469e561",
+        "method": "Separate full-shape scheduler diagnostics at each capacity show only Radeon splits; timed logs retain one split and explicit embedding override"
+      },
+      "samples_tokens_s": [
+        138.0938003476645,
+        138.25983200689424,
+        137.98322470454846,
+        138.31249452997045,
+        138.1749597420778
+      ],
+      "statistics": {
+        "count": 5,
+        "mean": 138.1648622662311,
+        "median": 138.1749597420778,
+        "sample_stdev": 0.1312997487062358,
+        "minimum": 137.98322470454846,
+        "maximum": 138.31249452997045
+      },
+      "returncode": 0,
+      "wall_seconds": 5.524020250000831,
+      "effective_capacity": 768,
+      "initial_position_max": [],
+      "initial_history_tokens": null,
+      "raw_benchmark": {
+        "build_commit": "52f6e02",
+        "build_number": 1,
+        "cpu_info": "Intel(R) Core(TM) Ultra 5 245K",
+        "gpu_info": "Intel(R) Graphics (ARL), AMD Radeon RX 7900 XT (RADV NAVI31)",
+        "backends": "Vulkan",
+        "model_filename": "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "model_type": "qwen2 7B Q4_0",
+        "model_size": 4425437184,
+        "model_n_params": 7615616512,
+        "n_batch": 256,
+        "n_ubatch": 256,
+        "n_threads": 14,
+        "cpu_mask": "0x0",
+        "cpu_strict": false,
+        "poll": 50,
+        "type_k": "f16",
+        "type_v": "f16",
+        "n_gpu_layers": 99,
+        "n_cpu_moe": 0,
+        "split_mode": "layer",
+        "main_gpu": 0,
+        "no_kv_offload": false,
+        "flash_attn": 1,
+        "devices": "Vulkan1",
+        "tensor_split": "0.00",
+        "tensor_buft_overrides": "token_embd.weight=Vulkan1",
+        "load_mode": "auto",
+        "lazy_mode": "auto",
+        "embeddings": false,
+        "no_op_offload": 0,
+        "no_host": false,
+        "repack": true,
+        "fit_target": 0,
+        "fit_min_ctx": 0,
+        "n_prompt": 0,
+        "n_gen": 128,
+        "n_depth": 0,
+        "test_time": "2026-12-05T15:21:36Z",
+        "avg_ns": 926430138,
+        "stddev_ns": 881397,
+        "avg_ts": 138.164862,
+        "stddev_ts": 0.1313,
+        "samples_ns": [
+          926906202,
+          925793111,
+          927648997,
+          925440615,
+          926361768
+        ],
+        "samples_ts": [
+          138.094,
+          138.26,
+          137.983,
+          138.312,
+          138.175
+        ]
+      }
+    },
+    {
+      "device": "GPU",
+      "capacity": 1024,
+      "status": "ok",
+      "command": [
+        "$VULKAN_BIN/llama-bench",
+        "-m",
+        "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "-p",
+        "0",
+        "-n",
+        "128",
+        "-r",
+        "5",
+        "-b",
+        "256",
+        "-ub",
+        "256",
+        "-t",
+        "14",
+        "-ngl",
+        "99",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "on",
+        "-o",
+        "json",
+        "-v",
+        "--device",
+        "Vulkan1",
+        "--offline",
+        "-ot",
+        "token_embd.weight=Vulkan1"
+      ],
+      "metrics": {
+        "load_s": null,
+        "compile_s": null,
+        "prefill_tokens_s": null,
+        "ttft_s": null,
+        "peak_memory_bytes": null,
+        "utilization": null,
+        "power_w": null
+      },
+      "placement": {
+        "verified": true,
+        "cpu_fallback": false,
+        "layers": [
+          [
+            "29",
+            "29"
+          ]
+        ],
+        "evidence_file": "platforms/amd/radeon-rx-7900-xt/vulkan/results/matched-q4_0-2026-12-05/GPU-1024/stderr.log",
+        "diagnostic_file": "artifacts/amd-matched-q4_0-2026-12-05/placement-1024/stderr.log",
+        "diagnostic_sha256": "5a365bc28dab2207f1ede3b57d2024afd1206ab4200d39f07a74acc3ee7474d0",
+        "reviewed_log_sha256": "05d35f414268b4a086388a7df86247105c9c8c9bc1872d5ac7536b015d9dc85a",
+        "method": "Separate full-shape scheduler diagnostics at each capacity show only Radeon splits; timed logs retain one split and explicit embedding override"
+      },
+      "samples_tokens_s": [
+        137.92951250193101,
+        137.89517668462665,
+        138.2780895404947,
+        138.20235116426005,
+        138.08452614702566
+      ],
+      "statistics": {
+        "count": 5,
+        "mean": 138.0779312076676,
+        "median": 138.08452614702566,
+        "sample_stdev": 0.16659419627359376,
+        "minimum": 137.89517668462665,
+        "maximum": 138.2780895404947
+      },
+      "returncode": 0,
+      "wall_seconds": 5.476736762000655,
+      "effective_capacity": 1024,
+      "initial_position_max": [],
+      "initial_history_tokens": null,
+      "raw_benchmark": {
+        "build_commit": "52f6e02",
+        "build_number": 1,
+        "cpu_info": "Intel(R) Core(TM) Ultra 5 245K",
+        "gpu_info": "Intel(R) Graphics (ARL), AMD Radeon RX 7900 XT (RADV NAVI31)",
+        "backends": "Vulkan",
+        "model_filename": "artifacts/models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "model_type": "qwen2 7B Q4_0",
+        "model_size": 4425437184,
+        "model_n_params": 7615616512,
+        "n_batch": 256,
+        "n_ubatch": 256,
+        "n_threads": 14,
+        "cpu_mask": "0x0",
+        "cpu_strict": false,
+        "poll": 50,
+        "type_k": "f16",
+        "type_v": "f16",
+        "n_gpu_layers": 99,
+        "n_cpu_moe": 0,
+        "split_mode": "layer",
+        "main_gpu": 0,
+        "no_kv_offload": false,
+        "flash_attn": 1,
+        "devices": "Vulkan1",
+        "tensor_split": "0.00",
+        "tensor_buft_overrides": "token_embd.weight=Vulkan1",
+        "load_mode": "auto",
+        "lazy_mode": "auto",
+        "embeddings": false,
+        "no_op_offload": 0,
+        "no_host": false,
+        "repack": true,
+        "fit_target": 0,
+        "fit_min_ctx": 0,
+        "n_prompt": 0,
+        "n_gen": 128,
+        "n_depth": 0,
+        "test_time": "2026-12-05T15:21:41Z",
+        "avg_ns": 927013809,
+        "stddev_ns": 1119251,
+        "avg_ts": 138.077931,
+        "stddev_ts": 0.166594,
+        "samples_ns": [
+          928010240,
+          928241314,
+          925670874,
+          926178165,
+          926968456
+        ],
+        "samples_ts": [
+          137.93,
+          137.895,
+          138.278,
+          138.202,
+          138.085
+        ]
+      }
+    }
+  ],
+  "provenance": {
+    "utc": "2026-12-05T15:21:15.107789+00:00",
+    "commit": "52f6e0247a5a7b0aecaa8e70ac128f6942899c4c",
+    "source_file_sha256": "683e79978592054e51647826735eea54d755b74123564183f97e8d49398b7cf8",
+    "source_diff_sha256": "d6c7690a26adc84c577b93e721329f7e13658326d0076efde241408d1d5ac6ac",
+    "binary_sha256": "5a89fb897e92570d5a17689a1791d5727ba4e7834f020f8fcb98874bd8213251",
+    "kernel": "7.0.0-44-generic",
+    "runtime_files": [
+      {
+        "path": "$VULKAN_BIN/libggml-base.so",
+        "sha256": "1239b9a32c4f00a338dcd831319d4466ae56e4ca31d8906e99e7f057569eeadb"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml-base.so.1",
+        "sha256": "1239b9a32c4f00a338dcd831319d4466ae56e4ca31d8906e99e7f057569eeadb"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml-base.so.1.0.0",
+        "sha256": "1239b9a32c4f00a338dcd831319d4466ae56e4ca31d8906e99e7f057569eeadb"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml-cpu.so",
+        "sha256": "3031343104379ada97fc52c100e48295681e050a16af8b01ba39062e447d08df"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml-cpu.so.1",
+        "sha256": "3031343104379ada97fc52c100e48295681e050a16af8b01ba39062e447d08df"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml-cpu.so.1.0.0",
+        "sha256": "3031343104379ada97fc52c100e48295681e050a16af8b01ba39062e447d08df"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml-vulkan.so",
+        "sha256": "2bcf178a3d71b00e279cbe6c9f3e920326cad5982b38dc9898bda71da80674c6"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml-vulkan.so.1",
+        "sha256": "2bcf178a3d71b00e279cbe6c9f3e920326cad5982b38dc9898bda71da80674c6"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml-vulkan.so.1.0.0",
+        "sha256": "2bcf178a3d71b00e279cbe6c9f3e920326cad5982b38dc9898bda71da80674c6"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml.so",
+        "sha256": "ba113a74920ba8b95d1144f70bdf8a80f872e0ba7f1b25cf0911006c7f8a5af9"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml.so.1",
+        "sha256": "ba113a74920ba8b95d1144f70bdf8a80f872e0ba7f1b25cf0911006c7f8a5af9"
+      },
+      {
+        "path": "$VULKAN_BIN/libggml.so.1.0.0",
+        "sha256": "ba113a74920ba8b95d1144f70bdf8a80f872e0ba7f1b25cf0911006c7f8a5af9"
+      },
+      {
+        "path": "$VULKAN_BIN/libllama-bench-impl.so",
+        "sha256": "a71a258097f806cf8ae45956aaebca9a1ce3bae8b9aeef07e98723d52a8ea5f5"
+      },
+      {
+        "path": "$VULKAN_BIN/libllama-common.so",
+        "sha256": "a7a85d20bfab43c0b61724d67d6f7a9fe2c5f177e8ee193b14cfe2e0ba43be3f"
+      },
+      {
+        "path": "$VULKAN_BIN/libllama-common.so.1",
+        "sha256": "a7a85d20bfab43c0b61724d67d6f7a9fe2c5f177e8ee193b14cfe2e0ba43be3f"
+      },
+      {
+        "path": "$VULKAN_BIN/libllama-common.so.1.0.0",
+        "sha256": "a7a85d20bfab43c0b61724d67d6f7a9fe2c5f177e8ee193b14cfe2e0ba43be3f"
+      },
+      {
+        "path": "$VULKAN_BIN/libllama-completion-impl.so",
+        "sha256": "9d2e1a3767b23a761da58e59e3c5d3823b1dcc981a6f711ab0703e1cf87ed9be"
+      },
+      {
+        "path": "$VULKAN_BIN/libllama.so",
+        "sha256": "ce7a761bb32becaa13883eb7e50be7869616f1b0b7382f86db340d5edacb4c54"
+      },
+      {
+        "path": "$VULKAN_BIN/libllama.so.1",
+        "sha256": "ce7a761bb32becaa13883eb7e50be7869616f1b0b7382f86db340d5edacb4c54"
+      },
+      {
+        "path": "$VULKAN_BIN/libllama.so.1.0.0",
+        "sha256": "ce7a761bb32becaa13883eb7e50be7869616f1b0b7382f86db340d5edacb4c54"
+      }
+    ],
+    "vendor": "0x1002",
+    "device": "0x744c",
+    "current_link_speed": "16.0 GT/s PCIe",
+    "current_link_width": "16",
+    "mem_info_vram_total": "21458059264",
+    "power/runtime_status": "active",
+    "amdgpu_runpm": "0",
+    "kernel_parameter": "amdgpu.runpm=0"
+  },
+  "publication_copy": {
+    "source_sha256": "6ae6f852a42f37651268c171e93cd65ea465b3dfd5e0f84a6e90bb7259aa16fb",
+    "note": "Workspace and external runtime paths normalized; root filesystem UUID omitted. Timing samples, model/runtime hashes and reviewed evidence hashes preserved."
+  }
+}

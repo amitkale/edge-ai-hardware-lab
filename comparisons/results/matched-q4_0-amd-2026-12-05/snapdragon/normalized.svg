@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="500"><rect width="940" height="500" fill="white"/>
+<text x="25" y="30" font-family="sans-serif" font-size="20">Throughput relative to capacity 256</text>
+<text x="25" y="55" font-family="sans-serif">Mean ± sample SD; unverified placement and unavailable measurements omitted</text>
+<path d="M100 400.00 H750" stroke="#ddd"/>
+<text x="25" y="400.00" font-family="sans-serif">0.00</text>
+<path d="M100 346.00 H750" stroke="#ddd"/>
+<text x="25" y="346.00" font-family="sans-serif">0.27</text>
+<path d="M100 292.00 H750" stroke="#ddd"/>
+<text x="25" y="292.00" font-family="sans-serif">0.53</text>
+<path d="M100 238.00 H750" stroke="#ddd"/>
+<text x="25" y="238.00" font-family="sans-serif">0.80</text>
+<path d="M100 184.00 H750" stroke="#ddd"/>
+<text x="25" y="184.00" font-family="sans-serif">1.07</text>
+<path d="M100 130.00 H750" stroke="#ddd"/>
+<text x="25" y="130.00" font-family="sans-serif">1.33</text>
+<text x="88.0" y="430" font-family="sans-serif">256</text>
+<text x="304.66666666666663" y="430" font-family="sans-serif">512</text>
+<text x="521.3333333333333" y="430" font-family="sans-serif">768</text>
+<text x="738.0" y="430" font-family="sans-serif">1024</text>
+<polyline points="100.00,197.56 316.67,214.96 533.33,243.50 750.00,269.53" fill="none" stroke="#2563eb" stroke-width="2"/>
+<text x="770" y="130" fill="#2563eb" font-family="sans-serif">qualcomm CPU</text>
+<circle cx="100.00" cy="197.56" r="4" fill="#2563eb"/>
+<path d="M100.00 229.90 V165.22" stroke="#2563eb"/>
+<circle cx="316.67" cy="214.96" r="4" fill="#2563eb"/>
+<path d="M316.67 240.83 V189.09" stroke="#2563eb"/>
+<circle cx="533.33" cy="243.50" r="4" fill="#2563eb"/>
+<path d="M533.33 248.28 V238.72" stroke="#2563eb"/>
+<circle cx="750.00" cy="269.53" r="4" fill="#2563eb"/>
+<path d="M750.00 316.64 V222.42" stroke="#2563eb"/>
+<polyline points="100.00,197.56 316.67,197.67 533.33,197.61 750.00,197.98" fill="none" stroke="#16a34a" stroke-width="2"/>
+<text x="770" y="160" fill="#16a34a" font-family="sans-serif">qualcomm NPU</text>
+<circle cx="100.00" cy="197.56" r="4" fill="#16a34a"/>
+<path d="M100.00 198.05 V197.08" stroke="#16a34a"/>
+<circle cx="316.67" cy="197.67" r="4" fill="#16a34a"/>
+<path d="M316.67 197.72 V197.61" stroke="#16a34a"/>
+<circle cx="533.33" cy="197.61" r="4" fill="#16a34a"/>
+<path d="M533.33 197.81 V197.41" stroke="#16a34a"/>
+<circle cx="750.00" cy="197.98" r="4" fill="#16a34a"/>
+<path d="M750.00 198.47 V197.49" stroke="#16a34a"/>
+<text x="210" y="475" font-family="sans-serif">Allocated context capacity (tokens); fixed short decode history</text></svg>

@@ -1,0 +1,4 @@
+glslc	2026.1-1
+libvulkan1:amd64	1.4.341.0-1
+mesa-vulkan-drivers:amd64	26.2.4-1ubuntu1~26.04.1
+spirv-headers	1.6.1+1.4.341.0-1

@@ -2,13 +2,15 @@
 
 Reproducible experiments measuring complete Edge AI hardware and software inference stacks. This repository supports articles on the [Edge AI Hardware Lab website](https://edge-ai-hardware-lab.rationallotus16.chatgpt.site) and associated public reports.
 
-The current evidence covers an Intel Core Ultra 5 245K CPU, integrated GPU and NPU using OpenVINO. Snapdragon X Elite tools are prepared for compatibility discovery in Qualcomm Device Cloud; **no Snapdragon measurements are available yet**. Future work may cover other Intel and Snapdragon systems, AMD Ryzen AI, AMD/NVIDIA discrete GPUs, memory bandwidth, quantization, heterogeneous execution, utilization, energy and generic training. A separate Android repository remains independent; cross-platform reports may cite its results later.
+The current evidence covers Intel Core Ultra 5 245K CPU/iGPU/NPU with OpenVINO, Snapdragon X Elite CPU/NPU, and AMD Radeon RX 7900 XT with Vulkan/RADV. The matched Qwen2.5 7B Q4_0 comparison includes all three platforms; Snapdragon GPU remains unavailable under the no-CPU-fallback rule. Future work may cover other Intel and Snapdragon systems, AMD Ryzen AI, other discrete GPUs, memory bandwidth, quantization, heterogeneous execution, utilization, energy and generic training. A separate Android repository remains independent; cross-platform reports may cite its results later.
 
 ## Start here
 
 - [Intel platform and reproduction](platforms/intel/core-ultra-5-245k/README.md)
 - [Historical Intel capacity comparison](platforms/intel/core-ultra-5-245k/openvino/results/qwen-context-comparison/summary.md)
 - [Snapdragon preparation and first session](platforms/qualcomm/snapdragon-x-elite/README.md)
+- [AMD Radeon platform and reproduction](platforms/amd/radeon-rx-7900-xt/README.md)
+- [Matched three-platform results](comparisons/results/matched-q4_0-amd-2026-12-05/comparison.md)
 - [Cross-platform reporting](comparisons/README.md)
 - [Methodology](docs/methodology.md), [result contract](docs/result-schema.md), [supported platforms](docs/supported-platforms.md)
 - [Dependencies and licenses](docs/third-party-dependencies.md), [release checklist](docs/release-readiness.md)

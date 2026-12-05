@@ -14,3 +14,11 @@ The [5 December matched Q4_0 comparison](results/matched-q4_0-2026-12-05/compari
 ```bash
 python3 comparisons/scripts/compare.py --intel comparisons/results/matched-q4_0-2026-12-05/intel-reviewed.json --qualcomm comparisons/results/matched-q4_0-2026-12-05/snapdragon-reviewed.json --output comparisons/results/matched-q4_0-2026-12-05
 ```
+
+The [Radeon-inclusive matched comparison](results/matched-q4_0-amd-2026-12-05/comparison.md) adds the RX 7900 XT Vulkan series without changing the earlier Intel/Snapdragon records. Radeon diagnostics verify no CPU graph fallback after explicit embedding tensor placement. Regenerate it with:
+
+```bash
+python3 comparisons/scripts/compare.py --intel comparisons/results/matched-q4_0-2026-12-05/intel-reviewed.json --qualcomm comparisons/results/matched-q4_0-2026-12-05/snapdragon-reviewed.json --amd platforms/amd/radeon-rx-7900-xt/vulkan/results/matched-q4_0-2026-12-05/reviewed.json --output comparisons/results/matched-q4_0-amd-2026-12-05
+```
+
+The AMD adapter checks all shard hashes and matched workload controls for comparability flags, and excludes cases without verified placement, with CPU fallback, or with a mismatched effective capacity. This remains a comparison of complete software/hardware stacks. The [AMD platform notes](../platforms/amd/radeon-rx-7900-xt/README.md) explain the additional Vulkan tensor-placement control and retained evidence.

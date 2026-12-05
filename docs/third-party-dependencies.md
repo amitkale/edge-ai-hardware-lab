@@ -3,6 +3,8 @@
 | Dependency | Upstream / exact reference | License / retained changes | Reproduction |
 |---|---|---|---|
 | llama.cpp Intel | https://github.com/ggml-org/llama.cpp — 52f6e0247a5a7b0aecaa8e70ac128f6942899c4c | MIT; context then capacity patches; complete working diff and notice in dependency-provenance | Intel build_llama_openvino.sh then build_context_diagnostic.sh |
+| llama.cpp AMD Vulkan | Same 52f6e0247a5a7b0aecaa8e70ac128f6942899c4c revision and patches as Intel | MIT; no upstream code changes beyond retained context patches | Separate Release build with GGML_VULKAN=ON and GGML_OPENVINO=OFF; [reproduction](../platforms/amd/radeon-rx-7900-xt/README.md) |
+| Mesa RADV / Vulkan loader / shader tools | Active Mesa 26.2.4; package versions and driver hash in AMD results | Upstream licenses apply; no drivers or shader-tool binaries redistributed | Use system Vulkan loader, RADV, glslc and SPIR-V headers |
 | Intel Linux NPU driver | https://github.com/intel/linux-npu-driver — ad10c532ab076ecd89473366a8e488a2944d524b (1.39.1) | MIT source notice retained; firmware has separate terms; no firmware redistributed | Obtain signed supported distribution through upstream releases; no driver installation automated |
 | OpenVINO | https://github.com/openvinotoolkit/openvino — historical Python 2026.4.1 | Apache-2.0 upstream; not vendored | Install separately in a chosen venv; expose OpenVINO CMake package |
 | NumPy | https://github.com/numpy/numpy — historical 2.5.5 | BSD-3-Clause; not vendored | Intel precision dependency; package versions preserved in results |

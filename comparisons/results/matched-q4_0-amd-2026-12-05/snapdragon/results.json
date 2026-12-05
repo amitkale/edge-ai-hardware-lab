@@ -1,0 +1,74 @@
+[
+  {
+    "capacity": 256,
+    "device": "CPU",
+    "mean_tokens_s": 17.07639347506818,
+    "sample_stdev": 2.728260727594728
+  },
+  {
+    "capacity": 256,
+    "device": "GPU",
+    "mean_tokens_s": null,
+    "sample_stdev": null
+  },
+  {
+    "capacity": 256,
+    "device": "NPU",
+    "mean_tokens_s": 10.838136100586633,
+    "sample_stdev": 0.026001774447126976
+  },
+  {
+    "capacity": 512,
+    "device": "CPU",
+    "mean_tokens_s": 15.608465484382014,
+    "sample_stdev": 2.182150781820846
+  },
+  {
+    "capacity": 512,
+    "device": "GPU",
+    "mean_tokens_s": null,
+    "sample_stdev": null
+  },
+  {
+    "capacity": 512,
+    "device": "NPU",
+    "mean_tokens_s": 10.832527239915816,
+    "sample_stdev": 0.0029321296834601026
+  },
+  {
+    "capacity": 768,
+    "device": "CPU",
+    "mean_tokens_s": 13.201178247948075,
+    "sample_stdev": 0.4030289064089154
+  },
+  {
+    "capacity": 768,
+    "device": "GPU",
+    "mean_tokens_s": null,
+    "sample_stdev": null
+  },
+  {
+    "capacity": 768,
+    "device": "NPU",
+    "mean_tokens_s": 10.835497405928837,
+    "sample_stdev": 0.010699133377477693
+  },
+  {
+    "capacity": 1024,
+    "device": "CPU",
+    "mean_tokens_s": 11.005895285402246,
+    "sample_stdev": 3.973811874525544
+  },
+  {
+    "capacity": 1024,
+    "device": "GPU",
+    "mean_tokens_s": null,
+    "sample_stdev": null
+  },
+  {
+    "capacity": 1024,
+    "device": "NPU",
+    "mean_tokens_s": 10.81557392475993,
+    "sample_stdev": 0.026208064245017135
+  }
+]

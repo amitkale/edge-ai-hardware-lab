@@ -1,0 +1,33 @@
+{
+  "wall_seconds": 23.331324525999662,
+  "samples": 108,
+  "returncode": 0,
+  "stop_reason": null,
+  "ranges": {
+    "hwmon/hwmon8/temp3_input": {
+      "min": 57000,
+      "max": 75000
+    },
+    "hwmon/hwmon8/temp2_input": {
+      "min": 46000,
+      "max": 64000
+    },
+    "gpu_busy_percent": {
+      "min": 0,
+      "max": 99
+    },
+    "mem_info_vram_used": {
+      "min": 27983872,
+      "max": 4693798912
+    },
+    "hwmon/hwmon8/temp1_input": {
+      "min": 41000,
+      "max": 54000
+    },
+    "hwmon/hwmon8/power1_average": {
+      "min": 14000000,
+      "max": 293000000
+    }
+  },
+  "note": "Approximately 200 ms device-wide snapshots across the whole sweep including load and warmup. Rolling-average power; no integrated energy or per-phase attribution."
+}
